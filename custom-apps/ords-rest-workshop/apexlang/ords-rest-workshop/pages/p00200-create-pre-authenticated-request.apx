@@ -1,0 +1,402 @@
+page 200 (
+    name: Create Pre-Authenticated Request
+    alias: CREATE-PRE-AUTHENTICATED-REQUEST
+    title: "&{CREATE_PREAUTHENTICATED_REQUEST}."
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_26}!RAW."
+    }
+
+    region buttons (
+        name: "{{BUTTONS}}"
+        title: "&{BUTTONS}."
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region create-pre-authenticated-request (
+        name: Create Pre-Authenticated Request
+        title: "&{CREATE_PREAUTHENTICATED_REQUEST}."
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--scrollBody
+                t-Form--large
+                t-Form--stretchInputs
+            ]
+        }
+    )
+
+    pageItem P200_EXPIRES_IN (
+        type: textField
+        label {
+            label: "&{EXPIRES_IN}."
+            alignment: left
+        }
+        settings {
+            disabled: true
+        }
+        layout {
+            sequence: 50
+            region: @create-pre-authenticated-request
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+    )
+
+    pageItem P200_METHOD (
+        type: textField
+        label {
+            label: "&{METHOD}."
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @create-pre-authenticated-request
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P200_MODULE_NAME (
+        type: textField
+        label {
+            label: "&{MODULE_NAME}."
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @create-pre-authenticated-request
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P200_TOKEN_EXPIRATION (
+        type: numberField
+        label {
+            label: "&{TOKEN_EXPIRATION}."
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @create-pre-authenticated-request
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            valueRequired: true
+            maxLength: 11
+        }
+        default {
+            type: static
+            staticValue: 3600
+        }
+        quickPicks {
+            type: static
+            label1: "&{30_MINUTES}."
+            value1: 1800
+            label2: "&{1_HOUR}."
+            value2: 3600
+            label3: "&{1_DAY}."
+            value3: 86400
+            label4: "&{1_WEEK}."
+            value4: 604800
+            label5: "&{1_MONTH}."
+            value5: 2592000
+            label6: "&{6_MONTHS}."
+            value6: 15552000
+            label7: "&{1_YEAR}."
+            value7: 31536000
+            label8: "&{999_YEARS}."
+            value8: 31504464000
+        }
+        help {
+            inlineHelpText: "&{TOKEN_EXPIRATION_IS_ENTERED_IN_SECONDS}."
+        }
+    )
+
+    pageItem P200_URI_TEMPLATE (
+        type: textField
+        label {
+            label: "&{URI_TEMPLATE}."
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @create-pre-authenticated-request
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: "&{CANCEL}."
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button create-par (
+        buttonName: CREATE_PAR
+        label: "&{CREATE}."
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction close-dialog (
+        name: Close Dialog
+        execution {
+            sequence: 20
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction update-expires-in (
+        name: "Update EXPIRES IN "
+        execution {
+            sequence: 10
+            eventScope: dynamic
+        }
+        when {
+            selectionType: items
+            items: P200_TOKEN_EXPIRATION
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    (function () {
+                        const rawValue = apex.item("P200_TOKEN_EXPIRATION").getValue();
+                        const expiresInItem = apex.item("P200_EXPIRES_IN");
+                    
+                        if (rawValue == null || String(rawValue).trim() === "") {
+                            expiresInItem.setValue("");
+                            return;
+                        }
+                    
+                        const totalSeconds = Number(rawValue);
+                    
+                        if (!Number.isFinite(totalSeconds) || totalSeconds < 0) {
+                            expiresInItem.setValue("");
+                            return;
+                        }
+                    
+                        let remaining = Math.floor(totalSeconds);
+                    
+                        const units = [
+                            { one: apex.lang.getMessage("DURATION.YEAR"), many: apex.lang.getMessage("DURATION.YEARS"), seconds: 365 * 24 * 60 * 60 },
+                            { one: apex.lang.getMessage("DURATION.MONTH"), many: apex.lang.getMessage("DURATION.MONTHS"), seconds: 30 * 24 * 60 * 60 },
+                            { one: apex.lang.getMessage("DURATION.DAY"), many: apex.lang.getMessage("DURATION.DAYS"), seconds: 24 * 60 * 60 },
+                            { one: apex.lang.getMessage("DURATION.HOUR"), many: apex.lang.getMessage("DURATION.HOURS"), seconds: 60 * 60 },
+                            { one: apex.lang.getMessage("DURATION.MINUTE"), many: apex.lang.getMessage("DURATION.MINUTES"), seconds: 60 },
+                            { one: apex.lang.getMessage("DURATION.SECOND"), many: apex.lang.getMessage("DURATION.SECONDS"), seconds: 1 }
+                        ];
+                    
+                        const parts = [];
+                    
+                        for (const unit of units) {
+                            const count = Math.floor(remaining / unit.seconds);
+                    
+                            if (count > 0) {
+                                parts.push(
+                                    count + " " + (count === 1 ? unit.one : unit.many)
+                                );
+                            }
+                    
+                            remaining %= unit.seconds;
+                        }
+                    
+                        expiresInItem.setValue(parts.length ? parts.join(" ") : apex.lang.getMessage("DURATION.ZERO"));
+                    })();
+                    ```
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    validation item-is-in-range (
+        name: Item is in range
+        execution {
+            sequence: 10
+        }
+        validation {
+            plsqlExpression: :P200_TOKEN_EXPIRATION <= 31504464000
+        }
+        error {
+            errorMessage: "&{PREAUTH.MAX_VALUE}."
+            associatedItem: @P200_TOKEN_EXPIRATION
+        }
+    )
+
+    process create-par (
+        name: Create PAR
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare 
+                    l_par_json      clob;
+                    l_token         varchar2(4000);
+                    l_alias         varchar2(4000);
+                    l_uri           varchar2(4000);
+                begin 
+                -- CREATE THE PAR
+                    l_par_json := ORDS_PAR.DEFINE_FOR_HANDLER(
+                        P_MODULE_NAME => :P200_MODULE_NAME,
+                        P_PATTERN => :P200_URI_TEMPLATE,
+                        P_METHOD => :P200_METHOD,
+                        P_DURATION => :P200_TOKEN_EXPIRATION
+                    );
+                
+                
+                /* l_par_json will contain
+                {
+                "token": "<par_token>",
+                "alias" : "<par_alias>",
+                "uri": "ordstest/_/par/"<par_token>/demo_prefix/emp/"
+                }
+                */ 
+                
+                -- Retrieve the PAR elements
+                SELECT jt.token,
+                       jt.alias_name,
+                       jt.uri
+                  INTO l_token,
+                       l_alias,
+                       l_uri
+                  FROM JSON_TABLE(
+                         l_par_json,
+                         '$'
+                         COLUMNS (
+                           token      VARCHAR2(4000) PATH '$.token',
+                           alias_name VARCHAR2(4000) PATH '$.alias',
+                           uri        VARCHAR2(4000) PATH '$.uri'
+                         )
+                       ) jt;
+                 
+                 :P201_TOKEN := l_token;
+                 :P201_ALIAS := l_alias;
+                 :P201_URI   := :G_APEX_PATH||l_uri;
+                
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 29238918165921120
+        }
+    )
+
+    branch (
+        name: Show Par Details
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 201
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @create-par
+        }
+    )
+
+)
+

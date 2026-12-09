@@ -1,0 +1,54 @@
+.uc-ace-field-container {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+}
+.uc-ace-field-container > .t-Form-labelContainer {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  position: static;
+  min-width: 0;
+}
+.uc-ace-field-container > .t-Form-labelContainer .t-Form-label {
+  position: static;
+  display: block;
+  padding: 0 0 8px;
+}
+.uc-ace-field-container > .t-Form-inputContainer {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  min-width: 0;
+}
+.uc-ace-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+.uc-ace-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 8px;
+}
+.uc-ace-result {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.uc-ace-editor { box-sizing: border-box; width: 100%; border: 1px solid #c4c4c4; border-radius: 2px 2px 0 0; }
+.uc-ace-value { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; }
+.uc-ace-status { box-sizing: border-box; width: 100%; min-height: 24px; padding: 4px 10px; text-align: right; font: 11px var(--a-base-font-family-mono, monospace); color: #555; background: #f0f0f0; border: 1px solid #c4c4c4; border-top: 0; }
+.uc-ace-dismiss,
+.uc-ace-validate { flex: 0 0 auto; margin: 0; }
+.uc-ace-dismiss[hidden] { display: none; }
+.uc-ace-result-success, .uc-ace-result-fail, .uc-ace-result-pending { padding: 6px; }
+.uc-ace-result-success { background: var(--ut-palette-success-shade, #e4f5e9); }
+.uc-ace-result-fail { background: var(--ut-palette-danger-shade, #fde8e7); }
+.uc-ace-result-pending { background: var(--ut-palette-warning-shade, #fff6df); }
+.ace_marker-layer .ace_validation_error_line { position: absolute; width: 100%; background: rgba(220, 38, 38, .18); }
+.ace_gutter-cell.ace_validation_error_gutter { color: #b91c1c; background: #fee2e2; }

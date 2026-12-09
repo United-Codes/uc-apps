@@ -1,0 +1,299 @@
+page 180 (
+    name: Role Definition
+    alias: ROLE-DEFINITION
+    title: "&{ROLE_DEFINITION}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_22}!RAW."
+    }
+
+    region role-definition (
+        name: Role Definition
+        title: "&{ROLE_DEFINITION}."
+        type: staticContent
+        layout {
+            sequence: 30
+            parentRegion: @/splitter
+            slot: subRegions
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--stacked
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    pageItem P180_OWNER (
+        type: displayOnly
+        label {
+            label: "&{OWNER}."
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @role-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: &P0_CURRENT_SCHEMA.
+        }
+    )
+
+    pageItem P180_ROLE_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @role-definition
+            slot: regionBody
+        }
+    )
+
+    pageItem P180_ROLE_NAME (
+        type: textField
+        label {
+            label: "&{ROLE_NAME}."
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @role-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required
+            templateOptions: #DEFAULT#
+            width: 90
+        }
+        validation {
+            valueRequired: true
+            maxLength: 255
+        }
+        readOnly {
+            type: item!=value
+            item: P180_OWNER
+            value: &P0_CURRENT_SCHEMA.
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: "&{CANCEL}."
+        layout {
+            sequence: 10
+            region: @role-definition
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 170
+                items: {
+                    P0_SELECTED_NODE: RO-1
+                }
+                clearCache: 180
+                action: resetPagination
+            }
+        }
+    )
+
+    button create-role (
+        buttonName: CREATE_ROLE
+        label: "&{CREATE_ROLE}."
+        layout {
+            sequence: 30
+            region: @role-definition
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P180_ROLE_ID
+        }
+    )
+
+    button delete-role (
+        buttonName: DELETE_ROLE
+        label: "&{DELETE}."
+        layout {
+            sequence: 20
+            region: @role-definition
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :P180_ROLE_ID is not null and :P180_OWNER = :P0_CURRENT_SCHEMA
+        }
+    )
+
+    button update-role (
+        buttonName: UPDATE_ROLE
+        label: "&{APPLY_CHANGES}."
+        layout {
+            sequence: 40
+            region: @role-definition
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :P180_ROLE_ID is not null and :P180_OWNER = :P0_CURRENT_SCHEMA
+        }
+    )
+
+    dynamicAction process-delete (
+        name: Process Delete
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @delete-role
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.confirm(apex.lang.getMessage('CONFIRM.DELETE_ROLE'),'DELETE_ROLE');
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process fetch-row-from-ords-roles-collection (
+        name: Fetch row from ORDS_ROLES Collection
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                DECLARE 
+                    l_name        varchar2(4000);
+                    l_owner       varchar2(4000);
+                BEGIN
+                -- Get Role
+                   select 
+                       c001 name
+                  INTO 
+                       l_name
+                  from APEX_COLLECTIONS 
+                 where collection_name = 'ORDS_ROLES'
+                   and n001 = :P180_ROLE_ID;
+                
+                -- Get Owner
+                with roles as 
+                (select n005 schema_id
+                   from APEX_COLLECTIONS
+                  where collection_name = 'ORDS_ROLES'
+                    and n001 = :P180_ROLE_ID), 
+                SCHEMAS AS
+                (select n001 id, 
+                        c001 parsing_schema
+                   from APEX_COLLECTIONS 
+                  where collection_name = 'ORDS_SCHEMAS')
+                select nvl(parsing_schema, 'ORDS')
+                  into l_owner
+                  from roles r, 
+                       schemas s
+                 where r.schema_id = s.id (+);
+                
+                -- Set Values   
+                   :P180_ROLE_NAME     := l_name;
+                   :P180_OWNER         := l_owner;
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 25677808276254226
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P180_ROLE_ID
+        }
+    )
+
+    process process-changed-role (
+        name: Process CHANGED ROLE
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                BEGIN 
+                  rws_rest_ws.process_rest_ws_request(p_request=> :REQUEST, p_parse_as => :P0_CURRENT_SCHEMA);
+                END;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 25678521874254233
+        }
+    )
+
+    branch (
+        name: Go To Page 170
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 170
+                items: {
+                    P0_SELECTED_NODE: RO-1
+                }
+                clearCache: 180
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

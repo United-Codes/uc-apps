@@ -1,0 +1,132 @@
+/* GENERATED FILE -- DO NOT EDIT.
+   Source of truth: docs/08 Design/tokens.json
+   Regenerate: python .claude/skills/uc-design-system/scripts/build_design_system.py
+   Any hand-edit here is silently lost on the next run and will fail the
+   token-conformance gate (--check). */
+
+
+/* The app CSS layer, for Oracle APEX (Universal Theme 42, theme style
+   "UC - Light" on base Iris).
+
+   RULE: variables first. Everything that can be a variable lives in
+   theme-style-uc-light.css, which is the theme-style layer. What is left here
+   is only what needs a SELECTOR -- and every rule below is therefore a claim
+   that Universal Theme offers no variable for it.
+
+   The button rules came BACK on 2026-08-28, and the reason they were dropped
+   is worth keeping because it is the mistake to avoid repeating. The 1.0 rebuild
+   removed them on this reasoning: the 0.x design split 'brand colour' (purple)
+   from 'primary action' (orange), the brand manual does not support that split,
+   so the primary action IS the brand colour -- and --ut-palette-primary was
+   assumed to give every hot button that colour for free.
+
+   IT DOES NOT. Measured on a correctly themed page (--ut-palette-primary and
+   --a-palette-primary both resolving to #2D2E82): Iris hardcodes literal hex
+   into the button variables and the palette reaches neither candidate --
+   .t-Button--hot computes to #161513 (near-black) and .t-Button--primary to
+   #227E9E, Iris' own teal. So between 1.0 and this fix the design system
+   shipped a near-black primary action and a teal secondary, while
+   DESIGN-SYSTEM.md section 7 specified prussian and white-with-a-border. The
+   tokens for both were already there and simply reached nothing.
+
+   The lesson: 'a variable exists for this' is a claim to MEASURE, not to assume.
+   A theme style that hardcodes hex is exactly what a selector layer is for.
+
+   Load order: fonts/kobenhavn-sans.css, then design-system.css, then this file
+   -- after the workspace override, and after the theme style. */
+
+/* 1. The typeface split, on the two titles Universal Theme cannot reach with a
+      variable. Verified in both stylesheets at 26.1: neither
+      --ut-region-title-font-family nor --ut-cardlist-title-font-family exists,
+      and neither .t-Region-title nor .t-Card-title declares a font-family of its
+      own -- .t-Region-title has font-size, font-weight and line-height as
+      `inherit` and nothing else, so both follow the body font.
+
+      WITHOUT THIS RULE THE SPLIT SILENTLY HALF-WORKS: page, hero and content-block
+      titles pick up Kobenhavn Sans from the variable layer while region and card
+      titles stay in Verdana. That reads as inconsistent rather than as broken,
+      which is why it survives review.
+
+      It points at --ut-alternate-heading-font-family rather than repeating the
+      stack, so the heading typeface is declared in exactly one place. The weight
+      is deliberately left alone: .t-Region-header already supplies 600, which is
+      the brand manual's SemiBold subhead. */
+.t-Region-title,
+.t-Card-title {
+  font-family: var(--ut-alternate-heading-font-family);
+}
+
+/* 2. The focus ring inside the navigation. --ut-focus-outline-color is ONE value
+      for the whole page, and no single colour reaches 3:1 on both the light work
+      area and the prussian navigation: the brand colour measures 10.74:1 on the
+      work area and 1:1 in the nav, where it would sit on itself. UC_SIGNAL gives
+      5.69:1 there. This is a genuine limitation of the variable, not a gap in the
+      tokens -- which is why it is a selector. */
+.t-Body-nav :focus-visible {
+  outline-color: var(--uc-focus-ring-on-inverse);
+}
+
+/* 3. The action colours. DESIGN-SYSTEM.md section 7 names three button roles;
+      two of them need a selector because Iris writes literal hex into the
+      --a-button-* set and no --ut-* variable reaches it (see the header). The
+      third, the tertiary --noUI / --simple button, needs nothing: Iris already
+      gives it a transparent ground, and a rule reproducing a default is a
+      liability rather than a safeguard.
+
+      Specificity: Iris declares these on .t-Button--hot and .t-Button--primary,
+      both (0,1,0), same as the rules below -- so load order decides and this
+      sheet loads last. No !important is needed, and none is used.
+
+      NOT covered, deliberately: Iris lists a checked radio-group button
+      (.t-Form-fieldContainer--radioButtonGroup .apex-item-group--rc
+      input:checked+label) in the same rule as the hot button, at a much higher
+      specificity. It therefore stays near-black while the hot button turns
+      prussian, where Iris had the two matched. That is a separate component with
+      its own decision to make, not a side effect to absorb here. */
+
+/* 3a. Primary action -- solid brand fill, white label. */
+.t-Button--hot,
+.ui-button--hot {
+  --a-button-background-color: var(--uc-primary-action);
+  --a-button-text-color: var(--uc-primary-action-text);
+  --a-button-hover-background-color: var(--uc-primary-action-hover);
+  --a-button-hover-text-color: var(--uc-primary-action-text);
+  --a-button-active-background-color: var(--uc-primary-action-active);
+  --a-button-active-text-color: var(--uc-primary-action-text);
+  --a-button-focus-background-color: var(--uc-primary-action-hover);
+  --a-button-focus-text-color: var(--uc-primary-action-text);
+}
+
+/* 3b. Secondary action -- white surface, neutral border, brand label. This is the
+       one that carried Iris' teal, i.e. the single colour a brand-themed page is
+       supposed to have eliminated, sitting on a prominent control. */
+.t-Button--primary {
+  --a-button-background-color: var(--uc-secondary-action-background);
+  --a-button-text-color: var(--uc-secondary-action-text);
+  --a-button-border-color: var(--uc-secondary-action-border);
+  --a-button-hover-background-color: var(--uc-secondary-action-hover);
+  --a-button-hover-text-color: var(--uc-secondary-action-text);
+  --a-button-hover-border-color: var(--uc-secondary-action-border);
+  --a-button-active-background-color: var(--uc-secondary-action-hover);
+  --a-button-active-text-color: var(--uc-secondary-action-text);
+  --a-button-focus-background-color: var(--uc-secondary-action-hover);
+  --a-button-focus-text-color: var(--uc-secondary-action-text);
+}
+
+/* ------------------------------------------------------------------
+   NOT INCLUDED, and the reason is worth keeping.
+
+   The active state of the side navigation is hardcoded in Iris 26.1 and cannot
+   be reached through a variable -- .a-TreeView-row.is-selected and its hover
+   sibling carry literal hsla() values, the hover one with !important. Overriding
+   it takes three explicit rules. No change is proposed: on a prussian blue
+   navigation Iris' translucent white reads correctly. The rules are recorded in
+   DESIGN-SYSTEM.md section 10 as the starting point if that ever changes.
+
+   VERIFY BEFORE RELYING ON THE TWO RULES ABOVE. The custom-property names are
+   confirmed against the apex-css-vars reference and the class selectors are read
+   out of Core.min.css 26.1, but neither rule has been checked against a running
+   Iris app in THIS project. Hardening them is the apex-theme-roller skill's job,
+   against app 50000. Until that has happened, do not report a styling gate green
+   on the strength of this file alone. The variable layer carries no such risk.
+   ------------------------------------------------------------------ */

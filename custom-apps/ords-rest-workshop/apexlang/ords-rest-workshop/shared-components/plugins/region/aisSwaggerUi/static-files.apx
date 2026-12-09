@@ -1,0 +1,30 @@
+file LICENSE (
+    mimeType: text/plain
+    charSet: utf-8
+)
+
+file NOTICE (
+    mimeType: text/plain
+    charSet: utf-8
+)
+
+file ais-swagger-ui.css (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file ais-swagger-ui.js (
+    mimeType: text/javascript
+    charSet: utf-8
+)
+
+file swagger-ui-bundle.js (
+    mimeType: text/javascript
+    charSet: utf-8
+)
+
+file swagger-ui.css (
+    mimeType: text/css
+    charSet: utf-8
+)
+

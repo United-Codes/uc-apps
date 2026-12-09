@@ -1,0 +1,8 @@
+event aisswaggeruifailed (
+    name: "&{SWAGGER_UI_FAILED}."
+)
+
+event aisswaggeruiloaded (
+    name: "&{SWAGGER_UI_LOADED}."
+)
+

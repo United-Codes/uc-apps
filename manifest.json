@@ -1,0 +1,15 @@
+{
+  "customApps": [
+    {
+      "internalName": "ORDS_REST_WORKSHOP",
+      "name": "ORDS REST Workshop",
+      "description": "An Oracle APEX application for exploring and managing ORDS REST services from an APEX workspace.",
+      "author": "Doug Gault with United Codes",
+      "version": "V26.04.70",
+      "icon": "https://raw.githubusercontent.com/United-Codes/uc-apps/main/custom-apps/ords-rest-workshop/icon.png",
+      "url": "https://github.com/United-Codes/uc-apps/tree/main/custom-apps/ords-rest-workshop",
+      "source": "https://raw.githubusercontent.com/United-Codes/uc-apps/main/custom-apps/ords-rest-workshop/sql/ords-rest-workshop.sql",
+      "zip": "https://raw.githubusercontent.com/United-Codes/uc-apps/main/custom-apps/ords-rest-workshop/sql/ords-rest-workshop_sql.zip"
+    }
+  ]
+}

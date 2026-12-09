@@ -1,0 +1,37 @@
+lov method-source-type (
+    name: METHOD SOURCE TYPE
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            select APEX_LANG.GET_MESSAGE(p_name => 'SOURCE_TYPE.COLLECTION_QUERY') d, 'collection' r, null grp
+              from dual 
+            UNION ALL
+            select APEX_LANG.GET_MESSAGE(p_name => 'SOURCE_TYPE.COLLECTION_QUERY_ITEM') d, 'item' r, null grp
+              from dual 
+            UNION ALL
+            select APEX_LANG.GET_MESSAGE(p_name => 'SOURCE_TYPE.PLSQL') d, 'plsql' r, null grp
+              from dual 
+            UNION ALL
+            select APEX_LANG.GET_MESSAGE(p_name => 'SOURCE_TYPE.MEDIA_RESOURCE') d, 'media' r, null grp
+              from dual 
+            UNION ALL
+            select  APEX_LANG.GET_MESSAGE(p_name => 'SOURCE_TYPE.QUERY') d, 'query' r, APEX_LANG.GET_MESSAGE(p_name => 'SOURCE_TYPE.DESUPPORTED') grp
+              from dual 
+            UNION ALL
+            select  APEX_LANG.GET_MESSAGE(p_name => 'SOURCE_TYPE.QUERY_ONE_ROW') d, 'onerow' r, APEX_LANG.GET_MESSAGE(p_name => 'SOURCE_TYPE.DESUPPORTED') grp
+              from dual 
+            UNION ALL
+            select  APEX_LANG.GET_MESSAGE(p_name => 'SOURCE_TYPE.FEED') d, 'feed' r, APEX_LANG.GET_MESSAGE(p_name => 'SOURCE_TYPE.DESUPPORTED') grp
+              from dual 
+            ```
+    }
+    columnMapping {
+        return: R
+        display: D
+        defaultSort: D
+        group: GRP
+        groupSortDirection: ascNullsFirst
+    }
+)
+

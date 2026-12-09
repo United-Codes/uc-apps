@@ -1,0 +1,583 @@
+customAttribute attribute_01 (
+    apexlangName: regionOrientation
+    attribute: 1
+    name: Region Orientation
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 10
+    }
+    default {
+        value: horizontal
+    }
+    help {
+        helpText:
+            ```
+            <p>A horizontal orientation splits the two sub regions side by side. A vertical orientation splits the two sub regions one on top of the other. The first sub region is always on the left or top.</p>
+            <p><strong>Note:</strong> This option cannot be changed after initialization via Javascript.</p>
+            ```
+    }
+
+    entry horizontal (
+        sequence: 10
+        display: Horizontal
+        return: horizontal
+        help {
+            helpText: Sub regions are side by side
+        }
+    )
+
+    entry vertical (
+        sequence: 20
+        display: Vertical
+        return: vertical
+        help {
+            helpText: Sub regions are stacked
+        }
+    )
+
+)
+
+customAttribute attribute_02 (
+    apexlangName: direction
+    attribute: 2
+    name: Direction
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 20
+    }
+    default {
+        value: begin
+    }
+    help {
+        helpText: <p>This option determines which side the splitter will collapse towards.</p>
+    }
+
+    entry toEndRightBottom (
+        sequence: 20
+        display: To End (right/bottom)
+        return: end
+        help {
+            helpText:
+                ```
+                <p>If the region orientation is Horizontal, collapse to the right.</p>
+                <p>If the region orientation is Vertical, collapse to the bottom.</p>
+                ```
+        }
+    )
+
+    entry toStartLeftTop (
+        sequence: 10
+        display: To Start (left/top)
+        return: begin
+        help {
+            helpText:
+                ```
+                <p>If the region orientation is Horizontal, collapse to the left.</p>
+                <p>If the region orientation is Vertical, collapse to the top.</p>
+                ```
+        }
+    )
+
+)
+
+customAttribute attribute_03 (
+    apexlangName: splitterPosition
+    attribute: 3
+    name: Splitter Position
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 30
+    }
+    default {
+        value: 1/2
+    }
+    help {
+        helpText:
+            ```
+            <p>The initial position of the splitter. The position is always measured from the side that collapses.</p>
+            <p>If Persist State is enabled and a position has already been saved, this value will be overridden.</p>
+            <p><strong>Note:</strong> if the splitter position is not persisted then on window/region resize the splitter position will be repositioned automatically based on this setting.</p>
+            ```
+    }
+
+    entry 0Collapsed (
+        sequence: 10
+        display: 0 (collapsed)
+        return: 0
+        help {
+            helpText: Collapsed at the side that collapses
+        }
+    )
+
+    entry 12Centered (
+        sequence: 40
+        display: 1/2 (centered)
+        return: 1/2
+        help {
+            helpText: Centered
+        }
+    )
+
+    entry 13 (
+        sequence: 30
+        display: 1/3
+        return: 1/3
+        help {
+            helpText: A third of the way in
+        }
+    )
+
+    entry 14 (
+        sequence: 20
+        display: 1/4
+        return: 1/4
+        help {
+            helpText: A quarter of the way in
+        }
+    )
+
+    entry 23 (
+        sequence: 50
+        display: 2/3
+        return: 2/3
+        help {
+            helpText: Two thirds of the way in
+        }
+    )
+
+    entry 34 (
+        sequence: 60
+        display: 3/4
+        return: 3/4
+        help {
+            helpText: Three quarters of the way in
+        }
+    )
+
+    entry custom (
+        sequence: 80
+        display: custom
+        return: custom
+        help {
+            helpText: Dynamically calculated in Javascript
+        }
+    )
+
+)
+
+customAttribute attribute_04 (
+    apexlangName: javascriptExpressionEvaluatingToSplitter
+    attribute: 4
+    name: JavaScript Expression Evaluating to Splitter Position in Pixels
+    type: javaScriptCode
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 40
+    }
+    dependingOn {
+        attribute: @attribute_03/component
+        conditionType: =
+        value: custom
+    }
+    help {
+        helpText: <p>Provide the starting position as a Javascript expression that evaluates to a number in pixels.</p>
+    }
+    examples {
+        examples:
+            ```
+            <p>This can be as simple as a static value:</p>
+            <pre>300</pre>
+            <p>Or a more complex expression that takes into account the actual width of the region:</p>
+            <pre>$('#my-splitter-region').width() / 5</pre>
+            ```
+    }
+)
+
+customAttribute attribute_05 (
+    apexlangName: minimumPanelSize
+    attribute: 5
+    name: Minimum Panel Size
+    type: number
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 50
+    }
+    builder {
+        unit: pixels
+    }
+    default {
+        value: 60
+    }
+    help {
+        helpText:
+            ```
+            <p>Minimum width/height (depending on orientation) of both panels.</p>
+            <p>Ensure that the total size of the splitter will never be less than twice this value.</p>
+            <p>If not specified, 60 is used.</p>
+            ```
+    }
+)
+
+customAttribute attribute_06 (
+    apexlangName: javascriptExpressionEvaluatingToRegionHe
+    attribute: 6
+    name: JavaScript Expression Evaluating to Region Height in Pixels
+    type: javaScriptCode
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 60
+    }
+    default {
+        value: 500
+    }
+    help {
+        helpText:
+            ```
+            <p>A Javascript expression that evaluates to a number in pixels.</p>
+            <p>This expression will be re-evaluated and reapplied every time the window size changes.</p>
+            ```
+    }
+    examples {
+        examples:
+            ```
+            <p>This can be a static value such as <code>500</code> or a more complex expression.</p>
+            <p>For example, if you want the splitter to always take the full height of the viewport, excluding the top navigation bar, you might want to set it to:</p>
+            <pre>$(window).height() - $('#t_Header').height()</pre>
+            ```
+    }
+)
+
+customAttribute attribute_10 (
+    apexlangName: options
+    attribute: 10
+    name: Options
+    type: checkboxes
+    appearance {
+        sequence: 100
+    }
+    default {
+        value: can-collapse:continuous-resize
+    }
+    help {
+        helpText: <p>The splitter has the following options</p>
+    }
+
+    entry canCollapse (
+        sequence: 10
+        display: Can Collapse
+        return: can-collapse
+        help {
+            helpText: Whether the splitter should be collapsable.
+        }
+    )
+
+    entry continuousResize (
+        sequence: 20
+        display: Continuous Resize
+        return: continuous-resize
+        help {
+            helpText: Decides whether the subregions should be resized on each movement of the splitter while dragging or moving with the arrow keys. Otherwise the sub regions are resized only when the splitter stops moving. This should be turned off if the sub regions are computationally expensive to resize.
+        }
+    )
+
+    entry dragOverMinimumSizeToCollapse (
+        sequence: 30
+        display: Drag Over Minimum Size to Collapse
+        return: drag-collapse
+        help {
+            helpText: If enabled, dragging past the minimum size will collapse the splitter. Otherwise the splitter can only be dragged to the minimum size.
+        }
+    )
+
+    entry lazyRender (
+        sequence: 40
+        display: Lazy Render
+        return: lazy-render
+        help {
+            helpText: <p>check this option when the splitter is within a hidden region on page load e.g. a non-active tab, hidden by a region display selector etc.</p>
+        }
+    )
+
+    entry persistStateLocalStorage (
+        sequence: 50
+        display: Persist State (Local Storage)
+        return: persist-state-local
+        help {
+            helpText:
+                ```
+                <p>Persists the position of the splitter in the browser's local storage.</p>
+                <p>This option does not require communication to the database, but it also means that the preference is not carried to other devices and is not user specific.</p>
+                ```
+        }
+    )
+
+    entry persistStateUserPreference (
+        sequence: 60
+        display: Persist State (User Preference)
+        return: persist-state
+        help {
+            helpText:
+                ```
+                <p>Persists the position of the splitter as a user preference.</p>
+                <p>Note that this will require an AJAX call every time the splitter is moved.</p>
+                ```
+        }
+    )
+
+    entry resizeJetChartsToFitRegion (
+        sequence: 70
+        display: Resize Jet Charts to Fit Region
+        return: responsive-jet-charts
+        help {
+            helpText: <p>Check this option when you are splitting one or more JET Chart regions and you would like the chart to consume the entire space of the spliced region(s).</p>
+        }
+    )
+
+    entry subregionContainsIframe (
+        sequence: 80
+        display: Subregion Contains iframe
+        return: contains-iframe
+        help {
+            helpText: Enable if either subregion of the splitter contains an iframe. This ensures to overcome a browser restriction that prohibits dragging an element (the splitter) over an iframe.
+        }
+    )
+
+)
+
+customAttribute attribute_15 (
+    apexlangName: advancedOptions
+    attribute: 15
+    name: Advanced Options
+    type: yesNo
+    appearance {
+        sequence: 150
+    }
+    help {
+        helpText: <p>Toggle this advanced options to have more control over padding, titles, child region selection etc.</p>
+    }
+)
+
+customAttribute attribute_16 (
+    apexlangName: customSelector
+    attribute: 16
+    name: Custom Selector
+    appearance {
+        sequence: 160
+    }
+    dependingOn {
+        attribute: @attribute_15/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText:
+            ```
+            <p>Optional. A selector that identifies the subelement that contains the two sub regions.</p>
+            <p>The selector will be scoped under the current region.</p>
+            <p>If the selector returns multiple elements, the first will be chosen.</p>
+            <p>This attribute is intended for non-Universal Theme apps where the page markup might be different. If you are using the Universal Theme, then you should leave this attribute empty.</p>
+            ```
+    }
+    examples {
+        examples: <pre><code>.container</code></pre>
+    }
+)
+
+customAttribute attribute_17 (
+    apexlangName: stepSize
+    attribute: 17
+    name: Step Size
+    type: number
+    appearance {
+        sequence: 170
+    }
+    builder {
+        unit: pixels
+    }
+    dependingOn {
+        attribute: @attribute_15/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText: <p>Optional. The number of pixels the splitter moves in each increment when dragging or with the arrow keys. If not specified the splitter can be dragged with single pixel precision.</p>
+    }
+)
+
+customAttribute attribute_18 (
+    apexlangName: keyboardStepSize
+    attribute: 18
+    name: Keyboard Step Size
+    type: number
+    appearance {
+        sequence: 180
+    }
+    builder {
+        unit: pixels
+    }
+    default {
+        value: 10
+    }
+    dependingOn {
+        attribute: @attribute_15/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText:
+            ```
+            <p>Optional. The number of pixels to move the splitter for each arrow key press. If not specified the default is 10.</p>
+            <p>This value will be overridden by Step Size if provided.</p>
+            ```
+    }
+)
+
+customAttribute attribute_19 (
+    apexlangName: title
+    attribute: 19
+    name: Title
+    appearance {
+        sequence: 190
+    }
+    builder {
+        translatable: true
+    }
+    dependingOn {
+        attribute: @attribute_15/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText: <p>This is the title (tooltip) text for the splitter bar. Providing a title for each splitter is helpful for accessibility especially when there are multiple splitters.</p>
+    }
+)
+
+customAttribute attribute_20 (
+    apexlangName: titleCollapse
+    attribute: 20
+    name: Title - Collapse
+    appearance {
+        sequence: 200
+    }
+    builder {
+        translatable: true
+    }
+    dependingOn {
+        attribute: @attribute_15/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText: <p>This is the title (tooltip) text for the splitter handle when the splitter is expanded. If not specified a default is provided. This attribute is translatable.</p>
+    }
+)
+
+customAttribute attribute_21 (
+    apexlangName: titleRestore
+    attribute: 21
+    name: Title - Restore
+    appearance {
+        sequence: 210
+    }
+    builder {
+        translatable: true
+    }
+    dependingOn {
+        attribute: @attribute_15/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText: <p>This is the title (tooltip) text for the splitter handle when the splitter is collapsed. If not specified a default is provided. This attribute is translatable.</p>
+    }
+)
+
+customAttribute attribute_22 (
+    apexlangName: executeJavascriptOnSplitterMove
+    attribute: 22
+    name: Execute Javascript on Splitter Move
+    type: javaScriptCode
+    appearance {
+        sequence: 220
+    }
+    dependingOn {
+        attribute: @attribute_15/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText: <p>Execute a function every time the splitter is moved.</p>
+    }
+    examples {
+        examples:
+            ```
+            <pre>function(event, info){
+                console.log(info.collapsed, ui.position, ui.lastPosition);
+            }</pre>
+            ```
+    }
+)
+
+customAttribute attribute_23 (
+    apexlangName: paddingFirstPanel
+    attribute: 23
+    name: Padding - First Panel
+    type: number
+    appearance {
+        sequence: 230
+    }
+    builder {
+        unit: pixels
+    }
+    default {
+        value: 16
+    }
+    dependingOn {
+        attribute: @attribute_15/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText: <p>The padding of the first subregion in pixels. If no value is provided, the default will be 16.</p>
+    }
+)
+
+customAttribute attribute_24 (
+    apexlangName: paddingSecondPanel
+    attribute: 24
+    name: Padding - Second Panel
+    type: number
+    appearance {
+        sequence: 240
+    }
+    builder {
+        unit: pixels
+    }
+    default {
+        value: 16
+    }
+    dependingOn {
+        attribute: @attribute_15/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText: <p>The padding of the first subregion in pixels. If no value is provided, the default will be 16.</p>
+    }
+)
+

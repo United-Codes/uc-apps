@@ -1,0 +1,2446 @@
+page 140 (
+    name: Resource Handler
+    alias: RESOURCE-HANDLER
+    title: "&{RESOURCE_HANDLER}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    javaScript {
+        executeWhenPageLoads:
+            ```javascript-browser
+            $("#source-help-dialog").on("dialogopen", function () {
+                $(this).dialog("option", {
+                    width: window.innerWidth - 32,
+                    height: window.innerHeight - 32,
+                    position: { my: "center", at: "center", of: window }
+                });
+            });
+            ```
+    }
+    help {
+        helpText: "&{HELP_TEXT_18}!RAW."
+    }
+
+    region PAREMETER_HELP (
+        name: PARAMETER HELP
+        title: "&{PARAMETER_HELP}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_5}!RAW."
+        }
+        layout {
+            sequence: 10
+            slot: dialogsDrawersAndPopups
+        }
+        appearance {
+            template: @/inline-dialog
+            templateOptions: [
+                #DEFAULT#
+                js-dialog-size720x480
+            ]
+        }
+    )
+
+    region format (
+        name: "{{FORMAT}}"
+        title: "&{FORMAT}."
+        type: staticContent
+        layout {
+            sequence: 30
+            parentRegion: @/content-holder
+            slot: regionBody
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--hideHeader js-addHiddenHeadingRoleDesc
+                t-Region--stacked
+                t-Region--scrollBody
+                t-Form--large
+            ]
+        }
+    )
+
+    region other (
+        name: "{{OTHER}}"
+        title: "&{OTHER}."
+        type: staticContent
+        layout {
+            sequence: 40
+            parentRegion: @/content-holder
+            slot: regionBody
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--hideHeader js-addHiddenHeadingRoleDesc
+                t-Region--stacked
+                t-Region--scrollBody
+                t-Form--large
+            ]
+        }
+    )
+
+    region parameters (
+        name: Parameters
+        title: "&{PARAMETERS}."
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select n001 id,
+                       c001 name,
+                       c002 bind_variable_name,
+                       c003 source_type,
+                       c004 access_method,
+                       c005 param_type,
+                       c006 comments
+                  from apex_collections
+                 where COLLECTION_NAME = 'ORDS_PARAMETERS'
+                   and n002 = :P140_HANDLER_ID
+                ```
+            pageItemsToSubmit: P140_HANDLER_ID
+        }
+        layout {
+            sequence: 20
+            parentRegion: @tabs
+            slot: tabs
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+            addRowIfEmpty: false
+        }
+        componentAppearance {
+            selectFirstRow: false
+        }
+        pagination {
+            type: page
+        }
+        messages {
+            whenNoDataFound: "&{NO_PARAMETERS_DEFINED}."
+        }
+        toolbar {
+            controls: [
+                searchCol
+                searchField
+                actionsMenu
+                resetButton
+            ]
+        }
+        enableUsersTo {
+            download: false
+        }
+        heading {
+            fixedTo: none
+        }
+        advanced {
+            savedReportMappingIdentifier: 20619587502519031
+        }
+
+        savedReport primary (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @ID
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @NAME
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @BIND_VARIABLE_NAME
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @SOURCE_TYPE
+                layout {
+                    sequence: 4
+                }
+            )
+
+            displayColumn (
+                column: @ACCESS_METHOD
+                layout {
+                    sequence: 5
+                }
+            )
+
+            displayColumn (
+                column: @PARAM_TYPE
+                layout {
+                    sequence: 6
+                }
+            )
+
+            displayColumn (
+                column: @COMMENTS
+                layout {
+                    sequence: 7
+                }
+            )
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+        )
+
+        column ACCESS_METHOD (
+            type: selectList
+            heading {
+                heading: "&{ACCESS_METHOD}."
+            }
+            lov {
+                type: staticValues
+                staticValues: STATIC:IN;IN,OUT;OUT,IN/OUT;INOUT
+                displayExtraValues: false
+                displayNullValue: false
+            }
+            layout {
+                sequence: 60
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: ACCESS_METHOD
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: useLov
+            }
+            help {
+                helpText: "&{HELP_TEXT_1}."
+            }
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column BIND_VARIABLE_NAME (
+            type: textField
+            heading {
+                heading: "&{BIND_VARIABLE}."
+            }
+            layout {
+                sequence: 50
+            }
+            validation {
+                valueRequired: true
+                maxLength: 4000
+            }
+            source {
+                databaseColumn: BIND_VARIABLE_NAME
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+            help {
+                helpText: "&{HELP_TEXT_2}."
+            }
+        )
+
+        column COMMENTS (
+            type: textarea
+            heading {
+                heading: "&{COMMENTS}."
+            }
+            layout {
+                sequence: 100
+            }
+            validation {
+                maxLength: 4000
+            }
+            source {
+                databaseColumn: COMMENTS
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: none
+            }
+            help {
+                helpText: "&{COMMENT_TEXT_FOR_THE_PARAMETER}."
+            }
+        )
+
+        column ID (
+            type: hidden
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: ID
+                dataType: number
+                primaryKey: true
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column NAME (
+            type: textField
+            heading {
+                heading: "&{NAME}."
+            }
+            layout {
+                sequence: 40
+            }
+            validation {
+                valueRequired: true
+                maxLength: 100
+            }
+            source {
+                databaseColumn: NAME
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+            help {
+                helpText: "&{HELP_TEXT_3}."
+            }
+        )
+
+        column PARAM_TYPE (
+            type: textField
+            heading {
+                heading: "&{DATA_TYPE}."
+            }
+            layout {
+                sequence: 90
+            }
+            validation {
+                valueRequired: true
+                maxLength: 4000
+            }
+            source {
+                databaseColumn: PARAM_TYPE
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+            help {
+                helpText: "&{HELP_TEXT_4}!RAW."
+            }
+        )
+
+        column SOURCE_TYPE (
+            type: selectList
+            heading {
+                heading: "&{SOURCE_TYPE}."
+            }
+            lov {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select APEX_LANG.GET_MESSAGE(p_name => 'HANDLER.PARAM_SOURCE.HTTP_HEADER') d,
+                           'HEADER' r
+                      from sys.dual
+                    UNION
+                    select APEX_LANG.GET_MESSAGE(p_name => 'HANDLER.PARAM_SOURCE.URI') d,
+                           'URI' r
+                      from sys.dual
+                    where :ACCESS_METHOD = 'IN'
+                    UNION
+                    select APEX_LANG.GET_MESSAGE(p_name => 'HANDLER.PARAM_SOURCE.RESPONSE') d,
+                           'RESPONSE' r
+                      from sys.dual
+                    where :ACCESS_METHOD = 'OUT'
+                    
+                    ```
+                displayExtraValues: false
+                displayNullValue: false
+            }
+            cascadingLov {
+                parentColumns: ACCESS_METHOD
+                itemsToSubmit: ACCESS_METHOD
+            }
+            layout {
+                sequence: 70
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: SOURCE_TYPE
+                dataType: varchar2
+            }
+            help {
+                helpText: "&{HELP_TEXT_5}."
+            }
+        )
+
+    )
+
+    region pars-ir (
+        name: PARS
+        title: "&{PREAUTHENTICATED_REQUESTS}."
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                WITH base AS (
+                    SELECT n001 id,
+                           n002 handler_id,
+                           n003 object_id,
+                           c001 alias,
+                           c002 source_type,
+                           ords_par.PAR_EXPIRATION_BY_ALIAS(c001) expiration_seconds,
+                           c049 created_by,
+                           d001 created_on
+                      FROM apex_collections
+                     WHERE collection_name = 'ORDS_PARS'
+                       AND n002 = :P140_HANDLER_ID
+                ),
+                parts AS (
+                    SELECT base.*,
+                           TRUNC(expiration_seconds / 31536000) years,
+                           TRUNC(MOD(expiration_seconds, 31536000) / 2592000) months,
+                           TRUNC(MOD(expiration_seconds, 2592000) / 86400) days,
+                           TRUNC(MOD(expiration_seconds, 86400) / 3600) hours,
+                           TRUNC(MOD(expiration_seconds, 3600) / 60) minutes,
+                           TRUNC(MOD(expiration_seconds, 60)) seconds
+                      FROM base
+                )
+                SELECT id,
+                       handler_id,
+                       object_id,
+                       alias,
+                       source_type,
+                       CASE
+                           WHEN expiration_seconds IS NULL THEN NULL
+                           ELSE COALESCE(
+                               NULLIF(
+                                   TRIM(
+                                       CASE WHEN years > 0 THEN
+                                           TO_CHAR(years) || ' ' ||
+                                           CASE WHEN years = 1 THEN 'Year' ELSE 'Years' END || ' '
+                                       END ||
+                                       CASE WHEN months > 0 THEN
+                                           TO_CHAR(months) || ' ' ||
+                                           CASE WHEN months = 1 THEN 'Month' ELSE 'Months' END || ' '
+                                       END ||
+                                       CASE WHEN days > 0 THEN
+                                           TO_CHAR(days) || ' ' ||
+                                           CASE WHEN days = 1 THEN 'Day' ELSE 'Days' END || ' '
+                                       END ||
+                                       CASE WHEN hours > 0 THEN
+                                           TO_CHAR(hours) || ' ' ||
+                                           CASE WHEN hours = 1 THEN 'Hour' ELSE 'Hours' END || ' '
+                                       END ||
+                                       CASE WHEN minutes > 0 THEN
+                                           TO_CHAR(minutes) || ' ' ||
+                                           CASE WHEN minutes = 1 THEN 'Minute' ELSE 'Minutes' END || ' '
+                                       END ||
+                                       CASE WHEN seconds > 0 THEN
+                                           TO_CHAR(seconds) || ' ' ||
+                                           CASE WHEN seconds = 1 THEN 'Second' ELSE 'Seconds' END
+                                       END
+                                   ),
+                                   ''
+                               ),
+                               'Expired'
+                           )
+                       END expiration,
+                       created_by,
+                       created_on
+                  FROM parts;
+                
+                ```
+        }
+        layout {
+            sequence: 30
+            parentRegion: @tabs
+            slot: tabs
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            htmlDomId: pars-report
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        messages {
+            whenNoDataFound: "&{NO_PARS_DEFINED}."
+        }
+        heading {
+            fixedTo: none
+        }
+        advanced {
+            savedReportMappingIdentifier: 25718666310655040
+        }
+
+        column ALIAS (
+            type: plainText
+            heading {
+                heading: "&{ALIAS}."
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column CREATED_BY (
+            type: plainText
+            heading {
+                heading: "&{CREATED_BY}."
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column CREATED_ON (
+            type: plainText
+            heading {
+                heading: "&{CREATED_ON}."
+            }
+            layout {
+                sequence: 90
+            }
+            appearance {
+                formatMask: DD-MON-YYYY HH:MIPM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column EXPIRATION (
+            type: plainText
+            heading {
+                heading: "&{EXPIRATION}."
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column HANDLER_ID (
+            type: plainText
+            heading {
+                heading: "&{HANDLER_ID}."
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column ID (
+            type: plainText
+            heading {
+                heading: "&{REVOKE}."
+                alignment: center
+            }
+            layout {
+                sequence: 10
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <button type="button"
+                            title="&{PREAUTH.DELETE_ALIAS alias=#ALIAS!ATTR#}."
+                            aria-label="&{PREAUTH.DELETE_ALIAS alias=#ALIAS!ATTR#}."
+                            data-alias="#ALIAS!ATTR#"
+                            class="t-Button t-Button--noLabel t-Button--icon js-delete-alias">
+                      <span aria-hidden="true" class="t-Icon fa fa-trash-o"></span>
+                    </button>
+                    ```
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column OBJECT_ID (
+            type: plainText
+            heading {
+                heading: "&{OBJECT_ID}."
+                alignment: end
+            }
+            layout {
+                sequence: 60
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column SOURCE_TYPE (
+            type: plainText
+            heading {
+                heading: "&{SOURCE_TYPE}."
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: "&{PREAUTHENTICATED_REQUESTS}."
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ALIAS (
+                sequence: 1
+            )
+
+            displayColumn CREATED_ON (
+                sequence: 3
+            )
+
+            displayColumn EXPIRATION (
+                sequence: 2
+            )
+
+            displayColumn ID (
+                sequence: 4
+            )
+
+            sort (
+                column: CREATED_ON
+                sort {
+                    direction: desc
+                    sequence: 1
+                }
+            )
+
+        )
+
+    )
+
+    region resource-handler (
+        name: Resource Handler
+        title: "&{RESOURCE_HANDLER}."
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @/content-holder
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--stacked
+                t-Region--scrollBody
+                t-Form--large
+            ]
+        }
+    )
+
+    region source (
+        name: SOURCE
+        title: "&{SOURCE}."
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @tabs
+            slot: tabs
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region source-help (
+        name: SOURCE_ HELP
+        title: "&{PARAMETER_HELP}."
+        type: staticContent
+        source {
+            htmlCode:
+                ```html
+                <h2>Explicit (Named) Parameters</h2>
+                Enter the source implementation for the selected HTTP method. The implementation may be a simple SQL statement or a
+                complex PL/SQL block. Source implementations may reference values from the URL, HTTP Headers or HTTP Body using standard
+                bind variable syntax. <br />
+                <br />
+                For example, the implementation of a GET method with the following URI:<br />
+                <pre>http://example.com/ords/mySchema/hr/employees/:id</pre>
+                might have the following source implementation which references the ID passed on the URL:<br />
+                <pre>select * from emp
+                where empno = :id</pre>
+                Alternatively, the implementation of a PUT method with the same URI:
+                <pre>http://example.com/ords/mySchema/hr/employees/:id</pre>
+                along with the following Parameter definitions:<br />
+                <br />
+                <div class="t-Report-tableWrap">
+                    <table class="t-Report-report">
+                        <tr>
+                            <th scope="col" class="t-Report-colHead u-tL">Name</th>
+                            <th scope="col" class="t-Report-colHead u-tL">Bind Variable</th>
+                            <th scope="col" class="t-Report-colHead u-tL">Source Type</th>
+                            <th scope="col" class="t-Report-colHead u-tL">Access Method</th>
+                            <th scope="col" class="t-Report-colHead u-tL">Data Type</th>
+                        </tr>
+                        <tr>
+                            <td class="t-Report-cell">ID</td>
+                            <td class="t-Report-cell">id</td>
+                            <td class="t-Report-cell">HTTP Header</td>
+                            <td class="t-Report-cell">IN</td>
+                            <td class="t-Report-cell">STRING</td>
+                        </tr>
+                        <tr>
+                            <td class="t-Report-cell">X-APEX-FORWARD</td>
+                            <td class="t-Report-cell">location</td>
+                            <td class="t-Report-cell">HTTP Header</td>
+                            <td class="t-Report-cell">OUT</td>
+                            <td class="t-Report-cell">STRING</td>
+                        </tr>
+                        <tr>
+                            <td class="t-Report-cell">X-APEX-STATUS-CODE</td>
+                            <td class="t-Report-cell">status</td>
+                            <td class="t-Report-cell">HTTP Header</td>
+                            <td class="t-Report-cell">out</td>
+                            <td class="t-Report-cell">INTEGER</td>
+                        </tr>
+                    </table>
+                </div>
+                <br />
+                might have the following source implementation:
+                <pre>begin
+                    update emp set ename    = :ename,
+                                   job      = :job,
+                                   hiredate = :hiredate,
+                                   mgr      = :mgr,
+                                   sal      = :sal,
+                                   comm     = :comm,
+                                   deptno   = :deptno
+                             where empno = :id;
+                    --
+                    :status := 200;
+                    :location := :id;
+                    --
+                exception
+                    when others then
+                        :status := 400;
+                end;
+                </pre>
+                <strong>Note:</strong> Values referenced by bind variables that are not passed on the URL or in the HTTP header are
+                passed across as part of the HTTP bodyin a format matching that designated in the method definition. For instance a JSON
+                package as follows:
+                <pre>
+                { "empno": 7369,
+                  "ename": "SMITH",
+                  "job": "CLERK",
+                  "hiredate": "1980-12-17T08:00:00Z",
+                  "mgr": 7902,
+                  "sal": 800,
+                  "deptno": 20
+                }
+                </pre>
+                
+                <h2>Implicit Parameters</h2>
+                Implicit Parameters are available to all REST service handlers and are not explicitly defined by the user.
+                <div class="t-Report-tableWrap">
+                    <table class="t-Report-report">
+                            <tr>
+                                <th scope="col" class="t-Report-colHead u-tL">Name</th>
+                                <th scope="col" class="t-Report-colHead u-tL">Type</th>
+                                <th scope="col" class="t-Report-colHead u-tL">Access Mode</th>
+                                <th scope="col" class="t-Report-colHead u-tL">HTTP Header</th>
+                                <th scope="col" class="t-Report-colHead u-tL">Description</th>
+                                <th scope="col" class="t-Report-colHead u-tL">Introduced</th>
+                            </tr>
+                        <tr>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">:body</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>BLOB</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>IN</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>N/A</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>Specifies the body of the request as a temporary
+                                        BLOB.</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>2.0</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">:body_text</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>CLOB</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>IN</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>N/A</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>Specifies the body of the request as a temporary
+                                        CLOB.</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>18.3</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t-Report-cell">
+                                    <code class="codeph">:body_json</code></td>
+                                <td class="t-Report-cell">
+                                    <p>CLOB</p>
+                                </td>
+                                <td class="t-Report-cell">IN</td>
+                                <td class="t-Report-cell">N/A</td>
+                                <td class="t-Report-cell">Specifies the body of the
+                                    request as a temporary CLOB in JSON
+                                    format.</td>
+                                <td class="t-Report-cell">24.1</td>
+                            </tr>
+                            <tr>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">:content_type</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>VARCHAR</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>IN</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">Content-Type</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                
+                                    <p>Specifies the MIME type of the request body, as
+                                        indicated by the Content-Type request header.</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>2.0</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">:current_user</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>VARCHAR</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>IN</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>N/A</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>Specifies the authenticated user for the request. If no
+                                        user is authenticated, then the value is set to null.</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>2.0</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">:forward_location</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>VARCHAR</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>OUT</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">X-ORDS-FORWARD-LOCATION</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>Specifies the location where Oracle REST Data Services
+                                        must forward a GET request to produce the response for this
+                                        request.</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>18.3</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">:fetch_offset</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>NUMBER</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>IN</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>N/A</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>Specifies the zero-based offset of the first row to be
+                                        displayed on a page.</p>
+                
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>18.3</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">:fetch_size</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>NUMBER</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>IN</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>N/A</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>Specifies the maximum number of rows to be retrieved on
+                                        a page.</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>18.3</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">:page_offset</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>NUMBER</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>IN</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>N/A</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>Specifies the zero based page offset in a paginated
+                                        request. </p>
+                                    <p><span class="bold">Note:</span>
+                                        <code class="codeph">The :page_offset</code> parameter is deprecated. Use
+                                        <code class="codeph">:row_offset</code> parameter instead.
+                                    </p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>2.0</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">:page_size</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>NUMBER</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>IN</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>N/A</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>Specifies the maximum number of rows to be retrieved on a
+                                        page.</p>
+                                    <p>The <code class="codeph">:page_size</code> parameter is deprecated.
+                                        Use <code class="codeph">:fetch_size parameter </code>instead.
+                                    </p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>2.0</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">:row_offset</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>NUMBER</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>IN</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>N/A</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>Specifies the one-based index of the first row to be
+                                        displayed in a paginated request.</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>3.0</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">:row_count</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>NUMBER</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>IN</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>N/A</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>Specifies the one-based index of the last row to be
+                                        displayed in a paginated request.</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>3.0</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">:status_code</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>NUMBER</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>OUT</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p><code class="codeph">X-ORDS-STATUS-CODE</code></p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>Specifies the HTTP status code for the request.</p>
+                                </td>
+                                <td class="t-Report-cell">
+                                    <p>18.3</p>
+                                </td>
+                            </tr>
+                        </table>
+                </div>
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: dialogsDrawersAndPopups
+        }
+        appearance {
+            template: @/inline-dialog
+            templateOptions: [
+                #DEFAULT#
+                js-dialog-size720x480
+            ]
+        }
+        advanced {
+            htmlDomId: source-help-dialog
+        }
+    )
+
+    region tabs (
+        name: "{{TABS}}"
+        title: "&{TABS}."
+        type: staticContent
+        layout {
+            sequence: 50
+            parentRegion: @/content-holder
+            slot: regionBody
+        }
+        appearance {
+            template: @/tabs-container
+            templateOptions: [
+                #DEFAULT#
+                js-useLocalStorage
+                t-TabsRegion-mod--simple
+            ]
+        }
+    )
+
+    pageItem P140_COMMMENTS (
+        type: textarea
+        label {
+            label: "&{COMMMENTS}."
+            alignment: left
+        }
+        settings {
+            charCounter: true
+        }
+        layout {
+            sequence: 30
+            region: @other
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 80
+            height: 5
+        }
+        validation {
+            maxLength: 4000
+        }
+    )
+
+    pageItem P140_DELETE_ALIAS (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 10
+            region: @pars-ir
+            slot: regionBody
+        }
+    )
+
+    pageItem P140_FORMAT (
+        type: selectList
+        label {
+            label: "&{FORMAT}."
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:JSON,CSV
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 10
+            region: @format
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: static
+            staticValue: json
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: "&{HELP_TEXT_49}!RAW."
+        }
+    )
+
+    pageItem P140_FORMAT_BINARY (
+        type: displayOnly
+        label {
+            label: "&{FORMAT}."
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 30
+            region: @format
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Binary Representation
+        }
+    )
+
+    pageItem P140_FORMAT_JSON (
+        type: displayOnly
+        label {
+            label: "&{FORMAT}."
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 20
+            region: @format
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: static
+            staticValue: JSON
+        }
+    )
+
+    pageItem P140_HANDLER_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @resource-handler
+            slot: regionBody
+        }
+    )
+
+    pageItem P140_ITEMS_PER_PAGE (
+        type: numberField
+        label {
+            label: "&{PAGINATION_SIZE}."
+            alignment: left
+        }
+        settings {
+            minValue: 0
+            maxValue: 10000
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 20
+            region: @other
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        default {
+            type: static
+            staticValue: 25
+        }
+        help {
+            helpText: "&{HELP_TEXT_51}!RAW."
+        }
+    )
+
+    pageItem P140_METHOD (
+        type: selectList
+        label {
+            label: "&{METHOD}."
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT d, r 
+                from 
+                (select 1 ord, 'GET' d, 'GET'r
+                  from sys.dual
+                 UNION 
+                 select 2 ord, 'POST' d, 'POST'r
+                  from sys.dual
+                 UNION 
+                 select 3 ord, 'PUT' d, 'PUT'r
+                  from sys.dual
+                 UNION 
+                 select 4 ord, 'DELETE' d, 'DELETE'r
+                  from sys.dual
+                ) a
+                where a.d not in (
+                SELECT c002
+                  from apex_collections
+                 where collection_name = 'ORDS_HANDLERS'
+                   and n002 = :P140_TEMPLATE_ID)
+                order by ord asc
+                ```
+            displayNullValue: false
+        }
+        layout {
+            sequence: 80
+            region: @resource-handler
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        validation {
+            valueRequired: true
+        }
+        readOnly {
+            type: itemIsNotNull
+            item: P140_HANDLER_ID
+        }
+        help {
+            helpText: "&{HELP_TEXT_47}!RAW."
+        }
+    )
+
+    pageItem P140_MIME_TYPES_ALLOWED (
+        type: selectMany
+        label {
+            label: "&{MIME_TYPES_ALLOWED}."
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:application/json;application/json,text/csv;text/csv,text/plain;text/plain,text/html;text/html,text/xml;text/xml
+        }
+        multipleValues {
+            separator: ,
+        }
+        layout {
+            sequence: 10
+            region: @other
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--large
+            ]
+            width: 30
+        }
+        help {
+            helpText: "&{HELP_TEXT_50}!RAW."
+        }
+    )
+
+    pageItem P140_MODULE_BASE_PATH (
+        type: textField
+        label {
+            label: "&{MODULE_BASE_PATH}."
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @resource-handler
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P140_MODULE_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @resource-handler
+            slot: regionBody
+        }
+    )
+
+    pageItem P140_MODULE_NAME (
+        type: textField
+        label {
+            label: "&{RESTFUL_SERVICE_MODULE}."
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @resource-handler
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P140_SOURCE (
+        type: plugin/ucAceSqlCodeEditorItem
+        label {
+            label: "&{SOURCE}."
+            alignment: left
+        }
+        settings {
+            height: 400
+            fontSize: 13
+        }
+        layout {
+            sequence: 50
+            region: @source
+            slot: regionBody
+            startNewRow: false
+            column: 1
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+    )
+
+    pageItem P140_SOURCE_TYPE (
+        type: selectList
+        label {
+            label: "&{SOURCE_TYPE}."
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @method-source-type
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 90
+            region: @resource-handler
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        help {
+            helpText: "&{HELP_TEXT_48}!RAW."
+        }
+    )
+
+    pageItem P140_SOURCE_TYPE_PLSQL (
+        type: displayOnly
+        label {
+            label: "&{SOURCE_TYPE}."
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 100
+            region: @resource-handler
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: PL/SQL
+        }
+    )
+
+    pageItem P140_TEMPLATE_ID (
+        type: hidden
+        layout {
+            sequence: 30
+            region: @resource-handler
+            slot: regionBody
+        }
+    )
+
+    pageItem P140_URI (
+        type: displayOnly
+        label {
+            label: "&{FULL_URI}."
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 70
+            region: @resource-handler
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: <button class="a-Button a-Button--noLabel a-Button--withIcon a-Button--small" onclick="void(0);" aria-label="&APP_TEXT$REST_WS_COPY_TO_CLIPBOARD_ARIA." type="button"  title="&APP_TEXT$REST_WS_COPY_TO_CLIPBOARD." data-clipboard-source="#P140_URI" style="margin-left:5px;"><span class="a-Icon icon-copy" aria-hidden="true"></span></button>
+        }
+        source {
+            type: staticValue
+            staticValue: &G_APEX_PATH.&G_SCHEMA_ALIAS.&P140_MODULE_BASE_PATH.&P140_URI_TEMPLATE.
+            used: always
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P140_HANDLER_ID
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P140_URI_TEMPLATE (
+        type: textField
+        label {
+            label: "&{URI_TEMPLATE}."
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @resource-handler
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: "&{CANCEL}."
+        layout {
+            sequence: 10
+            region: @resource-handler
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 130
+                items: {
+                    P0_SELECTED_NODE: MT&P140_TEMPLATE_ID.
+                    P130_TEMPLATE_ID: &P140_TEMPLATE_ID.
+                }
+                action: resetPagination
+            }
+        }
+    )
+
+    button create-handler (
+        buttonName: CREATE_HANDLER
+        label: "&{CREATE_HANDLER}."
+        layout {
+            sequence: 30
+            region: @resource-handler
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P140_HANDLER_ID
+        }
+    )
+
+    button create-par (
+        buttonName: CREATE_PAR
+        label: "&{CREATE_PAR}."
+        layout {
+            sequence: 10
+            region: @pars-ir
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-chevron-right
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 200
+                items: {
+                    P200_METHOD: &P140_METHOD.
+                    P200_MODULE_NAME: &P140_MODULE_NAME.
+                    P200_URI_TEMPLATE: &P140_URI_TEMPLATE.
+                }
+                clearCache: 200
+            }
+        }
+    )
+
+    button delete-handler (
+        buttonName: DELETE_HANDLER
+        label: "&{DELETE}."
+        layout {
+            sequence: 20
+            region: @resource-handler
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P140_HANDLER_ID
+        }
+    )
+
+    button paremeters-help (
+        buttonName: PAREMETERS_HELP
+        label: "&{PAREMETERS_HELP}."
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: #DEFAULT#
+            icon: fa-question-circle-o
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button source-help (
+        buttonName: SOURCE_HELP
+        label: "&{SOURCE_HELP}."
+        layout {
+            sequence: 10
+            region: @source
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: #DEFAULT#
+            icon: fa-question-circle-o
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button update-handler (
+        buttonName: UPDATE_HANDLER
+        label: "&{APPLY_CHANGES}."
+        layout {
+            sequence: 40
+            region: @resource-handler
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P140_HANDLER_ID
+        }
+    )
+
+    dynamicAction change-of-source-type (
+        name: Change of Source Type
+        execution {
+            sequence: 60
+            eventScope: dynamic
+        }
+        when {
+            selectionType: items
+            items: P140_SOURCE_TYPE
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    if ($('#P140_METHOD').find(":selected").val() == 'GET'|| $('#P140_METHOD').val() == 'GET') {
+                       if  ($('#P140_SOURCE_TYPE').find(":selected").val() == 'query') {
+                           $x_Show('P140_FORMAT');
+                           $x_Hide('P140_FORMAT_JSON');
+                           $x_Hide('P140_FORMAT_BINARY');
+                       } else if ($('#P140_SOURCE_TYPE').find(":selected").val() == 'media') {
+                           $x_Show('P140_FORMAT_BINARY');
+                           $x_Hide('P140_FORMAT_JSON');
+                           $x_Hide('P140_FORMAT');
+                       } else {
+                           $x_Show('P140_FORMAT_JSON');
+                           $x_Hide('P140_FORMAT_BINARY');
+                           $x_Hide('P140_FORMAT');
+                       }  
+                        
+                    }
+                    ```
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction display-parameter-help_1 (
+        name: Display Parameter Help
+        execution {
+            sequence: 30
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @paremeters-help
+        }
+
+        action native-open-region (
+            action: openRegion
+            affectedElements {
+                selectionType: region
+                region: @PAREMETER_HELP
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction process-delete (
+        name: Process Delete
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @delete-handler
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.confirm(apex.lang.getMessage('CONFIRM.DELETE_HANDLER'),'DELETE_HANDLER');
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction refresh-pars-on-dialog-closed (
+        name: Refresh PARS on Dialog Closed
+        execution {
+            sequence: 70
+        }
+        when {
+            event: apexafterclosecanceldialog
+            selectionType: button
+            button: @create-par
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @pars-ir
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction revoke-par (
+        name: Revoke Par
+        execution {
+            sequence: 80
+            eventScope: dynamic
+            staticContainer: #SR_pars-report
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .js-delete-alias
+        }
+
+        action native-confirm (
+            action: confirm
+            settings {
+                title: "&{REVOKE_PREAUTHENTICATED_REQUEST}."
+                message: "&{ATTRIBUTES}."
+                style: warning
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: ORDS_PAR.revoke_par_by_alias(p_par_alias => :P140_DELETE_ALIAS);
+                itemsToSubmit: P140_DELETE_ALIAS
+                showProcessing: true
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh (
+            action: submitPage
+            execution {
+                sequence: 40
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: this.triggeringElement.dataset.alias
+            }
+            affectedElements {
+                selectionType: items
+                items: P140_DELETE_ALIAS
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction show-source-help (
+        name: Show Source Help
+        execution {
+            sequence: 40
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @source-help
+        }
+
+        action native-open-region (
+            action: openRegion
+            affectedElements {
+                selectionType: region
+                region: @source-help
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction toggle-items-method-get (
+        name: Toggle items METHOD = GET
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P140_METHOD
+        }
+        clientSideCondition {
+            type: item=value
+            item: P140_METHOD
+            value: GET
+        }
+
+        action native-hide (
+            name: Hide Source Type PL/SQL
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P140_SOURCE_TYPE_PLSQL
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
+        action native-hide_1 (
+            name: Hide Source Type and Items Per Page
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: [
+                    P140_SOURCE_TYPE
+                    P140_ITEMS_PER_PAGE
+                ]
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action native-hide_2 (
+            name: Hide Format Region
+            action: hide
+            affectedElements {
+                selectionType: region
+                region: @format
+            }
+            execution {
+                sequence: 20
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action native-set-value (
+            name: Set Source Type to PL/SQL
+            action: setValue
+            settings {
+                value: plsql
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P140_SOURCE_TYPE
+            }
+            execution {
+                sequence: 40
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action native-show (
+            name: Show Source Type and Items Per Page
+            action: show
+            affectedElements {
+                selectionType: items
+                items: [
+                    P140_SOURCE_TYPE
+                    P140_ITEMS_PER_PAGE
+                ]
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        action native-show_1 (
+            name: "Show FORMAT region "
+            action: show
+            affectedElements {
+                selectionType: region
+                region: @format
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-show_2 (
+            name: Show Source Type PL/SQL
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P140_SOURCE_TYPE_PLSQL
+            }
+            execution {
+                sequence: 30
+                fireWhenEventResultIs: false
+            }
+        )
+
+    )
+
+    dynamicAction toggle-items-method-in-put-post (
+        name: Toggle Items  METHOD in PUT POST
+        execution {
+            sequence: 50
+        }
+        when {
+            selectionType: items
+            items: P140_METHOD
+        }
+        clientSideCondition {
+            type: itemIsInList
+            item: P140_METHOD
+            list: [
+                PUT
+                POST
+            ]
+        }
+
+        action native-hide (
+            name: Hide Mime Types Allowed
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P140_MIME_TYPES_ALLOWED
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action native-show (
+            name: Show Mine Types Allowed
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P140_MIME_TYPES_ALLOWED
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    validation validate-bind-variable-name (
+        name: Validate Bind Variable Name
+        execution {
+            sequence: 20
+        }
+        validation {
+            editableRegion: @parameters
+            type: columnMatchesRegexp
+            column: BIND_VARIABLE_NAME
+            regexp: "^([a-zA-Z0-9_]*)$"
+        }
+        error {
+            errorMessage: "&{HANDLER.PARAMETER_UNDERSCORE_ONLY column_header=#COLUMN_HEADER#}."
+            associatedColumn: BIND_VARIABLE_NAME
+        }
+    )
+
+    validation validate-param-name (
+        name: Validate Param Name
+        execution {
+            sequence: 10
+        }
+        validation {
+            editableRegion: @parameters
+            type: columnMatchesRegexp
+            column: NAME
+            regexp: "^([-a-zA-Z0-9_\\.]*)$"
+        }
+        error {
+            errorMessage: "&{HANDLER.PARAMETER_DASH_PERIOD column_header=#COLUMN_HEADER#}."
+            associatedColumn: NAME
+        }
+    )
+
+    process create-changed-params-colleciton (
+        name: Create CHANGED_PARAMS Colleciton
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin 
+                apex_collection.create_or_truncate_collection('CHANGED_PARAMS');
+                END;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 24011156570693832
+        }
+    )
+
+    process fetch-row-from-ords-handlers-collection (
+        name: Fetch row from ORDS_HANDLERS collection
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                DECLARE 
+                    l_handler_id          number;
+                    l_template_id         number;
+                    l_source_type         varchar2(255);
+                    l_method              varchar2(10);
+                    l_mimes_allowed       varchar2(255);
+                    l_items_per_page      number;
+                    l_comments            varchar2(4000);
+                    l_module_id           number;
+                    l_source              clob;
+                BEGIN
+                
+                -- Get the Handler information from the collection
+                   select 
+                       n001 handler_id,
+                       n002 template_id,
+                       c001 source_type, 
+                       c002 method,
+                       c003 mimes_allowed,
+                       n003 items_per_page,
+                       c004 comments,
+                       clob001 source
+                  INTO 
+                      l_handler_id,
+                      l_template_id,   
+                      l_source_type,   
+                      l_method,        
+                      l_mimes_allowed, 
+                      l_items_per_page,
+                      l_comments,
+                      l_source
+                  from apex_collections 
+                 where collection_name = 'ORDS_HANDLERS'
+                   and (n001 = :P140_HANDLER_ID
+                        OR
+                        (c002 = :P140_METHOD
+                         and
+                         n002 = :P140_TEMPLATE_ID)
+                       );
+                  
+                -- Assign the values to the page items
+                   :P140_HANDLER_ID      := l_handler_id;
+                   :P140_TEMPLATE_ID     := l_template_id;
+                   :P140_METHOD          := l_method;
+                   :P140_SOURCE_TYPE     := case l_source_type
+                                            when 'json/collection' then 'collection'
+                                            when 'json/item' then 'item'
+                                            when 'json/query'then 'query'
+                                            when 'csv/query' then 'query'
+                                            when 'json/query;type=single' then 'onerow'
+                                            when 'json/query;type=feed' then 'feed'
+                                            when 'plsql/block' then 'plsql'
+                                            when 'resource/lob'then 'media'
+                                            end;
+                   :P140_FORMAT          := case l_source_type 
+                                            when 'csv/query' then 'csv'
+                                            else 'json'
+                                            end;
+                   :P140_MIME_TYPES_ALLOWED   := l_mimes_allowed;
+                   :P140_ITEMS_PER_PAGE  := l_items_per_page;
+                   :P140_COMMENTS        := l_comments;
+                   :P140_SOURCE          := l_source;
+                   
+                -- Now we need to get the MODULE name
+                select n001 id
+                  into l_module_id 
+                  from apex_collections
+                 where collection_name = 'ORDS_MODULES'
+                   and n001 = (select n002 
+                                 from apex_collections
+                                where collection_name = 'ORDS_TEMPLATES'
+                                  and n001 = l_template_id);
+                           
+                :P140_MODULE_ID := l_module_id;
+                -- 
+                :P0_SELECTED_NODE := 'TH'||l_handler_id;
+                   
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 24011316699693834
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P140_HANDLER_ID
+        }
+    )
+
+    process get-module-name (
+        name: Get Module Name
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                 select c001 module_name, 
+                       case when substr(c002,1,1) = '/' then c002
+                            else '/'||c002
+                       end base_path 
+                  into :P140_MODULE_NAME,
+                       :P140_MODULE_BASE_PATH
+                  from apex_collections
+                 where COLLECTION_NAME= 'ORDS_MODULES'
+                   and n001 = :P140_MODULE_ID;
+                ```
+        }
+        execution {
+            sequence: 20
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 24011461054693835
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P140_MODULE_ID
+        }
+    )
+
+    process get-template-name (
+        name: Get Template Name
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                select c001
+                  into :P140_URI_TEMPLATE
+                  from apex_collections
+                 where COLLECTION_NAME= 'ORDS_TEMPLATES'
+                   and n001 = :P140_TEMPLATE_ID;
+                ```
+        }
+        execution {
+            sequence: 30
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 24011537709693836
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P140_TEMPLATE_ID
+        }
+    )
+
+    process parameters-save-interactive-grid-data (
+        name: Parameters - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @parameters
+        target {
+            targetType: plsqlCode
+            dmlPlsqlCode:
+                ```plsql
+                BEGIN 
+                  apex_collection.add_member(p_collection_name => 'CHANGED_PARAMS',
+                                             p_n001            => :ID,
+                                             p_c001            => :NAME,
+                                             p_c002            => :BIND_VARIABLE_NAME,
+                                             p_c003            => :SOURCE_TYPE,
+                                             p_c004            => :ACCESS_METHOD,
+                                             p_c005            => :PARAM_TYPE,
+                                             p_c006            => :COMMENTS,
+                                             p_c007            => :APEX$ROW_STATUS);
+                end;
+                ```
+        }
+        lockRow {
+            lockRow: false
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 24008844556693809
+        }
+        serverSideCondition {
+            executionScope: allSubmittedRows
+        }
+    )
+
+    process process-changed-handler (
+        name: Process Changed Handler
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                BEGIN 
+                  rws_rest_ws.process_rest_ws_request(p_request=> :REQUEST, p_parse_as => :P0_CURRENT_SCHEMA);
+                  -- Set Handler ID to -1 to force refresh of details after creating new handler
+                  :P140_HANDLER_ID := -1;
+                END;
+                ```
+        }
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 24011243366693833
+        }
+    )
+
+)
+

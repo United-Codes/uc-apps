@@ -1,0 +1,44 @@
+lov rest-object-types (
+    name: REST_OBJECT_TYPES
+    source {
+        location: staticValues
+    }
+
+    entry function (
+        sequence: 5
+        display: "&{FUNCTION}."
+        return: FUNCTION
+    )
+
+    entry mview (
+        sequence: 6
+        display: "&{MATERIALIZED_VIEW}."
+        return: MVIEW
+    )
+
+    entry package (
+        sequence: 3
+        display: "&{PACKAGE}."
+        return: PACKAGE
+    )
+
+    entry procedure (
+        sequence: 4
+        display: "&{PROCEDURE}."
+        return: PROCEDURE
+    )
+
+    entry table (
+        sequence: 1
+        display: "&{TABLE}."
+        return: TABLE
+    )
+
+    entry view (
+        sequence: 2
+        display: "&{VIEW}."
+        return: VIEW
+    )
+
+)
+

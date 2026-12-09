@@ -1,0 +1,95 @@
+theme universal-theme (
+    name: Universal Theme
+    themeNumber: 42
+    baseTheme: ut-26.2
+    style {
+        currentThemeStyle: @uc-light
+    }
+    javaScript {
+        fileUrls: [
+            #APEX_FILES#libraries/apex/#MIN_DIRECTORY#widget.stickyWidget#MIN#.js?v=#APEX_VERSION#
+            #THEME_FILES#js/theme42#MIN#.js?v=#APEX_VERSION#
+        ]
+    }
+    css {
+        fileUrls: #THEME_FILES#css/Core#MIN#.css?v=#APEX_VERSION#
+    }
+    componentDefaults {
+        page: @/standard
+        navigationBarList: @/navigation-bar
+        navigationMenuListPosition: side
+        navigationMenuListTop: @/top-navigation-menu
+        navigationMenuListSide: @/side-navigation-menu
+        loginPage: @/login
+        errorPage: @/login
+        printerFriendlyPage: @/standard
+        breadcrumb: @/breadcrumb
+        button: @/text
+        defaultLabel: @/optional-floating
+        optionalLabel: @/optional-floating
+        requiredLabel: @/required-floating
+        list: @/links-list
+        region: @/standard
+        classicReport: @/standard
+    }
+    regionDefaults {
+        breadcrumbs: @/title-bar
+        charts: @/standard
+        forms: @/standard
+        lists: @/standard
+        reports: @/standard
+        wizards: @/standard
+        interactiveReports: @/interactive-report
+    }
+    dialogDefaults {
+        dialogContentRegion: @/blank-with-attributes
+        dialogButtonRegion: @/buttons-container
+        dialogPage: @/modal-dialog
+    }
+    icons {
+        library: fontApex
+    }
+    advanced {
+        filePrefix: #APEX_FILES#themes/theme_42/26.2/
+        identifier: UNIVERSAL_THEME
+    }
+
+    style iris-copy-1 (
+        name: Original REST Workshop
+        css {
+            fileUrls: [
+                #APEX_FILES#libraries/oracle-fonts/oraclesans-apex#MIN#.css?v=#APEX_VERSION#
+                #APP_FILES#css/rws#MIN#.css
+            ]
+        }
+        themeRollerAttributes {
+            inputParameterFileUrls: #THEME_FILES#less/theme/Iris.less
+            outputCssFileUrl: #THEME_DB_FILES#26412350826963482.css
+            jsonConfig: "{\"classes\":[],\"vars\":{},\"customCSS\":\":root {\\n    --ut-breadcrumb-item-active-font-weight: 700;\\n}\",\"useCustomLess\":\"N\"}"
+        }
+        advanced {
+            endUserCanPick: true
+            accessibilityTested: true
+        }
+    )
+
+    style uc-light (
+        name: United Codes - Light
+        css {
+            fileUrls: [
+                #THEME_FILES#css/Iris#MIN#.css?v=#APEX_VERSION#
+                #APP_FILES#css/uc-light/fonts/kobenhavn-sans.css
+                #APP_FILES#css/uc-light/design-system.css
+                #APP_FILES#css/uc-light/theme-style-uc-light.css
+                #APP_FILES#css/uc-light/apex-uc-overrides.css
+                #APP_FILES#css/uc-light/rws-uc.css
+            ]
+        }
+        advanced {
+            endUserCanPick: true
+            accessibilityTested: true
+        }
+    )
+
+)
+

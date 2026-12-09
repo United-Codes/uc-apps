@@ -1,0 +1,157 @@
+page 107 (
+    name: De-Register Schema
+    alias: DE-REGISTER-SCHEMA
+    title: "&{DEREGISTER_SCHEMA}."
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_12}!RAW."
+    }
+
+    region new (
+        name: New
+        title: "&{NEW}."
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region warning (
+        name: Warning
+        title: "&{WARNING}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_1}!RAW."
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--horizontal
+                t-Alert--defaultIcons
+                t-Alert--warning
+            ]
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: "&{CANCEL}."
+        layout {
+            sequence: 10
+            region: @new
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button deregister-schema (
+        buttonName: DEREGISTER_SCHEMA
+        label: "&{DEREGISTER_SCHEMA}."
+        layout {
+            sequence: 10
+            region: @new
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction close-dialog (
+        name: Close Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-close (
+            action: closeDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process drop-schema-from-ords (
+        name: DROP SCHEMA FROM ORDS
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                BEGIN
+                    rws_rest_ws.drop_rest(:P0_CURRENT_SCHEMA);
+                
+                -- Clear out collections so they are empty 
+                   apex_collection.delete_collection('ORDS_SCHEMAS');
+                   apex_collection.delete_collection('ORDS_MODULES');
+                   apex_collection.delete_collection('ORDS_TEMPLATES');
+                   apex_collection.delete_collection('ORDS_HANDLERS');
+                   apex_collection.delete_collection('ORDS_PARAMETERS');
+                   apex_collection.delete_collection('ORDS_PRIVILEGES');
+                   apex_collection.delete_collection('ORDS_ROLES');
+                   apex_collection.delete_collection('ORDS_ENABLED_OBJECTS');
+                   apex_collection.delete_collection('ORDS_PRIVILEGE_ROLES');
+                   apex_collection.delete_collection('ORDS_PRIVILEGE_MODULES');
+                   apex_collection.delete_collection('ORDS_PRIVILEGE_MAPPINGS');
+                -- 
+                  :P105_SCHEMA_ALIAS := null;
+                END;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 18295336745890733
+        }
+        serverSideCondition {
+            whenButtonPressed: @deregister-schema
+        }
+    )
+
+    branch (
+        name: Go To Page 100
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 100
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

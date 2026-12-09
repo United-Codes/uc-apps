@@ -1,0 +1,430 @@
+customAttribute allowexternalrefs (
+    apexlangName: allowExternalRefs
+    attribute: 18
+    name: Allow External References
+    type: yesNo
+    appearance {
+        sequence: 180
+    }
+    help {
+        helpText: Off (recommended) refuses descriptions with a $ref that points outside the document, because Swagger UI would download those addresses from the user's browser. On allows them; use it only for trusted descriptions that are split across files.
+    }
+    examples {
+        examples: "<p><code>Off</code>: a description containing <code>{\"$ref\": \"https://example.com/schemas.json\"}</code> shows an error instead of downloading it.</p>"
+    }
+)
+
+customAttribute apiitem (
+    apexlangName: apiItem
+    attribute: 3
+    name: Page Item
+    type: pageItem
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 30
+    }
+    dependingOn {
+        attribute: @apisource/component
+        conditionType: =
+        value: item
+    }
+    help {
+        helpText: Page item whose value is the API description as JSON text. The region reads the item's current value and reloads when the item changes. Use a hidden item filled by a computation or process, or a textarea for pasted JSON.
+    }
+    examples {
+        examples: <p><code>P1_SPEC</code>, a hidden item filled before the page renders by a PL/SQL process:</p><pre>select spec_json into :P1_SPEC<br>  from my_api_specs<br> where api_name = 'employees';</pre>
+    }
+)
+
+customAttribute apiplsql (
+    apexlangName: apiPlsql
+    attribute: 4
+    name: PL/SQL Function Body
+    type: plsqlFunctionBodyReturningVarchar2
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 40
+    }
+    dependingOn {
+        attribute: @apisource/component
+        conditionType: =
+        value: plsql
+    }
+    help {
+        helpText: PL/SQL Function Body that returns the API description as JSON (VARCHAR2 or CLOB). It runs on the server, as the application's parsing schema, when the region loads; list the page items it reads in Page Items to Submit. Return null to show the No API Message. Use it for descriptions kept in a table, or for a protected ORDS module fetched on the server with APEX_WEB_SERVICE.
+    }
+    examples {
+        examples: <pre>declare<br>    l_spec clob;<br>begin<br>    select spec_json into l_spec<br>      from my_api_specs<br>     where api_name = 'employees';<br>    return l_spec;<br>end;</pre><p>When the function reads page items, such as P1_API, list them in Page Items to Submit.</p>
+    }
+)
+
+customAttribute apisource (
+    apexlangName: apiSource
+    attribute: 1
+    name: API Source
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 10
+    }
+    default {
+        value: url
+    }
+    help {
+        helpText: Where the API description (OpenAPI 3 or Swagger 2.0, as JSON) comes from. URL: the browser downloads it, for example an ORDS module's open-api-catalog address; best for ORDS modules. Page Item: the JSON is the value of a page item, for example filled by a computation; the region reloads when the item changes. PL/SQL Function Body: a function returns the JSON, for example from a table; it runs on the server when the region loads. JavaScript: nothing is loaded until your code calls apex.region('static ID').load(spec). Only the setting for the chosen source is shown.
+    }
+    examples {
+        examples: <p><b>URL</b>: <code>/ords/hr/open-api-catalog/employees/</code></p><p><b>Page Item</b>: <code>P1_SPEC</code></p><p><b>PL/SQL Function Body</b>: see that setting.</p><p><b>JavaScript</b>: <code>apex.region('hr-api').load(spec);</code></p>
+    }
+
+    entry item (
+        sequence: 20
+        display: Page Item
+        return: item
+    )
+
+    entry javascript (
+        sequence: 40
+        display: JavaScript
+        return: javascript
+    )
+
+    entry plsql (
+        sequence: 30
+        display: PL/SQL Function Body
+        return: plsql
+    )
+
+    entry url (
+        sequence: 10
+        display: URL
+        return: url
+    )
+
+)
+
+customAttribute apiurl (
+    apexlangName: apiUrl
+    attribute: 2
+    name: URL
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 20
+    }
+    dependingOn {
+        attribute: @apisource/component
+        conditionType: =
+        value: url
+    }
+    help {
+        helpText: Address of the API description. Start a path with /, or use a full https:// address; a path without / is read from the application's address (.../apex/). The browser downloads it with the session's cookies only when it is on the application's own origin. A reference to a page item, such as &P1_URL., is filled with the item's current value when the region loads, and the region reloads when the item changes; while the item is empty, the region shows the No API Message. Other substitutions, such as &APP_ID., are replaced on the server. For an ORDS module, use the ORDS context, the schema alias, open-api-catalog and the module's base path, for example /ords/hr/open-api-catalog/employees/.
+    }
+    examples {
+        examples: <p>A fixed address: <code>/ords/hr/open-api-catalog/employees/</code></p><p>From a text field the user fills in: <code>&P1_URL.</code></p><p>Built from an item: <code>/ords/hr/open-api-catalog/&P1_MODULE./</code>, with P1_MODULE = <code>employees</code></p>
+    }
+)
+
+customAttribute beareritem (
+    apexlangName: bearerItem
+    attribute: 7
+    name: Bearer Token Item
+    type: pageItem
+    appearance {
+        sequence: 70
+    }
+    dependingOn {
+        attribute: @tryitout/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText: Page item that holds an access token. When it has a value, every request gets the header Authorization: Bearer followed by the token, so Swagger UI's own Authorize isn't needed (turn on Hide Authorize). Use a Password item with Session State Storage Per Request, so the token isn't stored. The token may contain only letters, digits and -._~+/=.
+    }
+    examples {
+        examples: <p><code>P1_TOKEN</code>: a Password item where the tester pastes an OAuth access token.</p>
+    }
+)
+
+customAttribute confirmchanging (
+    apexlangName: confirmChanging
+    attribute: 6
+    name: Confirm Changing Requests
+    type: yesNo
+    appearance {
+        sequence: 60
+    }
+    default {
+        value: true
+    }
+    dependingOn {
+        attribute: @tryitout/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText: Asks the user to confirm before a POST, PUT, PATCH or DELETE request is sent; GET, HEAD and OPTIONS are sent without asking. Leave it On unless the page asks already.
+    }
+    examples {
+        examples: <p><code>On</code>: the user sees the Confirmation Message before Execute sends a POST.</p>
+    }
+)
+
+customAttribute confirmmessage (
+    apexlangName: confirmMessage
+    attribute: 19
+    name: Confirmation Message
+    appearance {
+        sequence: 190
+    }
+    builder {
+        translatable: true
+    }
+    default {
+        value: Send %0 %1? This request may change data.
+    }
+    dependingOn {
+        attribute: @confirmchanging/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText: Question asked before a changing request. %0 is replaced by the method and %1 by the path. Translatable.
+    }
+    examples {
+        examples: <p><code>Send %0 %1? This request may change data.</code> shows <i>Send POST /ords/hr/employees/? This request may change data.</i></p><p><code>%0 %1 will change data in UAT. Continue?</code></p>
+    }
+)
+
+customAttribute docexpansion (
+    apexlangName: docExpansion
+    attribute: 9
+    name: Expand Operations
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 90
+    }
+    default {
+        value: list
+    }
+    help {
+        helpText: What is open when the documentation opens (Swagger UI docExpansion). Tags only (the default): every tag is open and lists its operations, collapsed. Tags and operations: every operation is also open, with its parameters and responses; good for small APIs. Nothing: only the tag headings, and the Schemas section also starts closed; good for APIs with many tags. The Options Source can override it.
+    }
+    examples {
+        examples: <p><code>Tags only</code> for most APIs; <code>Nothing</code> for an API with many tags.</p>
+    }
+
+    entry full (
+        sequence: 20
+        display: Tags and operations
+        return: full
+    )
+
+    entry list (
+        sequence: 10
+        display: Tags only
+        return: list
+    )
+
+    entry none (
+        sequence: 30
+        display: Nothing
+        return: none
+    )
+
+)
+
+customAttribute hideauthorize (
+    apexlangName: hideAuthorize
+    attribute: 14
+    name: Hide Authorize
+    type: yesNo
+    appearance {
+        sequence: 140
+    }
+    help {
+        helpText: Hides Swagger UI's Authorize button and the lock icons on operations. Turn it on when credentials come from the application, for example a Bearer Token Item, or when the API needs none, so users don't enter credentials in two places.
+    }
+    examples {
+        examples: <p><code>On</code> together with Bearer Token Item <code>P1_TOKEN</code>.</p>
+    }
+)
+
+customAttribute minimumheight (
+    apexlangName: minimumHeight
+    attribute: 16
+    name: Minimum Height
+    type: integer
+    appearance {
+        sequence: 160
+    }
+    builder {
+        unit: pixels
+    }
+    default {
+        value: 360
+    }
+    help {
+        helpText: Minimum height of the region body, in pixels, so the page doesn't jump while the description loads.
+    }
+    examples {
+        examples: <p><code>360</code> (the default); <code>600</code> for a page that shows only the documentation.</p>
+    }
+)
+
+customAttribute modelsexpanddepth (
+    apexlangName: modelsExpandDepth
+    attribute: 10
+    name: Schemas Expand Depth
+    type: integer
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 100
+    }
+    default {
+        value: 1
+    }
+    help {
+        helpText: The Schemas section (Models for Swagger 2.0) at the bottom (Swagger UI defaultModelsExpandDepth). -1: no Schemas section; schemas still appear inside each operation. 0: the heading only, closed. 1 (the default): open, listing the schema names, each closed. 2 to 10: like 1 when the page opens; when a user opens a schema, the schemas nested in it are already open to that many levels. With Expand Operations set to Nothing, the section starts closed. The Options Source can override it.
+    }
+    examples {
+        examples: <p><code>1</code> (schema names listed), <code>-1</code> (no Schemas section), <code>3</code> (nested schemas open three levels).</p>
+    }
+)
+
+customAttribute noapimessage (
+    apexlangName: noApiMessage
+    attribute: 17
+    name: No API Message
+    appearance {
+        sequence: 170
+    }
+    builder {
+        translatable: true
+    }
+    default {
+        value: No API documentation to display.
+    }
+    help {
+        helpText: Shown in the region when there is no API description: the URL's page item is empty, the page item or function returned nothing, or JavaScript hasn't loaded one yet. Translatable.
+    }
+    examples {
+        examples: <p><code>Enter the OpenAPI address above and press Tab.</code></p><p><code>Choose an API to see its documentation.</code></p>
+    }
+)
+
+customAttribute optionssource (
+    apexlangName: optionsSource
+    attribute: 13
+    name: Options Source
+    type: plsqlFunctionBodyReturningVarchar2
+    appearance {
+        sequence: 130
+    }
+    help {
+        helpText: PL/SQL Function Body that returns a JSON object of Swagger UI display options, for example read from your own settings table, so administrators can change the display without editing the page. It runs on the server when the region loads and overrides Expand Operations, Schemas Expand Depth, Show Filter and Show Request Duration. Only these keys are used: docExpansion, defaultModelsExpandDepth, defaultModelExpandDepth, filter, displayRequestDuration, showExtensions, showCommonExtensions, tryItOutEnabled, displayOperationId, maxDisplayedTags, syntaxHighlight. Other keys are ignored. Return null to keep the settings.
+    }
+    examples {
+        examples: "<p>Fixed options: <code>return '{\"docExpansion\":\"none\",\"filter\":true}';</code></p><p>From API Studio's settings: <code>return ais_swagger_options.options_json;</code></p>"
+    }
+)
+
+customAttribute requestduration (
+    apexlangName: requestDuration
+    attribute: 12
+    name: Show Request Duration
+    type: yesNo
+    appearance {
+        sequence: 120
+    }
+    default {
+        value: true
+    }
+    help {
+        helpText: Shows Request duration, in milliseconds, in the response of each test request (Swagger UI displayRequestDuration). It is measured in the browser, so it includes network time, not only the API's own time. It appears only after a request sent with Execute. The Options Source can override it.
+    }
+    examples {
+        examples: <p><code>On</code> (the default): <i>Request duration 142 ms</i> under the response.</p>
+    }
+)
+
+customAttribute sendcookies (
+    apexlangName: sendCookies
+    attribute: 15
+    name: Send Cookies
+    type: yesNo
+    appearance {
+        sequence: 150
+    }
+    dependingOn {
+        attribute: @tryitout/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText: Off (recommended) sends requests without the browser's cookies, so they don't run in the user's APEX session. On includes them, which only matters when the API is on the application's own origin and expects the session cookie.
+    }
+    examples {
+        examples: <p><code>Off</code> for ORDS REST modules, which use OAuth or no authentication.</p>
+    }
+)
+
+customAttribute serverurl (
+    apexlangName: serverUrl
+    attribute: 8
+    name: Server URL
+    appearance {
+        sequence: 80
+    }
+    help {
+        helpText: Base address the operations are sent to. It replaces the description's servers (or host and basePath), and with Try It Out on, requests to any other address are refused. A path such as /ords/... is read from the page's own origin. Page item references are filled in the browser, like URL. Without a Server URL, the description's own servers are used; an http:// server on a host known to use HTTPS (the host the description was loaded from over HTTPS, or the page's host) is changed to https://, because ORDS behind an HTTPS proxy often writes http://.
+    }
+    examples {
+        examples: <p>Same host as the application: <code>/ords/hr/employees/</code></p><p>Another host: <code>https://api.example.com/ords/hr/employees/</code>; it must accept requests from the application's origin (CORS).</p>
+    }
+)
+
+customAttribute showfilter (
+    apexlangName: showFilter
+    attribute: 11
+    name: Show Filter
+    type: yesNo
+    appearance {
+        sequence: 110
+    }
+    help {
+        helpText: Shows a Filter by tag box above the operations (Swagger UI filter). As the user types, only the tags whose name contains the text stay visible. It matches tag names only, not paths, methods or descriptions, and it is case-sensitive. The Options Source can override it.
+    }
+    examples {
+        examples: <p><code>On</code> for an API whose operations have tags. ORDS-generated descriptions have no tags, so Swagger UI lists every operation under <i>default</i>: typing <code>default</code> keeps them, and any other text hides them.</p>
+    }
+)
+
+customAttribute tryitout (
+    apexlangName: tryItOut
+    attribute: 5
+    name: Try It Out
+    type: yesNo
+    appearance {
+        sequence: 50
+    }
+    help {
+        helpText: On shows Try it out and Execute, so users can send requests to the API from the page. Off (the default) shows documentation only. The requests go from the browser straight to the API: the API's own security decides what is allowed, and an API on another origin must accept requests from the application's origin (CORS). Set Server URL and Confirm Changing Requests with it, and Bearer Token Item when the API needs a token.
+    }
+    examples {
+        examples: <p>Documentation only: <code>Off</code></p><p>A test page for developers: <code>On</code>, with Server URL <code>/ords/hr/employees/</code></p>
+    }
+)
+

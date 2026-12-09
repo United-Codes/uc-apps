@@ -1,0 +1,7 @@
+/* Swagger UI region plug-in (AIS_SWAGGER_UI). */
+.ais-swagger-ui{position:relative}
+.ais-swagger-ui-message{margin:0;padding:1rem;color:var(--ut-component-text-muted-color,#5f6b7a)}
+.ais-swagger-ui-message--error{color:var(--ut-palette-danger,#c00)}
+/* Hide Authorize: credentials come from the application, not from Swagger UI. */
+.ais-swagger-ui--no-authorize .swagger-ui .auth-wrapper,
+.ais-swagger-ui--no-authorize .swagger-ui .authorization__btn{display:none!important}

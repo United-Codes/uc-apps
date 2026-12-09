@@ -1,0 +1,39 @@
+/* Kobenhavn Sans — United Codes brand typeface (FONTPARTNERS, Morten Rostgaard Olsen)
+ *
+ * Used for page titles and region titles only. Body text, form items and the whole
+ * navigation use Verdana — see DESIGN-SYSTEM.md section 4.
+ *
+ * Two weights are loaded because only two are used:
+ *   600 SemiBold  region titles  (matches the brand manual's subhead weight)
+ *   700 Bold      page titles    (matches the brand manual's headline weight)
+ * Light (300) and Regular (400) were also supplied and are available in
+ * "UI-UX Guidelines\Input" if the typeface is ever extended beyond titles.
+ *
+ * Format: OpenType (.otf), as supplied by the client. Every browser the intake lists
+ * (Chrome, Firefox, Edge) supports OTF in @font-face. woff2 would be roughly half the
+ * size and can be swapped in later without touching any other file — only the two
+ * url() and format() values below would change.
+ *
+ * Loading order: link this stylesheet BEFORE the :root override block, so the
+ * font-family declarations resolve against a face the browser already knows about.
+ *
+ * In Oracle APEX: upload both .otf files and this stylesheet as static application
+ * files, then reference this file from the page template. The url() paths are
+ * relative, so keep all three files in the same directory.
+ */
+
+@font-face {
+  font-family: 'Kobenhavn Sans';
+  src: url('kobenhavn-sans-600.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kobenhavn Sans';
+  src: url('kobenhavn-sans-700.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

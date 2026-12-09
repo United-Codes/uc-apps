@@ -1,0 +1,80 @@
+file "css/rws.css" (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file "css/rws.min.css" (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file "css/uc-light/apex-uc-overrides.css" (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file "css/uc-light/design-system.css" (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file "css/uc-light/fonts/kobenhavn-sans-600.otf" (
+    mimeType: font/otf
+    charSet: utf-8
+)
+
+file "css/uc-light/fonts/kobenhavn-sans-700.otf" (
+    mimeType: font/otf
+    charSet: utf-8
+)
+
+file "css/uc-light/fonts/kobenhavn-sans.css" (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file "css/uc-light/rws-uc.css" (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file "css/uc-light/rws-uc.min.css" (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file "css/uc-light/theme-style-uc-light.css" (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file "icons/app-icon-144-rounded.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "icons/app-icon-192.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "icons/app-icon-256-rounded.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "icons/app-icon-32.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "icons/app-icon-512.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "tree/ords_bw.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+

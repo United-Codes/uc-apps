@@ -1,0 +1,223 @@
+/* Transitions for better screen redraw */
+@media (prefers-reduced-motion: no-preference) {
+
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 200ms;
+        animation-timing-function: ease-in-out;
+    }
+
+    .t-Header {
+        view-transition-name: app-header;
+    }
+
+    .t-Body-nav {
+        view-transition-name: app-navigation;
+    }
+
+}
+/* Breadcrumb settings */ 
+.t-Breadcrumb-item.is-active .t-Breadcrumb-label {
+    font-weight: 700;
+}
+
+/* General Tree Icons and Colors */
+.a-TreeView .a-TreeView-content > .fa {
+    border-radius: 4px !important;
+}
+
+.rws {
+    padding: 4px;
+    color: white !important;
+}
+.rws.rws-re {
+    background-color: #dc5547;
+}
+
+.rws.rws-md {
+    background-color: rgba(230,190,55,.75);
+   
+}
+
+.rws.rws-mm {
+    background-color: rgba(230,190,55,.75);
+}
+
+.rws.rws-mt {
+    background-color: rgba(40,177,150,.75);
+}
+
+.rws.rws-th {
+    background-color: rgba(52,161,177,.75);
+}
+
+.rws.rws-hp {
+    background-color: rgba(104,136,157,.75);
+}
+
+.rws.rws-pr {
+    background-color: rgba(218,127,45,.75);
+}
+
+.rws.rws-pp {
+    background-color: rgba(218,127,45,.75);
+}
+
+.rws.rws-ro {
+    background-color: rgba(220,85,71,.75);
+}
+
+.rws.rws-rr {
+    background-color: rgba(220,85,71,.75);
+}
+
+.rws.rws-ob {
+    background-color: hsla(0,0%,62%,.75);
+}
+
+.rws.rws-ad {
+    background-color: rgba(136, 33, 220, 0.75)
+}
+
+/* SIMPLE STATUS ICON  */
+.a-IconPanel {
+  margin-block:1.5rem;
+  margin-inline:.75rem
+}
+.a-IconPanel-icon {
+  background-color:var(--u-state-neutral-background-strong);
+  block-size:4rem;
+  border-radius:100%;
+  color:var(--u-text-on-primary);
+  display:block;
+  inline-size:4rem;
+  line-height:4rem;
+  margin-block:.75rem;
+  margin-inline:auto;
+  text-align:center
+}
+.a-IconPanel-icon.icon-status-failure {
+  background-color:var(--ut-palette-danger)
+}
+.a-IconPanel-icon.icon-status-success {
+  background-color:var(--ut-palette-success)
+}
+.a-IconPanel-icon.icon-status-warning {
+  background-color:var(--ut-palette-warning)
+}
+.a-IconPanel-icon:before {
+  font-size:2rem;
+  line-height:2
+}
+.a-IconPanel-setting,
+.a-IconPanel-status {
+  display:block;
+  font-size:.875rem;
+  line-height:1.25rem;
+  text-align:center
+}
+.a-IconPanel-setting {
+  color:white
+}
+.a-IconPanel-status {
+  color:white;
+  font-weight:var(--a-base-font-weight-bold,700)
+}
+
+
+/* Remove selected row highlight */
+#ords-restful-service .a-TreeView-row.is-selected,
+#ords-restful-service .a-TreeView-content.is-selected {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Highlight only selected text */
+#ords-restful-service .a-TreeView-content.is-selected
+.a-TreeView-label {
+    background-color: var(--ut-palette-primary) !important;
+    color: var(--ut-palette-primary-contrast)!important;
+    border-radius: 4px;
+    padding: 2px 6px;
+    box-decoration-break: clone;
+}
+/* Restore toggle visibility on selected nodes */
+#ords-restful-service
+.a-TreeView-row.is-selected+.a-TreeView-toggle {
+    color: var(--ut-component-text-default-color);
+} 
+
+
+
+/* Remove the full-row hover background */
+#ords-restful-service .a-TreeView-row:hover,
+#ords-restful-service .a-TreeView-row.is-hover,
+#ords-restful-service .a-TreeView-content:hover,
+#ords-restful-service .a-TreeView-content.is-hover {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Highlight only the label */
+#ords-restful-service .a-TreeView-content:hover .a-TreeView-label,
+#ords-restful-service .a-TreeView-content.is-hover .a-TreeView-label {
+    background: var(--ut-palette-primary-shade) !important;
+    color: var(--ut-component-text-default-color) !important;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+
+/* Icon Classes */ 
+
+.rws-icon-status-failure {
+  background-color:var(--ut-palette-danger);
+  color: var(--ut-palette-danger-contrast);
+}
+.rws-icon-status-success {
+  background-color:var(--ut-palette-success);
+  color: var(--ut-palette-success-contrast);
+}
+.rws-icon-status-warning {
+  background-color:var(--ut-palette-warning);
+  color: var(--ut-palette-warning-contrast);
+}
+
+/* Chart Series Colors */ 
+.rws-Published {
+    --a-chart-series-color: var(--u-color-1);
+}
+
+/* For Splitter */ 
+.t-Body-contentInner{padding: 0;}
+
+/* Validation result highlighting */ 
+
+.t-Form-itemWrapper:has(> .resultText) {
+    flex-grow: 1;
+}
+
+.resultFail {
+    background: var(--ut-palette-danger-shade);
+    PADDING: 6PX;
+}
+
+.resultSuccess {
+    background: var(--ut-palette-success-shade);
+    PADDING: 6PX;
+    }
+
+.ace_marker-layer .ace_validation_error_line {
+    position: absolute;
+    background: rgba(220, 38, 38, 0.18);
+    width: 100%;
+}
+
+.ace_gutter-cell.ace_validation_error_gutter {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+

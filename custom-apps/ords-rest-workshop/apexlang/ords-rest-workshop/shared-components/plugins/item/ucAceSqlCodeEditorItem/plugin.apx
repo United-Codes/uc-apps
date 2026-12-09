@@ -1,0 +1,242 @@
+plugin ucAceSqlCodeEditorItem (
+    name: UC - ACE SQL Code Editor Item
+    staticId: COM.UNITED_CODES.ACE_SQL_CODE_EDITOR_ITEM
+    type: item
+    component {
+        supports: pageItems
+        standardAttributes: [
+            visibleWidget
+            standardFormElement
+            sessionStateChangeable
+            readOnlyAttr
+            sourceAttrs
+        ]
+    }
+    source {
+        plsqlCode:
+            ```plsql
+            procedure render
+              ( p_item   in            apex_plugin.t_item
+              , p_plugin in            apex_plugin.t_plugin
+              , p_param  in            apex_plugin.t_item_render_param
+              , p_result in out nocopy apex_plugin.t_item_render_result )
+            is
+                l_name       varchar2(255) := apex_escape.html_attribute(p_item.name);
+                l_host       varchar2(300) := apex_escape.html_attribute(p_item.name || '_ace_host');
+                l_result_id  varchar2(300) := apex_escape.html_attribute(p_item.name || '_ace_result');
+                l_button_id  varchar2(300) := apex_escape.html_attribute(p_item.name || '_ace_validate');
+                l_status_id  varchar2(300) := apex_escape.html_attribute(p_item.name || '_ace_status');
+                l_height     varchar2(30) := nvl(p_item.attribute_01, '400');
+                l_validate   varchar2(1) := nvl(p_item.attribute_04, 'Y');
+                l_config     clob;
+            begin
+                if p_param.is_readonly or p_param.is_printer_friendly then
+                    apex_plugin_util.print_hidden_if_readonly(p_item => p_item, p_param => p_param);
+                    apex_plugin_util.print_display_only(p_item => p_item, p_display_value => p_param.value,
+                        p_show_line_breaks => true, p_escape => true, p_show_icon => false);
+                    return;
+                end if;
+            
+                -- This is the actual APEX item control. Ace mirrors its value, so APEX owns
+                -- session state and normal page submission exactly as for a textarea.
+                sys.htp.formtextareaopen(cname => apex_plugin.get_input_name_for_item,
+                    nrows => 1, ncolumns => 1,
+                    cattributes => 'id="' || l_name || '" class="uc-ace-value apex-item-textarea"' ||
+                        case when p_item.is_required then ' aria-required="true"' end || ' aria-hidden="true" tabindex="-1"');
+                apex_plugin_util.print_escaped_value(p_param.value);
+                sys.htp.formtextareaclose;
+            
+                sys.htp.p('<div class="uc-ace-field">');
+                sys.htp.p('<div class="uc-ace-toolbar">');
+                sys.htp.p('<div id="' || l_result_id || '" class="uc-ace-result" role="status" aria-live="polite">' ||
+                    case when p_item.is_required and p_param.value is null
+                        then '<div class="uc-ace-result-fail">Required.</div>'
+                        else '<div class="uc-ace-result-success">Enter source below.</div>'
+                    end || '</div>');
+                sys.htp.p('<button id="' || l_button_id || '_dismiss" type="button" class="t-Button t-Button--iconRight uc-ace-dismiss">' ||
+                        '<span class="t-Button-label">Dismiss</span><span class="t-Icon fa fa-times" aria-hidden="true"></span></button>');
+                if l_validate = 'Y' then
+                    sys.htp.p('<button id="' || l_button_id || '" type="button" class="t-Button t-Button--noLabel t-Button--icon uc-ace-validate" aria-label="Validate" title="Validate">' ||
+                        '<span class="t-Icon fa fa-check-circle-o" aria-hidden="true"></span></button>');
+                end if;
+                sys.htp.p('</div>');
+                sys.htp.p('<div id="' || l_host || '" class="uc-ace-editor" role="textbox" aria-multiline="true" aria-label="' ||
+                    apex_escape.html_attribute(p_item.plain_label) || '" style="height:' ||
+                    apex_escape.html_attribute(l_height) || 'px"></div>');
+                sys.htp.p('<div id="' || l_status_id || '" class="uc-ace-status" aria-live="polite"></div>');
+                sys.htp.p('</div>');
+            
+                apex_javascript.add_library(p_name => 'ace.min', p_directory => p_plugin.file_prefix,
+                    p_version => null, p_key => 'uc_ace_runtime');
+                apex_json.initialize_clob_output;
+                apex_json.open_object;
+                apex_json.write('itemName', p_item.name);
+                apex_json.write('hostId', p_item.name || '_ace_host');
+                apex_json.write('resultId', p_item.name || '_ace_result');
+                apex_json.write('buttonId', p_item.name || '_ace_validate');
+                apex_json.write('dismissId', p_item.name || '_ace_validate_dismiss');
+                apex_json.write('statusId', p_item.name || '_ace_status');
+                apex_json.write('height', l_height);
+                apex_json.write('mode', 'ace/mode/sql');
+                apex_json.write('theme', 'ace/theme/chrome');
+                apex_json.write('fontSize', nvl(p_item.attribute_05, '13'));
+                apex_json.write('validate', l_validate = 'Y');
+                apex_json.write('ajaxIdentifier', apex_plugin.get_ajax_identifier);
+                apex_json.write('pluginPrefix', p_plugin.file_prefix);
+                apex_json.close_object;
+                l_config := apex_json.get_clob_output;
+                apex_javascript.add_onload_code('ucAceSqlCodeEditorItem.init(' || l_config || ');');
+                apex_json.free_output;
+                p_result.is_navigable := true;
+            end render;
+            
+            procedure ajax
+              ( p_item   in            apex_plugin.t_item
+              , p_plugin in            apex_plugin.t_plugin
+              , p_param  in            apex_plugin.t_item_ajax_param
+              , p_result in out nocopy apex_plugin.t_item_ajax_result )
+            is
+                l_code       clob;
+                l_cursor     integer;
+                l_status     varchar2(10) := 'SUCCESS';
+                l_message    varchar2(4000) := 'Validation Succeeded.';
+                l_offset     pls_integer := 0;
+                l_line       pls_integer := 1;
+                l_column     pls_integer := 1;
+                l_bytes      pls_integer := 0;
+                l_pos        pls_integer := 1;
+                l_char       varchar2(1);
+                l_keyword    varchar2(30);
+                l_second_keyword varchar2(30);
+                function next_keyword(p_text clob, p_position in out pls_integer) return varchar2 is
+                    l_n pls_integer := dbms_lob.getlength(p_text);
+                    l_c varchar2(1);
+                    l_two varchar2(2);
+                    l_word varchar2(30);
+                begin
+                    while p_position <= l_n loop
+                        l_c := dbms_lob.substr(p_text, 1, p_position);
+                        if l_c in (' ', chr(9), chr(10), chr(11), chr(12), chr(13)) then
+                            p_position := p_position + 1;
+                        else
+                            l_two := dbms_lob.substr(p_text, 2, p_position);
+                            if l_two = '--' then
+                                while p_position <= l_n and dbms_lob.substr(p_text, 1, p_position) not in (chr(10), chr(13)) loop p_position := p_position + 1; end loop;
+                            elsif l_two = '/*' then
+                                p_position := p_position + 2;
+                                while p_position < l_n and dbms_lob.substr(p_text, 2, p_position) <> '*/' loop p_position := p_position + 1; end loop;
+                                p_position := least(p_position + 2, l_n + 1);
+                            else
+                                exit;
+                            end if;
+                        end if;
+                    end loop;
+                    while p_position <= l_n and nvl(length(l_word), 0) < 30 loop
+                        l_c := dbms_lob.substr(p_text, 1, p_position);
+                        exit when not (l_c between 'A' and 'Z' or l_c between 'a' and 'z' or l_c = '_');
+                        l_word := l_word || upper(l_c);
+                        p_position := p_position + 1;
+                    end loop;
+                    return l_word;
+                end;
+                function first_keywords(p_text clob, p_second_keyword out varchar2) return varchar2 is
+                    l_position pls_integer := 1;
+                    l_first_keyword varchar2(30);
+                begin
+                    l_first_keyword := next_keyword(p_text, l_position);
+                    p_second_keyword := next_keyword(p_text, l_position);
+                    return l_first_keyword;
+                end;
+            begin
+                if apex_application.g_x01 <> 'VALIDATE' then
+                    raise_application_error(-20001, 'Unsupported Ace editor request.');
+                end if;
+                dbms_lob.createtemporary(l_code, true, dbms_lob.call);
+                for i in 1 .. apex_application.g_f01.count loop
+                    if apex_application.g_f01(i) is not null then
+                        dbms_lob.writeappend(l_code, length(apex_application.g_f01(i)), apex_application.g_f01(i));
+                    end if;
+                end loop;
+            
+                -- Oracle's documented DDL starters are ALTER (except SESSION and SYSTEM),
+                -- ANALYZE, ASSOCIATE STATISTICS, AUDIT, COMMENT, CREATE, DISASSOCIATE
+                -- STATISTICS, DROP, FLASHBACK, GRANT, NOAUDIT, PURGE, RENAME, REVOKE,
+                -- and TRUNCATE. DBMS_SQL executes standalone DDL during PARSE.
+                l_keyword := first_keywords(l_code, l_second_keyword);
+                if l_keyword in ('ANALYZE', 'AUDIT', 'COMMENT', 'CREATE', 'DROP', 'FLASHBACK',
+                                 'GRANT', 'NOAUDIT', 'PURGE', 'RENAME', 'REVOKE', 'TRUNCATE')
+                   or (l_keyword = 'ALTER' and nvl(l_second_keyword, '?') not in ('SESSION', 'SYSTEM'))
+                   or (l_keyword in ('ASSOCIATE', 'DISASSOCIATE') and l_second_keyword = 'STATISTICS') then
+                    l_status := 'FAIL';
+                    l_message := 'Standalone DDL cannot be validated by this item.';
+                    l_line := 1;
+                    l_column := 1;
+                else
+            
+                    l_cursor := dbms_sql.open_cursor;
+                    begin
+                        dbms_sql.parse(l_cursor, l_code, dbms_sql.native);
+                        dbms_sql.close_cursor(l_cursor);
+                    exception when others then
+                        l_offset := greatest(nvl(dbms_sql.last_error_position, 0), 0);
+                        l_status := 'FAIL';
+                        l_message := sqlerrm;
+                        while l_pos <= dbms_lob.getlength(l_code) and l_bytes < l_offset loop
+                            l_char := dbms_lob.substr(l_code, 1, l_pos);
+                            exit when l_bytes + lengthb(l_char) > l_offset;
+                            l_bytes := l_bytes + lengthb(l_char);
+                            l_pos := l_pos + 1;
+                            if l_char = chr(10) or l_char = chr(13) then
+                                l_line := l_line + 1;
+                                l_column := 1;
+                                if l_char = chr(13) and dbms_lob.substr(l_code, 1, l_pos) = chr(10) then
+                                    l_bytes := l_bytes + 1;
+                                    l_pos := l_pos + 1;
+                                end if;
+                            else
+                                l_column := l_column + 1;
+                            end if;
+                        end loop;
+                        if dbms_sql.is_open(l_cursor) then dbms_sql.close_cursor(l_cursor); end if;
+                    end;
+                end if;
+            
+                apex_json.open_object;
+                apex_json.write('status', l_status);
+                apex_json.write('message', l_message);
+                apex_json.write('line_number', l_line);
+                apex_json.write('column_number', l_column);
+                apex_json.close_object;
+                if dbms_lob.istemporary(l_code) = 1 then dbms_lob.freetemporary(l_code); end if;
+            exception when others then
+                if l_cursor is not null and dbms_sql.is_open(l_cursor) then dbms_sql.close_cursor(l_cursor); end if;
+                if l_code is not null and dbms_lob.istemporary(l_code) = 1 then dbms_lob.freetemporary(l_code); end if;
+                apex_json.open_object;
+                apex_json.write('status', 'FAIL');
+                apex_json.write('message', sqlerrm);
+                apex_json.write('line_number', l_line);
+                apex_json.write('column_number', l_column);
+                apex_json.close_object;
+            end ajax;
+            ```
+    }
+    callbacks {
+        apiInterface: procedureWithLegacyAttributes
+        renderProcedureName: render
+        ajaxProcedureName: ajax
+    }
+    advanced {
+        substituteAttributeValues: true
+    }
+    css {
+        fileUrls: #PLUGIN_FILES#uc-ace-sql-code-editor.css
+    }
+    javaScript {
+        fileUrls: #PLUGIN_FILES#uc-ace-sql-code-editor.js
+    }
+    information {
+        version: 2.0.0
+        helpText: <p>Code editor item backed by Ace. The editor value is submitted as normal APEX item session state. Includes optional SQL parse validation.</p>
+    }
+)
+

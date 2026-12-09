@@ -1,0 +1,50 @@
+lov workspace-schemas (
+    name: WORKSPACE_SCHEMAS
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            with package_owner as (
+                select upper(apex_application_admin.get_parsing_schema(:APP_ID)) as schema_name
+                  from dual
+            )
+            select schema D, schema R
+              from apex_workspace_schemas s
+              join apex_applications a
+                on a.workspace = s.workspace_name
+              cross join package_owner po
+             where a.application_id = :APP_ID
+               and exists (
+                    select 1
+                      from all_objects o
+                     where o.owner = po.schema_name
+                       and o.object_name = 'RWS_REST_WS'
+                       and o.object_type = 'PACKAGE'
+                  )
+               and (
+                    exists (
+                        select 1
+                          from all_synonyms sy
+                         where sy.owner = 'PUBLIC'
+                           and sy.synonym_name = 'RWS_REST_WS'
+                           and sy.table_owner = po.schema_name
+                           and sy.table_name = 'RWS_REST_WS'
+                    )
+                    or upper(s.schema) = po.schema_name
+                  )
+               and (
+                    upper(s.schema) = po.schema_name
+                    or instr(
+                           ':' || upper(:G_RWS_EXECUTE_SCHEMAS) || ':',
+                           ':' || upper(s.schema) || ':'
+                       ) > 0
+                  )
+            ```
+    }
+    columnMapping {
+        return: R
+        display: D
+        defaultSort: D
+    }
+)
+

@@ -1,0 +1,12 @@
+event uc-splitter-after-render (
+    name: "&{UC_SPLITTER_AFTER_RENDER}."
+)
+
+event uc-splitter-after-resize (
+    name: "&{UC_SPLITTER_AFTER_RESIZE}."
+)
+
+event uc-splitter-before-render (
+    name: "&{UC_SPLITTER_BEFORE_RENDER}."
+)
+

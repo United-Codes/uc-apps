@@ -1,0 +1,174 @@
+/* GENERATED FILE -- DO NOT EDIT.
+   Source of truth: docs/08 Design/tokens.json
+   Regenerate: python .claude/skills/uc-design-system/scripts/build_design_system.py
+   Any hand-edit here is silently lost on the next run and will fail the
+   token-conformance gate (--check). */
+
+
+/* Theme style "UC - Light" -- the variable layer.
+
+   LOADS AS: the second css fileUrl of the theme style, immediately after
+   Oracle's own #THEME_FILES#css/Iris#MIN#.css. Iris supplies all 1207 of its
+   variable values; this file re-points the ones the United Codes design owns.
+   Referencing Oracle's sheet by URL rather than copying it is what keeps this
+   a customisation instead of a fork: an APEX upgrade moves Iris underneath us,
+   and nothing here goes stale.
+
+   NO SELECTORS IN THIS FILE. Variables only -- see the module docstring.
+
+   Why not Theme Roller: Iris's Roller manifest offers 41 parameters and not
+   one of them is a primary colour, a page background, corner rounding, density
+   or a status colour. Under Iris there is nothing here a human could have
+   entered. */
+
+:root {
+  /* 1. The theme primary = UC_PRUSSIAN BLUE. Iris ships a teal (#00688c) here.
+
+     Setting this one variable carries Oracle's whole --a-* component layer with
+     it: --a-palette-primary derives from it, so no Iris teal survives anywhere
+     on the page -- except the two places in section 6, which Iris does not
+     derive from the --ut-* layer at all.
+
+     -shade is the pale companion. The quartet rule still holds: set it whole or
+     not at all, because our base beside Iris' shade is both off-brand and, on
+     the status palettes, measurably below AA. */
+  --ut-palette-primary: var(--uc-prussian-500);
+  --ut-palette-primary-contrast: var(--uc-neutral-0);
+  --ut-palette-primary-shade: var(--uc-prussian-100);
+  --ut-palette-primary-alt: var(--uc-azure-500);
+  --ut-focus-outline-color: var(--uc-focus-ring);
+
+  /* 2. Surfaces and text. The work area is off-white with cards in pure white on
+     top -- the principle Iris itself applies (#fbf9f8 page, #fff cards), in the
+     brand's neutral rather than Iris' warm one. Iris' whole neutral family is
+     WARM; setting only some of it leaves warm greys beside brand greys on one
+     screen, so the family goes over as a family. */
+  --ut-body-background-color: var(--uc-work-area-background);
+  --ut-body-text-color: var(--uc-body-text);
+  --ut-body-title-background-color: var(--uc-surface-sunken);
+  --ut-body-title-text-color: var(--uc-body-text);
+  --ut-field-label-text-color: var(--uc-body-text);
+  --ut-link-text-color: var(--uc-link-color);
+
+  /* 3. Application chrome: the header bar AND the side navigation, both prussian.
+     It has to be both -- a prussian side nav under Iris' near-black (#302D2A)
+     header is two different dark chromes on one screen, which is exactly what
+     shipped the first time. Iris' own text colours here are already #fff, which
+     is what white on the brand colour needs, so nothing restates them.
+
+     No azure anywhere in this block: it measures 2.22:1 on prussian. White is
+     the only brand-approved foreground on that surface. */
+  --ut-header-background-color: var(--uc-primary-nav-background);
+  --ut-header-text-color: var(--uc-primary-nav-text);
+  --ut-body-nav-background-color: var(--uc-primary-nav-background);
+  --ut-body-nav-text-color: var(--uc-primary-nav-text);
+
+  /* 4. Count badges = UC_SIGNAL, the one warm colour in the brand. This is the
+     whole of its remit: badges, the search highlight, and the nav focus ring in
+     apex-uc-overrides.css. The badge measures 5.69:1 against the navigation and
+     its text 7.96:1 against the badge. */
+  --ut-treeview-badge-background-color: var(--uc-emphasis-background);
+  --ut-treeview-badge-text-color: var(--uc-emphasis-text);
+  --ut-navbar-button-badge-background-color: var(--uc-emphasis-background);
+
+  /* --ut-treeview-badge-font-family is deliberately NOT set. It exists and the
+     badge consumes it, but it is unset by default, so the badge already inherits
+     the body font -- which is what the typeface split asks for. */
+
+  /* 5. Breadcrumbs and the login page. Breadcrumb items are ordinary APEX items,
+     not titles: they take the body font and only these two colours. */
+  --ut-breadcrumb-item-text-color: var(--uc-muted-text);
+  --ut-breadcrumb-item-active-text-color: var(--uc-body-text);
+  --ut-login-page-background-color: var(--uc-surface-sunken);
+
+  /* 6. Two colours Iris does NOT derive from the --ut-* layer.
+
+     --a-checkbox-checked-background-color and --a-field-input-border-color are
+     declared on :root in Iris.min.css and are not fed from anything we override.
+     There is no --ut-* equivalent for either -- the --ut-field-input-border-color
+     you would expect simply does not exist. Without these three lines a checked
+     checkbox renders in Oracle's teal #00688c and every input border in Iris'
+     rgba(22,21,19,.5), on an otherwise fully branded page.
+
+     Reaching for an --a-* variable is the exception, justified only where no
+     --ut-* lever exists. Same footing as --a-base-font-family below. Measured
+     after: rgb(45,46,130) on the checkbox, rgb(137,137,137) on the border. */
+  --a-checkbox-checked-background-color: var(--uc-prussian-500);
+  --a-checkbox-border-color: var(--uc-border-default);
+  --a-field-input-border-color: var(--uc-border-default);
+
+  /* 7. Typography, part one: Verdana as the base for the whole application.
+     The Roller's font control offers exactly two options -- system and Oracle
+     Sans -- so this is variable work either way. Verdana is a system font, so
+     there is nothing to host and nothing that can fail to load. */
+  --a-base-font-family: var(--uc-font-family-base);
+
+  /* 8. Typography, part two: Kobenhavn Sans on TITLES ONLY.
+
+     --ut-alternate-heading-font-family is NOT the mechanism, despite the name.
+     Iris defines it and never consumes it; Core consumes it only behind three
+     opt-in template-option classes (--headingFontAlt on hero, content block and
+     breadcrumb regions). Setting it alone changes nothing on screen while this
+     file claims the split is configured. It is still set here, for a different
+     reason: its Iris default is var(--a-base-font-family-serif), i.e. Georgia,
+     so anyone ticking 'Alternative Heading Font' on a region would otherwise get
+     an off-brand serif. A safety net, not the mechanism.
+
+     What actually works, per title type:
+       page title    --ut-breadcrumb-title-font-family, consumed by
+                     .t-BreadcrumbRegion-titleText (the <h1> in the title bar).
+                     Oracle's name is misleading: this drives the PAGE TITLE,
+                     which UT happens to render inside the breadcrumb region --
+                     not the breadcrumb trail.
+       hero title    --ut-hero-region-title-font-family
+       block title   --ut-content-block-header-font-family
+       region title  NO VARIABLE EXISTS. Needs a selector -> overrides file.
+       card title    no font-family variable either; size/weight/colour ARE
+                     variables and are set below. Family -> overrides file.
+
+     KNOWN LIMITATION: Core applies --ut-breadcrumb-title-font-family only inside
+     @media (min-width:640px). Below that the page title inherits the body font.
+     Tablets sit above that breakpoint; phones do not. The compact and shrink
+     title states are fine -- they override font-size and line-height only. */
+  --ut-breadcrumb-title-font-family: var(--uc-font-family-heading);
+  --ut-breadcrumb-title-font-weight: var(--uc-font-weight-page-title);
+  --ut-hero-region-title-font-family: var(--uc-font-family-heading);
+  --ut-content-block-header-font-family: var(--uc-font-family-heading);
+  --ut-alternate-heading-font-family: var(--uc-font-family-heading);
+
+  /* 9. Card titles. One clear step below the page title (pageTitle 32px - regionTitle 20px - cardTitle 18px - body 14px - meta 13px - label 11px.)
+     and in the page title's colour rather than the link colour, because a list
+     of cards reads as a list of titled blocks. Without the size variable a card
+     title renders at body size and the card has no visible title at all. */
+  --ut-cardlist-title-font-size: var(--uc-font-size-card-title);
+  --ut-cardlist-title-font-weight: var(--uc-font-weight-card-title);
+  --ut-cardlist-title-line-height: var(--uc-line-height-card-title);
+  --ut-cardlist-title-text-color: var(--uc-body-text);
+
+  /* 10. Card padding. Iris leaves these four unset AND the padding declarations
+      in .t-Card-titleWrap and .t-Card-body have no fallback, so without them the
+      text sits flush against the left edge of the card. This is the one place a
+      spacing value has to be emitted rather than inherited. */
+  --ut-cardlist-titlewrap-padding-x: var(--uc-card-padding-x);
+  --ut-cardlist-titlewrap-padding-y: var(--uc-card-padding-y);
+  --ut-cardlist-body-padding-x: var(--uc-card-padding-x);
+  --ut-cardlist-body-padding-y: var(--uc-card-padding-y);
+}
+
+/* NOT EMITTED, on purpose, because the intended value already equals the Iris
+   default: --ut-border-radius-sm/md/lg, --ut-body-content-max-width, --ut-nav-width,
+   --ut-region-background-color, --ut-component-background-color,
+   --ut-component-text-muted-color, --ut-footer-background-color,
+   --ut-button-region-box-shadow, and the whole --ut-report-* set. Two deserve a
+   note: --ut-component-text-muted-color is Iris' translucent rgba(0,0,0,.65),
+   which resolves to roughly #595959 on white -- close enough to UC_DARK GREY that
+   an override would add maintenance without changing what anyone sees. And
+   --ut-button-region-box-shadow is already --ut-shadow-sm, which is exactly what
+   a sticky action bar needs to separate itself from the content beneath it.
+
+   NOT MAPPED AT ALL: the --ut-navtabs-* set. It belongs to the Tabs navigation
+   style; this application uses Side navigation.
+
+   NO STATUS COLOURS. Iris' success/warning/danger/info are adopted unchanged --
+   the brand material prescribes none, and Oracle's are contrast-tested. The 0.x
+   system overrode all four --ut-palette-<status> quartets; that is dropped. */

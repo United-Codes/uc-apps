@@ -1,0 +1,25 @@
+file ace.min.js (
+    mimeType: text/javascript
+    charSet: utf-8
+)
+
+file mode-sql.js (
+    mimeType: text/javascript
+    charSet: utf-8
+)
+
+file theme-chrome.js (
+    mimeType: text/javascript
+    charSet: utf-8
+)
+
+file uc-ace-sql-code-editor.css (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file uc-ace-sql-code-editor.js (
+    mimeType: text/javascript
+    charSet: utf-8
+)
+

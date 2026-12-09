@@ -1,0 +1,672 @@
+page 195 (
+    name: Edit Enabled Object Definition
+    alias: EDIT-ENABLED-OBJECT-DEFINITION
+    title: "&{EDIT_ENABLED_OBJECT_DEFINITION}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_25}!RAW."
+    }
+
+    region edit-enabled-object-definition (
+        name: Edit Enabled Object Definition
+        title: "&{EDIT_ENABLED_OBJECT_DEFINITION}."
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @/content-holder
+            slot: subRegions
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--stacked
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    pageItem P195_AUTH_REQUIRED (
+        type: switch
+        label {
+            label: "&{AUTHORIZATION_REQUIRED}."
+            alignment: left
+        }
+        settings {
+            useDefaults: false
+            onValue: ENABLED
+            onLabel: "&{YES}."
+            offValue: DISABLED
+            offLabel: "&{NO}."
+        }
+        layout {
+            sequence: 60
+            region: @edit-enabled-object-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--preTextBlock
+                t-Form-fieldContainer--postTextBlock
+            ]
+        }
+        advanced {
+            preText: "&{NONBSP}."
+            postText: "&{NBSPYES}."
+        }
+        default {
+            type: static
+            staticValue: DISABLED
+        }
+        help {
+            helpText: "&{HELP_TEXT_54}!RAW."
+        }
+    )
+
+    pageItem P195_AUTH_ROLE (
+        type: displayOnly
+        label {
+            label: "&{AUTHORIZATION_ROLE}."
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 70
+            region: @edit-enabled-object-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        help {
+            helpText: "&{HELP_TEXT_55}."
+        }
+    )
+
+    pageItem P195_DB_OBJECT (
+        type: displayOnly
+        label {
+            label: "&{OBJECT}."
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select object_name d, object_name r from all_objects
+                where owner = :P0_CURRENT_SCHEMA
+                and object_type = :P195_OBJECT_TYPE
+                ```
+        }
+        layout {
+            sequence: 40
+            region: @edit-enabled-object-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        help {
+            helpText: "&{SELECT_THE_OBJECT_YOU_WISH_TO_AUTOREST_ENABLE}."
+        }
+    )
+
+    pageItem P195_DB_OBJECT_ALIAS (
+        type: textField
+        label {
+            label: "&{OJBECT_ALIAS}."
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @edit-enabled-object-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+    )
+
+    pageItem P195_HOLD (
+        type: hidden
+        layout {
+            sequence: 90
+            region: @edit-enabled-object-definition
+            slot: regionBody
+        }
+    )
+
+    pageItem P195_OBJECT_TYPE (
+        type: displayOnly
+        label {
+            label: "&{OBJECT_TYPE}."
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @rest-object-types
+            displayExtraValues: false
+        }
+        layout {
+            sequence: 30
+            region: @edit-enabled-object-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: static
+            staticValue: TABLE
+        }
+        help {
+            helpText: "&{THE_TYPE_OF_DATABASE_OBJECT_YOU_WISH_TO_MODIFY}."
+        }
+    )
+
+    pageItem P195_SCHEMA (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @edit-enabled-object-definition
+            slot: regionBody
+        }
+    )
+
+    pageItem P195_URL (
+        type: displayOnly
+        label {
+            label: "&{FUIL_URL}."
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 80
+            region: @edit-enabled-object-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: <button class="a-Button a-Button--noLabel a-Button--withIcon a-Button--small" onclick="void(0);" aria-label="&APP_TEXT$REST_WS_COPY_TO_CLIPBOARD_ARIA." type="button"  title="&APP_TEXT$REST_WS_COPY_TO_CLIPBOARD." data-clipboard-source="#P195_URL" style="margin-left:5px;"><span class="a-Icon icon-copy" aria-hidden="true"></span></button>
+        }
+    )
+
+    button apply-rest (
+        buttonName: APPLY_REST
+        label: "&{APPLY_CHANGES}."
+        layout {
+            sequence: 30
+            region: @edit-enabled-object-definition
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: "&{CANCEL}."
+        layout {
+            sequence: 10
+            region: @edit-enabled-object-definition
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 190
+                clearCache: 194
+                action: resetPagination
+            }
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: "&{DELETE}."
+        layout {
+            sequence: 20
+            region: @edit-enabled-object-definition
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction apply-rest-to-object (
+        name: Show URL
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @apply-rest
+        }
+
+        action native-show (
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P195_URL
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-submit-page (
+            action: submitPage
+            settings {
+                requestButtonName: APPLY_REST
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction change-alias (
+        name: Change Alias
+        execution {
+            sequence: 40
+        }
+        when {
+            event: keyup
+            selectionType: items
+            items: P195_DB_OBJECT_ALIAS
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: document.getElementById("P195_URL").value = '&G_APEX_PATH.' + '&G_SCHEMA_ALIAS.' + '/' + $v( "P195_DB_OBJECT_ALIAS" ) + '/';
+            }
+            affectedElements {
+                selectionType: items
+                items: P195_URL
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction change-auth-required (
+        name: CHANGE Auth Required
+        execution {
+            sequence: 30
+        }
+        when {
+            selectionType: items
+            items: P195_AUTH_REQUIRED
+        }
+        clientSideCondition {
+            type: item=value
+            item: P195_AUTH_REQUIRED
+            value: ENABLED
+        }
+
+        action hide-auth-role (
+            name: Hide AUTH ROLE
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P195_AUTH_ROLE
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action show-auth-role (
+            name: Show AUTH ROLE
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P195_AUTH_ROLE
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction set-auth-required (
+        name: Set Auth Required
+        execution {
+            sequence: 50
+        }
+        when {
+            event: ready
+        }
+
+        action set-auth-false (
+            name: SET AUTH FALSE
+            action: setValue
+            settings {
+                value: DISABLED
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P195_AUTH_REQUIRED
+            }
+            execution {
+                sequence: 20
+            }
+            clientSideCondition {
+                type: item!=value
+                item: P195_AUTH_REQUIRED
+                value: ENABLED
+            }
+        )
+
+        action set-auth-false-hide-role (
+            name: Set AUTH FALSE Hide Role
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P195_AUTH_ROLE
+            }
+            execution {
+                sequence: 30
+            }
+            clientSideCondition {
+                type: item!=value
+                item: P195_AUTH_REQUIRED
+                value: ENABLED
+            }
+        )
+
+        action set-auth-true (
+            name: Set AUTH TRUE
+            action: setValue
+            settings {
+                value: ENABLED
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P195_AUTH_REQUIRED
+            }
+            execution {
+                sequence: 10
+            }
+            clientSideCondition {
+                type: item=value
+                item: P195_AUTH_REQUIRED
+                value: ENABLED
+            }
+        )
+
+        action set-role-value (
+            name: SET ROLE VALUE
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: document.getElementById("P195_AUTH_ROLE").value = 'oracle.dbtools.role.autorest.'+$v( "P195_SCHEMA" ) +'.'+$v( "P195_DB_OBJECT" );
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P195_AUTH_ROLE
+            }
+            execution {
+                sequence: 40
+            }
+        )
+
+    )
+
+    dynamicAction set-url (
+        name: SET URL
+        execution {
+            sequence: 60
+        }
+        when {
+            event: ready
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: document.getElementById("P195_URL").value = '&G_APEX_PATH.' + '&G_SCHEMA_ALIAS.' + '/' + $v( "P195_DB_OBJECT_ALIAS" ) + '/';
+            }
+            affectedElements {
+                selectionType: items
+                items: P195_URL
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    validation check-for-ascii (
+        name: CHECK FOR ASCII
+        execution {
+            sequence: 20
+        }
+        validation {
+            type: itemIsAlphanumeric
+            item: P195_DB_OBJECT_ALIAS
+            alwaysExecute: true
+        }
+        error {
+            errorMessage: "&{AUTOREST.ALIAS_ALLOWED_CHARACTERS}."
+        }
+    )
+
+    validation check-unique-alias (
+        name: Check Unique Alias
+        execution {
+            sequence: 40
+        }
+        validation {
+            type: functionBodyReturningBoolean
+            plsqlFunctionBody:
+                ```plsql
+                declare
+                    l_exists boolean;
+                begin
+                    select case
+                               when exists (
+                                   select 1
+                                     from ords_metadata.user_ords_enabled_objects
+                                    where object_alias = :P195_DB_OBJECT_ALIAS
+                                      and parsing_object != :P195_DB_OBJECT
+                               )
+                               then true
+                               else false
+                           end
+                      into l_exists
+                      from dual;
+                
+                    return not l_exists;
+                end;
+                ```
+            alwaysExecute: true
+        }
+        error {
+            errorMessage: "&{AUTOREST.LABEL_UNIQUE label=#LABEL#}."
+        }
+    )
+
+    validation object-alias-not-null (
+        name: Object Alias Not Null
+        execution {
+            sequence: 30
+        }
+        validation {
+            type: itemIsNotNull
+            item: P195_DB_OBJECT_ALIAS
+        }
+        error {
+            errorMessage: "&{AUTOREST.LABEL_REQUIRED label=#LABEL#}."
+        }
+        serverSideCondition {
+            whenButtonPressed: @apply-rest
+        }
+    )
+
+    process commit-to-db (
+        name: Commit to DB
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                BEGIN 
+                
+                if :P195_AUTH_REQUIRED = 'ENABLED' then
+                    :P195_AUTH_REQUIRED := 'TRUE';
+                else
+                    :P195_AUTH_REQUIRED := 'FALSE';
+                end if;
+                
+                RWS_REST_WS.ENABLE_OBJECT(
+                    P_ENABLED => 'TRUE',
+                    P_SCHEMA => upper(:P0_CURRENT_SCHEMA),
+                    P_OBJECT => :P195_DB_OBJECT,
+                    P_OBJECT_TYPE => upper(:P195_OBJECT_TYPE),
+                    P_OBJECT_ALIAS => :P195_DB_OBJECT_ALIAS,
+                    P_AUTO_REST_AUTH => :P195_AUTH_REQUIRED
+                  );
+                  
+                EXCEPTION WHEN OTHERS THEN 
+                    if  SQLCODE = -20006 then 
+                        RWS_REST_WS.ENABLE_OBJECT(
+                            P_ENABLED => 'FALSE',
+                            P_SCHEMA => :P0_CURRENT_SCHEMA,
+                            P_OBJECT => :P195_DB_OBJECT,
+                            P_OBJECT_TYPE => upper(:P195_OBJECT_TYPE),
+                            P_OBJECT_ALIAS => :P195_DB_OBJECT_ALIAS,
+                            P_AUTO_REST_AUTH => :P195_AUTH_REQUIRED
+                        );
+                    end if;
+                    raise;
+                 
+                END;
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        successMessage {
+            successMessage: "&{AUTOREST_DEFINITION_CREATED}."
+        }
+        advanced {
+            executionMappingIdentifier: 25753182344209057
+        }
+        serverSideCondition {
+            whenButtonPressed: @apply-rest
+        }
+    )
+
+    process remove-auto-rest (
+        name: Remove Auto Rest
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                if :P195_AUTH_REQUIRED = 'ENABLED' then
+                    :P195_AUTH_REQUIRED := 'TRUE';
+                else
+                    :P195_AUTH_REQUIRED := 'FALSE';
+                end if;
+                
+                RWS_REST_WS.ENABLE_OBJECT(
+                    P_ENABLED => 'FALSE',
+                    P_SCHEMA => :P0_CURRENT_SCHEMA,
+                    P_OBJECT => :P195_DB_OBJECT,
+                    P_OBJECT_TYPE => upper(:P195_OBJECT_TYPE),
+                    P_OBJECT_ALIAS => :P195_DB_OBJECT_ALIAS,
+                    P_AUTO_REST_AUTH => :P195_AUTH_REQUIRED
+                  );
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: "&{AUTOREST_DEFINITION_DELETED}."
+        }
+        advanced {
+            executionMappingIdentifier: 25718033064655034
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    branch (
+        name: Go To Page 190
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 190
+                items: {
+                    P0_SELECTED_NODE: OB0
+                }
+            }
+        }
+    )
+
+)
+

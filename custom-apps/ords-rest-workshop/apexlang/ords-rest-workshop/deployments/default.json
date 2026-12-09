@@ -1,0 +1,14 @@
+{
+  "app" : {
+    "id" : 100,
+    "sessionStateProtection" : {
+      "checksumSalt" : "D994872379F88777FBD26AF5047568B1160BBB09DDAFCF986005BABF3A05FDF0"
+    },
+    "databaseSession" : {
+      "parsingSchema" : "REST_WORKSHOP"
+    },
+    "runtime" : {
+      "debugging" : true
+    }
+  }
+}

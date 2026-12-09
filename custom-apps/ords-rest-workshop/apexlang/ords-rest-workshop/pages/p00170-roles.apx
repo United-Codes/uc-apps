@@ -1,0 +1,268 @@
+page 170 (
+    name: Roles
+    alias: ROLES
+    title: "&{ROLES}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_21}!RAW."
+    }
+
+    region roles (
+        name: Roles
+        title: "&{ROLES}."
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with ROLES as 
+                (select n001 id,
+                        c001 name, 
+                        n005 schema_id,
+                        c049 created_by,
+                        d001 created_on,
+                        c050 updated_by,
+                        d002 updated_on
+                from APEX_COLLECTIONS 
+                where collection_name = 'ORDS_ROLES'), 
+                SCHEMAS as 
+                (select n001 schema_id, 
+                        c001 parsing_schema
+                   from APEX_COLLECTIONS 
+                  where collection_name = 'ORDS_SCHEMAS')
+                select id, 
+                       name,
+                       case when s.parsing_schema = :P0_CURRENT_SCHEMA 
+                            then s.parsing_schema
+                            else 'ORDS'
+                       end as owner,
+                       created_by,
+                       created_on,
+                       updated_by,
+                       updated_on
+                  from roles r, 
+                       schemas s
+                 where r.schema_id = s.schema_id (+)
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @/content-holder
+            slot: subRegions
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--stacked
+                t-Region--scrollBody
+            ]
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        heading {
+            fixedTo: none
+        }
+        advanced {
+            savedReportMappingIdentifier: 25637818919996545
+        }
+
+        column CREATED_BY (
+            type: plainText
+            heading {
+                heading: "&{CREATED_BY}."
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column CREATED_ON (
+            type: plainText
+            heading {
+                heading: "&{CREATED_ON}."
+            }
+            layout {
+                sequence: 50
+            }
+            appearance {
+                formatMask: SINCE
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column ID (
+            type: plainText
+            heading {
+                heading: "&{ID}."
+                alignment: end
+            }
+            layout {
+                sequence: 10
+                columnAlignment: end
+            }
+            source {
+                primaryKey: true
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column NAME (
+            type: link
+            heading {
+                heading: "&{NAME}."
+                alignment: center
+            }
+            layout {
+                sequence: 20
+            }
+            link {
+                target: {
+                    page: 180
+                    items: {
+                        P180_ROLE_ID: #ID#
+                        P0_SELECTED_NODE: RR#ID#
+                    }
+                    clearCache: 180
+                    action: resetPagination
+                }
+                linkText: #NAME#
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column OWNER (
+            type: plainText
+            heading {
+                heading: "&{OWNER}."
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column UPDATED_BY (
+            type: plainText
+            heading {
+                heading: "&{UPDATED_BY}."
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column UPDATED_ON (
+            type: plainText
+            heading {
+                heading: "&{UPDATED_ON}."
+            }
+            layout {
+                sequence: 70
+            }
+            appearance {
+                formatMask: SINCE
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn CREATED_ON (
+                sequence: 3
+            )
+
+            displayColumn NAME (
+                sequence: 1
+            )
+
+            displayColumn OWNER (
+                sequence: 2
+            )
+
+            displayColumn UPDATED_ON (
+                sequence: 4
+            )
+
+        )
+
+    )
+
+    button create (
+        buttonName: CREATE
+        label: "&{CREATE_ROLE}."
+        layout {
+            sequence: 10
+            region: @roles
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-chevron-right
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 180
+                clearCache: 180
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

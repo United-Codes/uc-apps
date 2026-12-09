@@ -1,0 +1,38 @@
+page 1 (
+    name: ORDS REST Workshop Help
+    alias: HOME
+    title: "&{ORDS_REST_WORKSHOP_HELP}."
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    help {
+        helpText: "&{HELP_TEXT_7}!RAW."
+    }
+
+    region application-overview (
+        name: Application Overview
+        title: "&{APPLICATION_OVERVIEW}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE}!RAW."
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+)
+

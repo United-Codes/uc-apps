@@ -1,0 +1,943 @@
+appProcess load-ords-enabled-objects-collection (
+    name: Load ORDS_ENABLED_OBJECTS collection
+    source {
+        plsqlCode:
+            ```plsql
+            DECLARE 
+                l_plsql     VARCHAR2(32767);
+                l_return    VARCHAR2(32767);
+            BEGIN 
+            
+                --
+                -- Build the PL/SQL to fill the collecitons from the ORDS_METADATA Schema
+                -- 
+                -- First the ORDS Modules
+                l_plsql := 
+            q'#
+            DECLARE
+                l_seq    number;
+            BEGIN
+                -- Create/Truncate the collection
+            APEX_COLLECTION.CREATE_OR_TRUNCATE_COLLECTION('ORDS_ENABLED_OBJECTS');
+                -- Loop through and fill the collection
+                for m in (select id, schema_id, parsing_schema, parsing_object, object_alias, type, status, auto_rest_auth, ops_allowed, type_path, pre_hook
+                           from USER_ORDS_ENABLED_OBJECTS)
+                LOOP
+                    l_seq := apex_collection.add_member(
+                           p_collection_name => 'ORDS_ENABLED_OBJECTS',
+                           p_n001 => m.id, 
+                           p_n002 => m.schema_id,
+                           p_c001 => m.parsing_schema,
+                           p_c002 => m.parsing_object,
+                           p_c003 => m.object_alias,
+                           p_c004 => m.type,
+                           p_c005 => m.status,
+                           p_c006 => m.auto_rest_auth,
+                           p_n003 => m.ops_allowed,
+                           p_c007 => m.type_path,
+                           p_c008 => m.pre_hook
+                           );
+                END LOOP;
+            RETURN 'SUCCESS';
+            EXCEPTION 
+                WHEN OTHERS THEN 
+                    RETURN SQLERRM;
+            END;  
+            #';
+            
+             l_return := apex_plugin_util.get_plsql_function_result (
+                p_plsql_function => l_plsql );
+                    
+            if l_return != 'SUCCESS' then 
+              RAISE_APPLICATION_ERROR (-20000, l_return);
+            END IF;
+            
+            
+            END;
+            ```
+    }
+    execution {
+        sequence: 70
+    }
+    serverSideCondition {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            begin 
+                if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                    return true;
+                else
+                     return false;
+                end if;
+            end;
+            ```
+    }
+)
+
+appProcess load-ords-handlers-collection (
+    name: Load ORDS_HANDLERS collection
+    source {
+        plsqlCode:
+            ```plsql
+            DECLARE 
+                l_plsql     VARCHAR2(32767);
+                l_return    VARCHAR2(32767);
+            BEGIN 
+            
+                --
+                -- Build the PL/SQL to fill the collecitons from the ORDS_METADATA Schema
+                -- 
+                -- First the ORDS Modules
+                l_plsql := 
+            q'#
+            DECLARE
+                l_seq    number;
+            BEGIN
+                -- Create/Truncate the collection
+                APEX_COLLECTION.CREATE_OR_TRUNCATE_COLLECTION('ORDS_HANDLERS');
+                -- Loop through and fill the collection
+                for h in (select id, template_id, source_type, method, mimes_allowed, items_per_page, source, comments, schema_id, created_by, created_on, updated_by, updated_on
+                           from USER_ORDS_HANDLERS)
+                LOOP
+                    l_seq := apex_collection.add_member(
+                           p_collection_name => 'ORDS_HANDLERS',
+                           p_n001 => h.id, 
+                           p_n002 => h.template_id, 
+                           p_c001 => h.source_type,
+                           p_c002 => h.method,
+                           p_c003 => h.mimes_allowed,
+                           p_n003 => h.items_per_page,
+                           p_clob001 => h.source,
+                           p_c004 => h.comments,
+                           p_n005 => h.schema_id,
+                           p_c049 => h.created_by,
+                           p_d001 => h.created_on,
+                           p_c050 => h.updated_by,
+                           p_d002 => h.updated_on
+                           );
+                END LOOP;
+            RETURN 'SUCCESS';
+            EXCEPTION 
+                WHEN OTHERS THEN 
+                    RETURN SQLCODE ||' : '||SQLERRM;
+            END;  
+            #';
+            
+             l_return := apex_plugin_util.get_plsql_function_result (
+                p_plsql_function => l_plsql );
+                    
+            if l_return != 'SUCCESS' then 
+              RAISE_APPLICATION_ERROR (-20000, l_return);
+            END IF;    
+            
+            END;
+            ```
+    }
+    execution {
+        sequence: 30
+    }
+    serverSideCondition {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            begin 
+                if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                    return true;
+                else
+                     return false;
+                end if;
+            end;
+            ```
+    }
+)
+
+appProcess load-ords-modules-collection (
+    name: load ORDS_MODULES collection
+    source {
+        plsqlCode:
+            ```plsql
+            DECLARE 
+                l_plsql     VARCHAR2(32767);
+                l_return    VARCHAR2(32767);
+            BEGIN 
+            
+                --
+                -- Build the PL/SQL to fill the collecitons from the ORDS_METADATA Schema
+                -- 
+                -- First the ORDS Modules
+                l_plsql := 
+            q'#
+            DECLARE
+                l_seq    number;
+            BEGIN
+                -- Create/Truncate the collection
+            APEX_COLLECTION.CREATE_OR_TRUNCATE_COLLECTION('ORDS_MODULES');
+                -- Loop through and fill the collection
+                for m in (select id, name, uri_prefix, items_per_page, status, comments, pre_hook, schema_id, created_by, created_on, updated_by, updated_on, origins_allowed
+                           from USER_ORDS_MODULES)
+                LOOP
+                    l_seq := apex_collection.add_member(
+                           p_collection_name => 'ORDS_MODULES',
+                           p_n001 => m.id,                  
+                           p_c001 => m.name,              
+                           p_c002 => m.uri_prefix,           
+                           p_n002 => m.items_per_page,
+                           p_c003 => m.status,
+                           p_c004 => m.comments, 
+                           p_c005 => m.pre_hook,
+                           p_c006 => m.origins_allowed,
+                           p_n005 => m.schema_id,
+                           p_c049 => m.created_by,
+                           p_d001 => m.created_on,
+                           p_c050 => m.updated_by,
+                           p_d002 => m.updated_on
+                           );
+                END LOOP;
+            RETURN 'SUCCESS';
+            EXCEPTION 
+                WHEN OTHERS THEN 
+                    RETURN SQLERRM;
+            END;  
+            #';
+            
+            
+             l_return := apex_plugin_util.get_plsql_function_result (
+                p_plsql_function => l_plsql );
+               
+                    
+            if l_return != 'SUCCESS' then 
+              RAISE_APPLICATION_ERROR (-20000, l_return);
+            END IF;
+            
+            
+            END;
+            ```
+    }
+    execution {
+        sequence: 10
+    }
+    serverSideCondition {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            begin 
+                if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                    return true;
+                else
+                     return false;
+                end if;
+            end;
+            ```
+    }
+)
+
+appProcess load-ords-par-collection (
+    name: Load ORDS_PARS Collection
+    source {
+        plsqlCode:
+            ```plsql
+            DECLARE 
+                l_plsql     VARCHAR2(32767);
+                l_return    VARCHAR2(32767);
+            BEGIN 
+            
+                --
+                -- Build the PL/SQL to fill the collecitons from the ORDS_METADATA Schema
+                -- 
+                -- First the ORDS Modules
+                l_plsql := 
+            q'#
+            DECLARE
+                l_seq    number;
+            BEGIN
+                -- Create/Truncate the collection
+                apex_collection.CREATE_OR_TRUNCATE_COLLECTION('ORDS_PARS');
+                -- Loop through and fill the collection
+                for p in (select id, alias, source_type, handler_id, object_id, created_on, created_by
+                           from USER_ORDS_PAR)
+                LOOP
+                    l_seq := apex_collection.add_member(
+                           p_collection_name => 'ORDS_PARS',
+                           p_n001 => p.id, 
+                           p_n002 => p.handler_id, 
+                           p_n003 => p.object_id,
+                           p_c001 => p.alias,
+                           p_c002 => p.source_type,
+                           p_c049 => p.created_by,
+                           p_d001 => p.created_on
+                           );
+                END LOOP;
+            RETURN 'SUCCESS';
+            EXCEPTION 
+                WHEN OTHERS THEN 
+                    RETURN SQLERRM;
+            END;  
+            #';
+            
+             l_return := apex_plugin_util.get_plsql_function_result (
+                p_plsql_function => l_plsql );
+               
+            if l_return != 'SUCCESS' then 
+              RAISE_APPLICATION_ERROR (-20000, l_return);
+            END IF;
+            
+            END;
+            ```
+    }
+    execution {
+        sequence: 45
+    }
+    serverSideCondition {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            begin 
+                if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                    return true;
+                else
+                     return false;
+                end if;
+            end;
+            ```
+    }
+)
+
+appProcess load-ords-parameters-collection (
+    name: load ORDS_PARAMETERS collection
+    source {
+        plsqlCode:
+            ```plsql
+            DECLARE 
+                l_plsql     VARCHAR2(32767);
+                l_return    VARCHAR2(32767);
+            BEGIN 
+            
+                --
+                -- Build the PL/SQL to fill the collecitons from the ORDS_METADATA Schema
+                -- 
+                -- First the ORDS Modules
+                l_plsql := 
+            q'#
+            DECLARE
+                l_seq    number;
+            BEGIN
+                -- Create/Truncate the collection
+                apex_collection.CREATE_OR_TRUNCATE_COLLECTION('ORDS_PARAMETERS');
+                -- Loop through and fill the collection
+                for p in (select id, handler_id, name,bind_variable_name, source_type, access_method, param_type, comments, schema_id, created_by, created_on, updated_by, updated_on
+                           from USER_ORDS_PARAMETERS)
+                LOOP
+                    l_seq := apex_collection.add_member(
+                           p_collection_name => 'ORDS_PARAMETERS',
+                           p_n001 => p.id, 
+                           p_n002 => p.handler_id, 
+                           p_c001 => p.name,
+                           p_c002 => p.bind_variable_name,
+                           p_c003 => p.source_type,
+                           p_c004 => p.access_method,
+                           p_c005 => p.param_type,
+                           p_c006 => p.comments,
+                           p_n005 => p.schema_id,
+                           p_c049 => p.created_by,
+                           p_d001 => p.created_on,
+                           p_c050 => p.updated_by,
+                           p_d002 => p.updated_on
+                           );
+                END LOOP;
+            RETURN 'SUCCESS';
+            EXCEPTION 
+                WHEN OTHERS THEN 
+                    RETURN SQLERRM;
+            END;  
+            #';
+            
+             l_return := apex_plugin_util.get_plsql_function_result (
+                p_plsql_function => l_plsql );
+               
+            if l_return != 'SUCCESS' then 
+              RAISE_APPLICATION_ERROR (-20000, l_return);
+            END IF;
+            
+            END;
+            ```
+    }
+    execution {
+        sequence: 40
+    }
+    serverSideCondition {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            begin 
+                if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                    return true;
+                else
+                     return false;
+                end if;
+            end;
+            ```
+    }
+)
+
+appProcess load-ords-privilege-mappings-collection (
+    name: Load ORDS_PRIVILEGE_MAPPINGS collection
+    source {
+        plsqlCode:
+            ```plsql
+            DECLARE 
+                l_plsql     VARCHAR2(32767);
+                l_return    VARCHAR2(32767);
+            BEGIN 
+            
+                --
+                -- Build the PL/SQL to fill the collecitons from the ORDS_METADATA Schema
+                -- 
+                l_plsql := 
+            q'#
+            DECLARE
+                l_seq    number;
+            BEGIN
+                -- Create/Truncate the collection
+            apex_collection.CREATE_OR_TRUNCATE_COLLECTION('ORDS_PRIVILEGE_MAPPINGS');
+                -- Loop through and fill the collection
+                for m in (select rowid ID, privilege_id, name, pattern
+                           from USER_ORDS_PRIVILEGE_MAPPINGS)
+                LOOP
+                    l_seq := apex_collection.add_member(
+                           p_collection_name => 'ORDS_PRIVILEGE_MAPPINGS',
+                           p_n001 => m.privilege_id,
+                           p_c003 => m.id,
+                           p_c001 => m.name,
+                           p_c002 => m.pattern
+                           );
+                END LOOP;
+            RETURN 'SUCCESS';
+            EXCEPTION 
+                WHEN OTHERS THEN 
+                    RETURN SQLERRM;
+            END;  
+            #';
+            
+             l_return := apex_plugin_util.get_plsql_function_result (
+                p_plsql_function => l_plsql );
+                    
+            if l_return != 'SUCCESS' then 
+              RAISE_APPLICATION_ERROR (-20000, l_return);
+            END IF;
+            
+            
+            END;
+            ```
+    }
+    execution {
+        sequence: 100
+    }
+    serverSideCondition {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            begin 
+                if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                    return true;
+                else
+                     return false;
+                end if;
+            end;
+            ```
+    }
+)
+
+appProcess load-ords-privilege-modules (
+    name: Load ORDS_PRIVILEGE_MODULES
+    source {
+        plsqlCode:
+            ```plsql
+            DECLARE 
+                l_plsql     VARCHAR2(32767);
+                l_return    VARCHAR2(32767);
+            BEGIN 
+            
+                --
+                -- Build the PL/SQL to fill the collecitons from the ORDS_METADATA Schema
+                -- 
+                l_plsql := 
+            q'#
+            DECLARE
+                l_seq    number;
+            BEGIN
+                -- Create/Truncate the collection
+            apex_collection.CREATE_OR_TRUNCATE_COLLECTION('ORDS_PRIVILEGE_MODULES');
+                -- Loop through and fill the collection
+                for m in (select privilege_id, privilege_name, module_id, module_name
+                           from USER_ORDS_privilege_modules)
+                LOOP
+                    l_seq := apex_collection.add_member(
+                           p_collection_name => 'ORDS_PRIVILEGE_MODULES',
+                           p_n001 => m.privilege_id, 
+                           p_c001 => m.privilege_name,
+                           p_n002 => m.module_id,
+                           p_c002 => m.module_name
+                           );
+                END LOOP;
+            RETURN 'SUCCESS';
+            EXCEPTION 
+                WHEN OTHERS THEN 
+                    RETURN SQLERRM;
+            END;  
+            #';
+            
+             l_return := apex_plugin_util.get_plsql_function_result (
+                p_plsql_function => l_plsql );
+                    
+            if l_return != 'SUCCESS' then 
+              RAISE_APPLICATION_ERROR (-20000, l_return);
+            END IF;
+            
+            
+            END;
+            ```
+    }
+    execution {
+        sequence: 90
+    }
+    serverSideCondition {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            begin 
+                if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                    return true;
+                else
+                     return false;
+                end if;
+            end;
+            ```
+    }
+)
+
+appProcess load-ords-privilege-roles-collection (
+    name: load ORDS_PRIVILEGE_ROLES collection
+    source {
+        plsqlCode:
+            ```plsql
+            DECLARE 
+                l_plsql     VARCHAR2(32767);
+                l_return    VARCHAR2(32767);
+            BEGIN 
+            
+                --
+                -- Build the PL/SQL to fill the collecitons from the ORDS_METADATA Schema
+                -- 
+                -- First the ORDS Modules
+                l_plsql := 
+            q'#
+            DECLARE
+                l_seq    number;
+            BEGIN
+                -- Create/Truncate the collection
+            apex_collection.CREATE_OR_TRUNCATE_COLLECTION('ORDS_PRIVILEGE_ROLES');
+                -- Loop through and fill the collection
+                for m in (select privilege_id, privilege_name, role_id, role_name
+                           from USER_ORDS_privilege_roles)
+                LOOP
+                    l_seq := apex_collection.add_member(
+                           p_collection_name => 'ORDS_PRIVILEGE_ROLES',
+                           p_n001 => m.privilege_id, 
+                           p_c001 => m.privilege_name,
+                           p_n002 => m.role_id,
+                           p_c002 => m.role_name
+                           );
+                END LOOP;
+            RETURN 'SUCCESS';
+            EXCEPTION 
+                WHEN OTHERS THEN 
+                    RETURN SQLERRM;
+            END;  
+            #';
+            
+             l_return := apex_plugin_util.get_plsql_function_result (
+                p_plsql_function => l_plsql );
+                    
+            if l_return != 'SUCCESS' then 
+              RAISE_APPLICATION_ERROR (-20000, l_return);
+            END IF;
+            
+            END;
+            ```
+    }
+    execution {
+        sequence: 80
+    }
+    serverSideCondition {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            begin 
+                if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                    return true;
+                else
+                     return false;
+                end if;
+            end;
+            ```
+    }
+)
+
+appProcess load-ords-privileges-collection (
+    name: Load ORDS_PRIVILEGES collection
+    source {
+        plsqlCode:
+            ```plsql
+            DECLARE 
+                l_plsql     VARCHAR2(32767);
+                l_return    VARCHAR2(32767);
+            BEGIN 
+            
+                --
+                -- Build the PL/SQL to fill the collecitons from the ORDS_METADATA Schema
+                -- 
+                -- First the ORDS Modules
+                l_plsql := 
+            q'#
+            DECLARE
+                l_seq    number;
+            BEGIN
+                -- Create/Truncate the collection
+                apex_collection.CREATE_OR_TRUNCATE_COLLECTION('ORDS_PRIVILEGES');
+                -- Loop through and fill the collection
+                for p in (select id, label, name, comments, description, schema_id, created_by, created_on, updated_by, updated_on
+                           from USER_ORDS_PRIVILEGES)
+                LOOP
+                    l_seq := apex_collection.add_member(
+                           p_collection_name => 'ORDS_PRIVILEGES',
+                           p_n001 => p.id, 
+                           p_c001 => p.label,
+                           p_c002 => p.name,
+                           p_c003 => p.comments,
+                           p_c004 => p.description,
+                           p_n005 => p.schema_id,
+                           p_c049 => p.created_by,
+                           p_d001 => p.created_on,
+                           p_c050 => p.updated_by,
+                           p_d002 => p.updated_on
+                           );
+                END LOOP;
+            RETURN 'SUCCESS';
+            EXCEPTION 
+                WHEN OTHERS THEN 
+                    RETURN SQLERRM;
+            END;  
+            #';
+            
+             l_return := apex_plugin_util.get_plsql_function_result (
+                p_plsql_function => l_plsql );
+                    
+            if l_return != 'SUCCESS' then 
+              RAISE_APPLICATION_ERROR (-20000, l_return);
+            END IF;
+                
+            END;
+            ```
+    }
+    execution {
+        sequence: 50
+    }
+    serverSideCondition {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            begin 
+                if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                    return true;
+                else
+                     return false;
+                end if;
+            end;
+            ```
+    }
+)
+
+appProcess load-ords-roles-collection (
+    name: load ORDS_ROLES collection
+    source {
+        plsqlCode:
+            ```plsql
+            DECLARE 
+                l_plsql     VARCHAR2(32767);
+                l_return    VARCHAR2(32767);
+            BEGIN 
+            
+                --
+                -- Build the PL/SQL to fill the collecitons from the ORDS_METADATA Schema
+                -- 
+                -- First the ORDS Modules
+                l_plsql := 
+            q'#
+            DECLARE
+                l_seq    number;
+            BEGIN
+                -- Create/Truncate the collection
+                APEX_COLLECTION.CREATE_OR_TRUNCATE_COLLECTION('ORDS_ROLES');
+                -- Loop through and fill the collection
+                for p in (select id, name, schema_id, created_by, created_on, updated_by, updated_on
+                           from USER_ORDS_ROLES)
+                LOOP
+                    l_seq := apex_collection.add_member(
+                           p_collection_name => 'ORDS_ROLES',
+                           p_n001 => p.id, 
+                           p_c001 => p.name,
+                           p_n005 => p.schema_id,
+                           p_c049 => p.created_by,
+                           p_d001 => p.created_on,
+                           p_c050 => p.updated_by,
+                           p_d002 => p.updated_on
+                           );
+                END LOOP;
+            RETURN 'SUCCESS';
+            EXCEPTION 
+                WHEN OTHERS THEN 
+                    RETURN SQLERRM;
+            END;  
+            #';
+            
+             l_return := apex_plugin_util.get_plsql_function_result (
+                p_plsql_function => l_plsql );
+            
+            if l_return != 'SUCCESS' then 
+              RAISE_APPLICATION_ERROR (-20000, l_return);
+            END IF;
+            END;
+            ```
+    }
+    execution {
+        sequence: 60
+    }
+    serverSideCondition {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            begin 
+                if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                    return true;
+                else
+                     return false;
+                end if;
+            end;
+            ```
+    }
+)
+
+appProcess load-ords-schemas-collection (
+    name: Load ORDS_SCHEMAS Collection
+    source {
+        plsqlCode:
+            ```plsql
+            DECLARE 
+                l_plsql     VARCHAR2(32767);
+                l_return    VARCHAR2(32767);
+            BEGIN 
+            
+                --
+                -- Build the PL/SQL to fill the collecitons from the ORDS_METADATA Schema
+                -- 
+                -- First the ORDS Modules
+                l_plsql := 
+            q'#
+            DECLARE
+                l_seq    number;
+            BEGIN
+                -- Create/Truncate the collection
+            APEX_COLLECTION.CREATE_OR_TRUNCATE_COLLECTION('ORDS_SCHEMAS');
+                -- Loop through and fill the collection
+                for m in (select id, parsing_schema, type, pattern, status, auto_rest_auth, ops_allowed, pre_hook
+                           from USER_ORDS_SCHEMAS)
+                LOOP
+                    l_seq := apex_collection.add_member(
+                           p_collection_name => 'ORDS_SCHEMAS',
+                           p_n001 => m.id,                  
+                           p_c001 => m.parsing_schema,              
+                           p_c002 => m.type,           
+                           p_c003 => m.pattern,
+                           p_c004 => m.status,
+                           p_c005 => m.auto_rest_auth,
+                           p_n002 => m.ops_allowed,
+                           p_c006 => m.pre_hook
+                           );
+                END LOOP;
+            RETURN 'SUCCESS';
+            EXCEPTION 
+                WHEN OTHERS THEN 
+                    RETURN SQLERRM;
+            END;  
+            #';
+            
+                    
+            l_return := apex_plugin_util.get_plsql_function_result (
+                p_plsql_function => l_plsql );
+            
+                    
+            if l_return != 'SUCCESS' then 
+              RAISE_APPLICATION_ERROR (-20000, l_return);
+            END IF;
+            
+            
+            END;
+            ```
+    }
+    execution {
+        sequence: 5
+    }
+    serverSideCondition {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            begin 
+                if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                    return true;
+                else
+                     return false;
+                end if;
+            end;
+            ```
+    }
+)
+
+appProcess load-ords-templates-collection (
+    name: Load ORDS_TEMPLATES collection
+    source {
+        plsqlCode:
+            ```plsql
+            DECLARE 
+                l_plsql     VARCHAR2(32767);
+                l_return    VARCHAR2(32767);
+            BEGIN 
+            
+                --
+                -- Build the PL/SQL to fill the collecitons from the ORDS_METADATA Schema
+                -- 
+                -- First the ORDS Modules
+                l_plsql := 
+            q'#
+            DECLARE
+                l_seq    number;
+            BEGIN
+                -- Create/Truncate the collection
+                APEX_COLLECTION.CREATE_OR_TRUNCATE_COLLECTION('ORDS_TEMPLATES');
+                -- Loop through and fill the collection
+                for t in (select id, module_id, uri_template, priority, etag_type, etag_query, comments, schema_id, created_by, created_on, updated_by, updated_on
+                           from USER_ORDS_TEMPLATES)
+                LOOP
+                    l_seq := apex_collection.add_member(
+                           p_collection_name => 'ORDS_TEMPLATES',
+                           p_n001 => t.id, 
+                           p_n002 => t.module_id,
+                           p_c001 => t.uri_template, 
+                           p_n003 => t.priority,
+                           p_c002 => t.etag_type,
+                           p_c003 => t.etag_query,
+                           p_c004 => t.comments,
+                           p_n005 => t.schema_id,
+                           p_c049 => t.created_by,
+                           p_d001 => t.created_on,
+                           p_c050 => t.updated_by,
+                           p_d002 => t.updated_on
+                           );
+                END LOOP;
+            RETURN 'SUCCESS';
+            EXCEPTION 
+                WHEN OTHERS THEN 
+                    RETURN SQLERRM;
+            END;  
+            #';
+            
+             l_return := apex_plugin_util.get_plsql_function_result (
+                p_plsql_function => l_plsql );
+            
+            if l_return != 'SUCCESS' then 
+              RAISE_APPLICATION_ERROR (-20000, l_return);
+            END IF;
+            
+            END;
+            ```
+    }
+    execution {
+        sequence: 20
+    }
+    serverSideCondition {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            begin 
+                if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                    return true;
+                else
+                     return false;
+                end if;
+            end;
+            ```
+    }
+)
+
+appProcess require-minimum-ords-version (
+    name: Require Minimum ORDS Version
+    source {
+        plsqlCode:
+            ```plsql
+            declare
+                l_ords_version  varchar2(128);
+                l_minimum_version varchar2(30);
+            begin
+                l_minimum_version := rws_rest_ws.gc_ords_major || '.' ||
+                                     rws_rest_ws.gc_ords_minor || '.' ||
+                                     rws_rest_ws.gc_ords_patch;
+            
+                l_ords_version := rws_rest_ws.get_ords_version(
+                    p_parse_as => sys_context('USERENV', 'CURRENT_SCHEMA')
+                );
+                if rws_rest_ws.ords_min_ver_met(l_ords_version) != 'TRUE' then
+                    raise_application_error(
+                        -20852,
+                        apex_lang.get_message(
+                            p_name => 'APP.ORDS_VERSION_TOO_OLD',
+                            p_params => apex_t_varchar2(
+                                'minimum_version', l_minimum_version,
+                                'installed_version', l_ords_version
+                            )
+                        )
+                    );
+                end if;
+            end;
+            ```
+    }
+    execution {
+        sequence: 1
+    }
+)
+
+appProcess session-state-variables (
+    name: SET_SESSION_VARIABLES
+    source {
+        plsqlCode:
+            ```plsql
+            BEGIN
+                -- Assign the values passed from JavaScript
+                :G_CURRENT_SCHEMA   := apex_application.g_x01;
+                :P0_CURRENT_SCHEMA  :=  apex_application.g_x01;
+                :P0_SELECTED_NODE   := apex_application.g_x02;
+            
+                -- Return a valid JSON string back to the browser
+                apex_json.open_object;
+                apex_json.write('status', 'success');
+                apex_json.close_object;
+            END;
+            ```
+    }
+    execution {
+        sequence: 1
+        point: ajaxCallback
+    }
+    security {
+        authorizationScheme: mustNotBePublicUser
+    }
+)
+

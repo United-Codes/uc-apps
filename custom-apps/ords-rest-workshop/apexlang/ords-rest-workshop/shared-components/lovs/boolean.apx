@@ -1,0 +1,20 @@
+lov boolean (
+    name: BOOLEAN
+    source {
+        location: staticValues
+    }
+
+    entry false (
+        sequence: 2
+        display: "&{NO}."
+        return: FALSE
+    )
+
+    entry true (
+        sequence: 1
+        display: "&{YES}."
+        return: TRUE
+    )
+
+)
+

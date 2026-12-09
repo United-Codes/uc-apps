@@ -1,0 +1,1762 @@
+page 100 (
+    name: ORDS RESTful Services
+    alias: ORDS-RESTFUL-SERVICES
+    title: "&{ORDS_RESTFUL_SERVICES}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_9}!RAW."
+    }
+
+    region button-bar (
+        name: Button Bar
+        title: "&{BUTTON_BAR}."
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @dahsboard
+            slot: subRegions
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region dahsboard (
+        name: "{{DAHSBOARD}}"
+        title: "&{DAHSBOARD}."
+        type: staticContent
+        layout {
+            sequence: 40
+            parentRegion: @/content-holder
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        serverSideCondition {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                if :G_SCHEMA_HAS_EXECUTE = 'TRUE' and :G_SCHEMA_IS_ORDS_ENABLED = 'TRUE' 
+                    then 
+                        return TRUE;
+                    else 
+                        return FALSE;
+                end if;
+                ```
+        }
+    )
+
+    region enabled-objects (
+        name: Enabled Objects
+        title: "&{ENABLED_OBJECTS}."
+        type: themeTemplateComponent/metricCard
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select APEX_LANG.GET_MESSAGE(p_name => 'DASH.TOTAL_ENABLED_OBJECTS') label
+                      , count(*) value
+                   from  APEX_COLLECTIONS 
+                 where collection_name = 'ORDS_ENABLED_OBJECTS'
+                
+                ```
+        }
+        layout {
+            sequence: 110
+            parentRegion: @dahsboard
+            slot: subRegions
+            startNewRow: false
+        }
+        componentAppearance {
+            display: partial
+        }
+        settings {
+            metric: &VALUE.
+            metricCssClasses: u-text-subheading-md
+            meta: &LABEL.
+        }
+        plugin-avatar {
+            displayAvatar: true
+            icon: fa-code-group rws rws-ob
+            style: subtle
+            position: inline
+            alignment: center
+        }
+
+        column LABEL (
+            layout {
+                sequence: 10
+            }
+            source {
+                databaseColumn: LABEL
+                dataType: varchar2
+            }
+        )
+
+        column VALUE (
+            layout {
+                sequence: 20
+            }
+            source {
+                databaseColumn: VALUE
+                dataType: number
+            }
+        )
+
+    )
+
+    region missing-execute-privileges (
+        name: Missing Execute Privileges
+        title: "&{MISSING_EXECUTE_PRIVILEGES}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_6}!RAW."
+        }
+        layout {
+            sequence: 30
+            parentRegion: @/content-holder
+            slot: regionBody
+        }
+        appearance {
+            template: @/alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--colorBG
+                t-Alert--horizontal
+                t-Alert--defaultIcons
+                t-Alert--warning
+            ]
+        }
+        serverSideCondition {
+            type: item=value
+            item: G_SCHEMA_HAS_EXECUTE
+            value: FALSE
+        }
+    )
+
+    region module-security (
+        name: Module Security
+        title: "&{MODULE_SECURITY}."
+        type: chart
+        layout {
+            sequence: 140
+            parentRegion: @dahsboard
+            slot: subRegions
+            startNewRow: false
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+                margin-top-lg
+            ]
+        }
+        chart {
+            type: donut
+        }
+        chartLayout {
+            height: 350
+        }
+        dataCursor {
+            dimOnHover: false
+        }
+        value {
+            format: decimal
+            decimalPlaces: 0
+            formatScaling: none
+        }
+        animation {
+            onDisplay: none
+            onDataChange: none
+        }
+        legend {
+            position: bottom
+            hideAndShowBehavior: none
+        }
+        messages {
+            whenNoDataFound: "&{NO_DEFINED}."
+        }
+        componentAdvanced {
+            initJavaScriptFunction:
+                ```javascript-browser
+                function (options) {
+                    options.dataFilter = function (data) {
+                        var styles = getComputedStyle(document.documentElement);
+                
+                        data.series[0].color = styles.getPropertyValue("--ut-palette-success").trim();
+                
+                        data.series[1].color = styles.getPropertyValue("--ut-palette-danger").trim();
+                
+                        data.series[2].color = styles.getPropertyValue("--ut-palette-warning").trim();
+                
+                        return data;
+                    };
+                
+                    return options;
+                }
+                ```
+        }
+
+        series partially-secured (
+            name: "&{PARTIALLY_SECURED}."
+            execution {
+                sequence: 30
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT
+                        APEX_LANG.GET_MESSAGE(p_name => 'PARTIALLY_SECURED') name,
+                        COUNT(*) the_value
+                    FROM
+                        apex_collections m
+                    WHERE m.collection_name = 'ORDS_MODULES'
+                      and  rws_rest_ws.module_is_protected(m.n001) = 'P'
+                    ```
+            }
+            columnMapping {
+                seriesName: NAME
+                label: NAME
+                value: THE_VALUE
+            }
+            link {
+                type: redirectThisApp
+                target: {
+                    page: 110
+                    items: {
+                        P0_SELECTED_NODE: MD-3
+                        IREQ_PROTECTED_FILTER: P
+                    }
+                    clearCache: 110
+                    action: resetPagination
+                }
+            }
+        )
+
+        series secured (
+            name: "&{SECURED}."
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT
+                        APEX_LANG.GET_MESSAGE(p_name => 'SECURED') name,
+                        COUNT(*) the_value
+                    FROM
+                        apex_collections m
+                    WHERE m.collection_name = 'ORDS_MODULES'
+                      and  rws_rest_ws.module_is_protected(m.n001) = 'F'
+                    ```
+            }
+            columnMapping {
+                seriesName: NAME
+                label: NAME
+                value: THE_VALUE
+            }
+            link {
+                type: redirectThisApp
+                target: {
+                    page: 110
+                    items: {
+                        IREQ_PROTECTED_FILTER: F
+                        P0_SELECTED_NODE: MD-3
+                    }
+                    clearCache: RIR
+                    action: resetPagination
+                }
+            }
+        )
+
+        series unsecured (
+            name: "&{UNSECURED}."
+            execution {
+                sequence: 20
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT
+                        APEX_LANG.GET_MESSAGE(p_name => 'UNSECURED') name,
+                        COUNT(*) the_value
+                    FROM
+                        apex_collections m
+                    WHERE m.collection_name = 'ORDS_MODULES'
+                      and  rws_rest_ws.module_is_protected(m.n001) = 'N'
+                    ```
+            }
+            columnMapping {
+                seriesName: NAME
+                label: NAME
+                value: THE_VALUE
+            }
+            link {
+                type: redirectThisApp
+                target: {
+                    page: 110
+                    items: {
+                        IREQ_PROTECTED_FILTER: N
+                        P0_SELECTED_NODE: MD-3
+                    }
+                    clearCache: RIR
+                    action: resetPagination
+                }
+            }
+        )
+
+    )
+
+    region module-status (
+        name: Module Status
+        title: "&{MODULE_STATUS}."
+        type: chart
+        layout {
+            sequence: 120
+            parentRegion: @dahsboard
+            slot: subRegions
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+                margin-top-lg
+            ]
+        }
+        chart {
+            type: donut
+        }
+        chartLayout {
+            height: 350
+        }
+        dataCursor {
+            cursor: true
+            dimOnHover: false
+        }
+        value {
+            format: decimal
+            decimalPlaces: 0
+            formatScaling: none
+        }
+        animation {
+            onDisplay: none
+            onDataChange: none
+        }
+        legend {
+            position: bottom
+            hideAndShowBehavior: none
+        }
+        messages {
+            whenNoDataFound: "&{NO_MODULES_DEFINED}."
+        }
+        componentAdvanced {
+            initJavaScriptFunction:
+                ```javascript-browser
+                function (options) {
+                    options.dataFilter = function (data) {
+                        var styles = getComputedStyle(document.documentElement);
+                
+                        data.series[0].color =
+                            styles.getPropertyValue("--ut-palette-success").trim();
+                
+                        data.series[1].color =
+                            styles.getPropertyValue("--ut-palette-warning").trim();
+                
+                        return data;
+                    };
+                
+                    return options;
+                }
+                ```
+        }
+
+        series published (
+            name: "&{PUBLISHED}."
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT 
+                        APEX_LANG.GET_MESSAGE(p_name => 'PUBLISHED') name,
+                        COUNT(*) the_value
+                    FROM
+                        APEX_COLLECTIONS
+                    WHERE
+                        collection_name = 'ORDS_MODULES'
+                        AND   c003 = 'PUBLISHED'
+                        
+                    
+                    ```
+            }
+            columnMapping {
+                seriesName: NAME
+                label: NAME
+                value: THE_VALUE
+            }
+            link {
+                type: redirectThisApp
+                target: {
+                    page: 110
+                    items: {
+                        IREQ_PUBLISHED_STATUS: PUBLISHED
+                        P0_SELECTED_NODE: MD-3
+                    }
+                    clearCache: RIR
+                    action: resetPagination
+                }
+            }
+        )
+
+        series unpublished (
+            name: "&{UNPUBLISHED}."
+            execution {
+                sequence: 20
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    SELECT
+                        APEX_LANG.GET_MESSAGE(p_name => 'UNPUBLISHED') name,
+                        COUNT(*) the_value
+                    FROM
+                        apex_collections
+                    WHERE
+                        collection_name = 'ORDS_MODULES'
+                        AND   c003 = 'NOT_PUBLISHED'
+                    
+                    ```
+            }
+            columnMapping {
+                seriesName: NAME
+                label: NAME
+                value: THE_VALUE
+            }
+            link {
+                type: redirectThisApp
+                target: {
+                    page: 110
+                    items: {
+                        IREQ_PUBLISHED_STATUS: NOT_PUBLISHED
+                        P0_SELECTED_NODE: MD-3
+                    }
+                    clearCache: RIR
+                    action: resetPagination
+                }
+            }
+        )
+
+    )
+
+    region modules_1_1 (
+        name: Modules
+        title: "&{MODULES}."
+        type: themeTemplateComponent/metricCard
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select APEX_LANG.GET_MESSAGE(p_name => 'DASH.TOTAL_MODULES') label
+                      , count(*) value
+                   from  APEX_COLLECTIONS 
+                 where collection_name = 'ORDS_MODULES'
+                
+                ```
+        }
+        layout {
+            sequence: 80
+            parentRegion: @dahsboard
+            slot: subRegions
+            rowCssClasses: u-padding-top-md
+        }
+        componentAppearance {
+            display: partial
+        }
+        settings {
+            metric: &VALUE.
+            metricCssClasses: u-text-subheading-md
+            meta: &LABEL.
+        }
+        plugin-avatar {
+            displayAvatar: true
+            icon: fa-cubes rws rws-md
+            style: subtle
+            position: inline
+        }
+
+        column LABEL (
+            layout {
+                sequence: 10
+            }
+            source {
+                databaseColumn: LABEL
+                dataType: varchar2
+            }
+        )
+
+        column VALUE (
+            layout {
+                sequence: 20
+            }
+            source {
+                databaseColumn: VALUE
+                dataType: number
+            }
+        )
+
+    )
+
+    region modules_1_1_1 (
+        name: SCHEMA_ACCESS
+        title: "&{SCHEMA_ACCESS}."
+        type: themeTemplateComponent/metricCard
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select decode(c004, 'ENABLED','fa-check','fa-warning') icon_class,
+                       decode(c004, 'ENABLED','rws-icon-status-success','rws-icon-status-warning') color_class,
+                       APEX_LANG.GET_MESSAGE(p_name => 'DASH.ACCESS_STATUS') label,
+                       case when c004 = 'ENABLED' then APEX_LANG.GET_MESSAGE(p_name => 'DASH.ENABLED') else APEX_LANG.GET_MESSAGE(p_name => 'DASH.DISABLED') end status
+                  from APEX_COLLECTIONS
+                 where collection_name = 'ORDS_SCHEMAS'
+                   and c001 = :P0_CURRENT_SCHEMA;
+                
+                ```
+        }
+        layout {
+            sequence: 50
+            parentRegion: @dahsboard
+            slot: subRegions
+        }
+        componentAppearance {
+            display: partial
+        }
+        settings {
+            metric: &STATUS.
+            metricCssClasses: u-text-subheading-md
+            meta: &LABEL.
+        }
+        plugin-avatar {
+            displayAvatar: true
+            icon: &ICON_CLASS.  &COLOR_CLASS.
+            shape: circular
+            position: inline
+            alignment: center
+        }
+
+        column COLOR_CLASS (
+            layout {
+                sequence: 50
+            }
+            source {
+                databaseColumn: COLOR_CLASS
+                dataType: varchar2
+            }
+        )
+
+        column ICON_CLASS (
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: ICON_CLASS
+                dataType: varchar2
+            }
+        )
+
+        column LABEL (
+            layout {
+                sequence: 10
+            }
+            source {
+                databaseColumn: LABEL
+                dataType: varchar2
+            }
+        )
+
+        column STATUS (
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: STATUS
+                dataType: varchar2
+            }
+        )
+
+    )
+
+    region modules_1_1_1_1 (
+        name: METADATA_ACCESS
+        title: "&{METADATA_ACCESS}."
+        type: themeTemplateComponent/metricCard
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select decode(c005, 'ENABLED','fa-check','fa-warning') icon_class,
+                       decode(c005, 'ENABLED','rws-icon-status-success','rws-icon-status-warning') color_class,
+                       'Authorization Required' label,
+                       decode(c005, 'ENABLED','ENABLED','DISABLED')  status
+                  from APEX_COLLECTIONS
+                 where collection_name = 'ORDS_SCHEMAS'
+                   and c001 = :P0_CURRENT_SCHEMA;
+                
+                ```
+        }
+        layout {
+            sequence: 60
+            parentRegion: @dahsboard
+            slot: subRegions
+            startNewRow: false
+        }
+        componentAppearance {
+            display: partial
+        }
+        settings {
+            metric: &STATUS.
+            metricCssClasses: u-text-subheading-md
+            meta: &LABEL.
+        }
+        plugin-avatar {
+            displayAvatar: true
+            icon: &ICON_CLASS.  &COLOR_CLASS.
+            shape: circular
+            position: inline
+            alignment: center
+        }
+
+        column COLOR_CLASS (
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: COLOR_CLASS
+                dataType: varchar2
+            }
+        )
+
+        column ICON_CLASS (
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: ICON_CLASS
+                dataType: varchar2
+            }
+        )
+
+        column LABEL (
+            layout {
+                sequence: 10
+            }
+            source {
+                databaseColumn: LABEL
+                dataType: varchar2
+            }
+        )
+
+        column STATUS (
+            layout {
+                sequence: 20
+            }
+            source {
+                databaseColumn: STATUS
+                dataType: varchar2
+            }
+        )
+
+    )
+
+    region modules_1_1_1_1_1 (
+        name: SCHEMA_ALIASED
+        title: "&{SCHEMA_ALIASED}."
+        type: themeTemplateComponent/metricCard
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select case 
+                            when upper(c001) = upper(c003) then 'fa-warning'
+                            else 'fa-check'
+                        end icon_class,
+                        case 
+                            when upper(c001) = upper(c003) then 'rws-icon-status-warning'
+                            else 'rws-icon-status-success'
+                        end color_class,
+                       APEX_LANG.GET_MESSAGE(p_name => 'SCHEMA_ALIAS') label,
+                       c003  status
+                  from APEX_COLLECTIONS
+                 where collection_name = 'ORDS_SCHEMAS'
+                   and c001 = :P0_CURRENT_SCHEMA;
+                
+                ```
+        }
+        layout {
+            sequence: 70
+            parentRegion: @dahsboard
+            slot: subRegions
+            startNewRow: false
+        }
+        componentAppearance {
+            display: partial
+        }
+        settings {
+            metric: &STATUS.
+            metricCssClasses: u-text-subheading-md
+            meta: &LABEL.
+        }
+        plugin-avatar {
+            displayAvatar: true
+            icon: &ICON_CLASS.  &COLOR_CLASS.
+            shape: circular
+            position: inline
+            alignment: center
+        }
+
+        column COLOR_CLASS (
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: COLOR_CLASS
+                dataType: varchar2
+            }
+        )
+
+        column ICON_CLASS (
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: ICON_CLASS
+                dataType: varchar2
+            }
+        )
+
+        column LABEL (
+            layout {
+                sequence: 10
+            }
+            source {
+                databaseColumn: LABEL
+                dataType: varchar2
+            }
+        )
+
+        column STATUS (
+            layout {
+                sequence: 20
+            }
+            source {
+                databaseColumn: STATUS
+                dataType: varchar2
+            }
+        )
+
+    )
+
+    region object-aliases (
+        name: Object Aliases
+        title: "&{OBJECT_ALIASES}."
+        type: chart
+        layout {
+            sequence: 150
+            parentRegion: @dahsboard
+            slot: subRegions
+            startNewRow: false
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+                margin-top-lg
+            ]
+        }
+        chart {
+            type: donut
+        }
+        chartLayout {
+            height: 350
+        }
+        dataCursor {
+            cursor: true
+            dimOnHover: false
+        }
+        value {
+            format: decimal
+            decimalPlaces: 0
+            formatScaling: none
+        }
+        animation {
+            onDisplay: none
+            onDataChange: none
+        }
+        legend {
+            position: bottom
+            hideAndShowBehavior: none
+        }
+        messages {
+            whenNoDataFound: "&{NO_ENABLED_OBJECTS_DEFINED}."
+        }
+        componentAdvanced {
+            initJavaScriptFunction:
+                ```javascript-browser
+                function (options) {
+                    options.dataFilter = function (data) {
+                        var styles = getComputedStyle(document.documentElement);
+                
+                        data.series[0].color =
+                            styles.getPropertyValue("--ut-palette-success").trim();
+                
+                        data.series[1].color =
+                            styles.getPropertyValue("--ut-palette-danger").trim();
+                
+                        return data;
+                    };
+                
+                    return options;
+                }
+                ```
+        }
+
+        series published (
+            name: "&{ALIASED}."
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select APEX_LANG.GET_MESSAGE(p_name => 'ALIASED') name,
+                            count(*) the_value
+                       from  apex_collections 
+                     where collection_name = 'ORDS_ENABLED_OBJECTS'
+                       and upper(c002) != upper(c003)
+                    ```
+            }
+            columnMapping {
+                seriesName: NAME
+                label: NAME
+                value: THE_VALUE
+            }
+            link {
+                type: redirectThisApp
+                target: {
+                    page: 190
+                    items: {
+                        IREQ_ALIASED_YN: Y
+                        P0_SELECTED_NODE: OB0
+                    }
+                    clearCache: RIR
+                    action: resetPagination
+                }
+            }
+        )
+
+        series unpublished (
+            name: "&{UNALIASED}."
+            execution {
+                sequence: 20
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select APEX_LANG.GET_MESSAGE(p_name => 'UNALIASED') name,
+                            count(*) the_value
+                       from  apex_collections 
+                     where collection_name = 'ORDS_ENABLED_OBJECTS'
+                       and upper(c002) = upper(c003)
+                     
+                    ```
+            }
+            columnMapping {
+                seriesName: NAME
+                label: NAME
+                value: THE_VALUE
+            }
+            link {
+                type: redirectThisApp
+                target: {
+                    page: 190
+                    items: {
+                        IREQ_ALIASED_YN: N
+                        P0_SELECTED_NODE: OB0
+                    }
+                    clearCache: RIR
+                    action: resetPagination
+                }
+            }
+        )
+
+    )
+
+    region privileges (
+        name: Privileges
+        title: "&{PRIVILEGES}."
+        type: themeTemplateComponent/metricCard
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select APEX_LANG.GET_MESSAGE(p_name => 'DASH.TOTAL_PRIVILEGES') label
+                      , count(*) value
+                   from  APEX_COLLECTIONS 
+                 where collection_name = 'ORDS_PRIVILEGES'
+                
+                ```
+        }
+        layout {
+            sequence: 90
+            parentRegion: @dahsboard
+            slot: subRegions
+            startNewRow: false
+        }
+        componentAppearance {
+            display: partial
+        }
+        settings {
+            metric: &VALUE.
+            metricCssClasses: u-text-subheading-md
+            meta: &LABEL.
+        }
+        plugin-avatar {
+            displayAvatar: true
+            icon: fa-lock rws rws-pr
+            style: subtle
+            position: inline
+            alignment: center
+        }
+
+        column LABEL (
+            layout {
+                sequence: 10
+            }
+            source {
+                databaseColumn: LABEL
+                dataType: varchar2
+            }
+        )
+
+        column VALUE (
+            layout {
+                sequence: 20
+            }
+            source {
+                databaseColumn: VALUE
+                dataType: number
+            }
+        )
+
+    )
+
+    region roles (
+        name: Roles
+        title: "&{ROLES}."
+        type: themeTemplateComponent/metricCard
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select APEX_LANG.GET_MESSAGE(p_name => 'DASH.TOTAL_ROLES') label
+                      , count(*) value
+                   from  APEX_COLLECTIONS 
+                 where collection_name = 'ORDS_ROLES'
+                
+                ```
+        }
+        layout {
+            sequence: 100
+            parentRegion: @dahsboard
+            slot: subRegions
+            startNewRow: false
+        }
+        componentAppearance {
+            display: partial
+        }
+        settings {
+            metric: &VALUE.
+            metricCssClasses: u-text-subheading-md
+            meta: &LABEL.
+        }
+        plugin-avatar {
+            displayAvatar: true
+            icon: fa-users rws rws-ro
+            style: subtle
+            position: inline
+            alignment: center
+        }
+
+        column LABEL (
+            layout {
+                sequence: 10
+            }
+            source {
+                databaseColumn: LABEL
+                dataType: varchar2
+            }
+        )
+
+        column VALUE (
+            layout {
+                sequence: 20
+            }
+            source {
+                databaseColumn: VALUE
+                dataType: number
+            }
+        )
+
+    )
+
+    region schema-not-registered-with-ords (
+        name: Schema Not Registered with ORDS
+        title: "&{SCHEMA_NOT_REGISTERED_WITH_ORDS}."
+        type: staticContent
+        source {
+            htmlCode: "&{THIS_SCHEMA_IS_NOT_REGISTERED_WITH_ORDS}."
+        }
+        layout {
+            sequence: 20
+            parentRegion: @/content-holder
+            slot: regionBody
+        }
+        appearance {
+            template: @/alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--colorBG
+                t-Alert--horizontal
+                t-Alert--defaultIcons
+                t-Alert--warning
+            ]
+        }
+        serverSideCondition {
+            type: item=value
+            item: G_SCHEMA_IS_ORDS_ENABLED
+            value: FALSE
+        }
+    )
+
+    pageItem ORDS_VERSION (
+        type: displayOnly
+        label {
+            label: "&{ORDS_VERSION}."
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            region: @dahsboard
+            slot: regionBody
+            alignment: left
+            column: 1
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: expression
+            plsqlExpression: rws_rest_ws.get_ords_version(p_parse_as => :P0_CURRENT_SCHEMA)
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P100_METADATA_ACCESS_LABEL (
+        type: displayOnly
+        label {
+            label: "&{SCHEMA_ACCESS_LABEL}."
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @modules_1_1_1_1
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 1
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Metadata Access
+        }
+    )
+
+    pageItem P100_MODULES_LABEL (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @modules_1_1
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 1
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Modules
+        }
+    )
+
+    pageItem P100_OBJECTS_LABEL (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @enabled-objects
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 1
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Enabled Objects
+        }
+    )
+
+    pageItem P100_PRIVILEGES_LABEL (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @privileges
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 1
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Privileges
+        }
+    )
+
+    pageItem P100_ROLES_LABEL (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @roles
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 1
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Roles
+        }
+    )
+
+    pageItem P100_SCHEMA_ACCESS_LABEL (
+        type: displayOnly
+        label {
+            label: "&{SCHEMA_ACCESS_LABEL}."
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @modules_1_1_1
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 1
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Schema Access
+        }
+    )
+
+    pageItem P100_SCHEMA_ALIASED_LABEL (
+        type: displayOnly
+        label {
+            label: "&{SCHEMA_ACCESS_LABEL}."
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @modules_1_1_1_1_1
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 1
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Schema Aliased
+        }
+    )
+
+    button add-object (
+        buttonName: ADD_OBJECT
+        label: "&{ADD_OBJECT}."
+        layout {
+            sequence: 30
+            region: @enabled-objects
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            cssClasses: u-pullRight
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 194
+                items: {
+                    P0_SELECTED_NODE: OB0
+                }
+                clearCache: 194
+                action: resetPagination
+            }
+        }
+    )
+
+    button add-role (
+        buttonName: ADD_ROLE
+        label: "&{ADD_ROLE}."
+        layout {
+            sequence: 50
+            region: @roles
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            cssClasses: u-pullRight
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 180
+                items: {
+                    P0_SELECTED_NODE: RO-1
+                }
+                clearCache: 180
+                action: resetPagination
+            }
+        }
+    )
+
+    button configure (
+        buttonName: CONFIGURE
+        label: "&{CONFIGURE}."
+        layout {
+            sequence: 30
+            region: @button-bar
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-wrench
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 105
+                clearCache: 105
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 'X' 
+                  from apex_collections
+                 where collection_name = 'ORDS_MODULES'
+                ```
+        }
+    )
+
+    button drop-rest-services (
+        buttonName: DROP_REST_SERVICES
+        label: "&{DEREGISTER_SCHEMA_FROM_ORDS}."
+        layout {
+            sequence: 10
+            region: @button-bar
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 107
+                action: resetPagination
+            }
+        }
+    )
+
+    button enable-schema (
+        buttonName: ENABLE_SCHEMA
+        label: "&{REGISTER_SCHEMA_WITH_ORDS}."
+        layout {
+            sequence: 10
+            region: @schema-not-registered-with-ords
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 105
+                action: resetPagination
+            }
+        }
+    )
+
+    button export (
+        buttonName: EXPORT
+        label: "&{EXPORT}."
+        layout {
+            sequence: 20
+            region: @button-bar
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-download
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 108
+                clearCache: 108
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 'X' 
+                  from apex_collections
+                 where collection_name = 'ORDS_MODULES'
+                ```
+        }
+    )
+
+    button import (
+        buttonName: IMPORT
+        label: "&{IMPORT}."
+        layout {
+            sequence: 10
+            region: @button-bar
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-upload
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 109
+                clearCache: 109
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button install-sample (
+        buttonName: INSTALL_SAMPLE
+        label: "&{INSTALL_SAMPLE_SERVICE}."
+        layout {
+            sequence: 20
+            region: @button-bar
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: noRowsReturned
+            sqlQuery:
+                ```sql
+                select 'x' 
+                  from apex_collections
+                 where collection_name = 'ORDS_MODULES'
+                   and c002 = '/hr/'
+                ```
+        }
+    )
+
+    button new (
+        buttonName: ADD_MODULE
+        label: "&{ADD_MODULE}."
+        layout {
+            sequence: 40
+            region: @modules_1_1
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            cssClasses: u-pullRight
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 120
+                items: {
+                    P0_SELECTED_NODE: MD-3
+                }
+                clearCache: 120
+                action: resetPagination
+            }
+        }
+    )
+
+    button new_1 (
+        buttonName: ADD_PRIVILEGE
+        label: "&{ADD_PRIVILEGE}."
+        layout {
+            sequence: 50
+            region: @privileges
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            cssClasses: u-pullRight
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 160
+                items: {
+                    P0_SELECTED_NODE: PR-2
+                }
+                clearCache: 160
+                action: resetPagination
+            }
+        }
+    )
+
+    button reset-sample (
+        buttonName: RESET_SAMPLE
+        label: "&{RESET_SAMPLE_SERVICE}."
+        layout {
+            sequence: 10
+            region: @button-bar
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 102
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 'x' 
+                  from apex_collections
+                 where collection_name = 'ORDS_MODULES'
+                   and c002 = '/hr/'
+                ```
+        }
+    )
+
+    button view-modules (
+        buttonName: VIEW_MODULES
+        label: "&{VIEW_MODULES}."
+        layout {
+            sequence: 30
+            region: @modules_1_1
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            cssClasses: u-pullRight
+            icon: fa-chevron-right
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 110
+                items: {
+                    P0_SELECTED_NODE: MD-3
+                }
+                clearCache: 110
+                action: resetPagination
+            }
+        }
+    )
+
+    button view-modules_1 (
+        buttonName: VIEW_PRIVILEGES
+        label: "&{VIEW_PRIVILEGES}."
+        layout {
+            sequence: 30
+            region: @privileges
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            cssClasses: u-pullRight
+            icon: fa-chevron-right
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 150
+                items: {
+                    P0_SELECTED_NODE: PR-2
+                }
+                clearCache: 150
+                action: resetPagination
+            }
+        }
+    )
+
+    button view-objects (
+        buttonName: VIEW_OBJECTS
+        label: "&{VIEW_ENABLED_OBJECTS}."
+        layout {
+            sequence: 20
+            region: @enabled-objects
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            cssClasses: u-pullRight
+            icon: fa-chevron-right
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 190
+                items: {
+                    P0_SELECTED_NODE: OB0
+                }
+                clearCache: 190
+            }
+        }
+    )
+
+    button view-roles (
+        buttonName: VIEW_ROLES
+        label: "&{VIEW_ROLES}."
+        layout {
+            sequence: 30
+            region: @roles
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            cssClasses: u-pullRight
+            icon: fa-chevron-right
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 170
+                items: {
+                    P0_SELECTED_NODE: RO-1
+                }
+                clearCache: 170
+                action: resetPagination
+            }
+        }
+    )
+
+    process install-sample-service (
+        name: Install Sample Service
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin 
+                    rws_rest_ws.install_demo_rest_service(:P0_CURRENT_SCHEMA);
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: "&{SAMPLE.SERVICE_INSTALLED}."
+        }
+        error {
+            errorMessage: "&{SAMPLE.SERVICE_INSTALL_FAILED}."
+        }
+        advanced {
+            executionMappingIdentifier: 18294201718890722
+        }
+        serverSideCondition {
+            whenButtonPressed: @install-sample
+        }
+    )
+
+    branch (
+        name: Go To Page 100
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 100
+            }
+        }
+    )
+
+)
+

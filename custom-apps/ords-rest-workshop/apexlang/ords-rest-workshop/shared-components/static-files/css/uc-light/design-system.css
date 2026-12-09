@@ -1,0 +1,193 @@
+/* GENERATED FILE -- DO NOT EDIT.
+   Source of truth: docs/08 Design/tokens.json
+   Regenerate: python .claude/skills/uc-design-system/scripts/build_design_system.py
+   Any hand-edit here is silently lost on the next run and will fail the
+   token-conformance gate (--check). */
+
+
+:root {
+
+  /* brand prussian */
+  --uc-prussian-50: #F4F5F9;
+  --uc-prussian-100: #EAEAF2;
+  --uc-prussian-200: #CACBE0;
+  --uc-prussian-300: #A0A1C7;
+  --uc-prussian-400: #6C6DA8;
+  --uc-prussian-500: #2D2E82;
+  --uc-prussian-600: #26276E;
+  --uc-prussian-700: #1F205B;
+  --uc-prussian-800: #191948;
+  --uc-prussian-900: #111131;
+  --uc-prussian: #2D2E82;
+
+  /* brand azure */
+  --uc-azure-50: #F4F8FB;
+  --uc-azure-100: #E8F1F8;
+  --uc-azure-200: #C6DBED;
+  --uc-azure-300: #99BFDF;
+  --uc-azure-400: #619BCD;
+  --uc-azure-500: #1D70B7;
+  --uc-azure-600: #195F9C;
+  --uc-azure-700: #144E80;
+  --uc-azure-800: #103E65;
+  --uc-azure-900: #0B2B46;
+  --uc-azure: #1D70B7;
+
+  /* brand signal */
+  --uc-signal-50: #FFFAF6;
+  --uc-signal-100: #FFF6ED;
+  --uc-signal-200: #FFE7D2;
+  --uc-signal-300: #FFD4AE;
+  --uc-signal-400: #FFBC80;
+  --uc-signal-500: #FFA04A;
+  --uc-signal-600: #D9883F;
+  --uc-signal-700: #B27034;
+  --uc-signal-800: #8C5829;
+  --uc-signal-900: #613D1C;
+  --uc-signal: #FFA04A;
+
+  /* neutral */
+  --uc-neutral-0: #FFFFFF;
+  --uc-neutral-50: #F7F7F7;
+  --uc-neutral-100: #ECECEC;
+  --uc-neutral-200: #D5D5D5;
+  --uc-neutral-300: #C6C6C6;
+  --uc-neutral-400: #898989;
+  --uc-neutral-500: #575756;
+  --uc-neutral-600: #4A4A49;
+  --uc-neutral-700: #3D3D3C;
+  --uc-neutral-800: #30302F;
+  --uc-neutral-900: #212121;
+
+  /* status colours -- Iris' own values, reachable from inside and outside APEX */
+  --uc-success-base: #436B1D;
+  --uc-warning-base: #8F520A;
+  --uc-danger-base: #B3311F;
+  --uc-info-base: #227E9E;
+  --uc-status-contrast: #FFFFFF;
+  --uc-success: var(--ut-palette-success, var(--uc-success-base));
+  --uc-warning: var(--ut-palette-warning, var(--uc-warning-base));
+  --uc-danger: var(--ut-palette-danger, var(--uc-danger-base));
+  --uc-info: var(--ut-palette-info, var(--uc-info-base));
+
+  /* usage aliases -- what a component should actually reach for */
+  --uc-work-area-background: var(--uc-neutral-50);
+  --uc-card-background: var(--uc-neutral-0);
+  --uc-card-border: var(--uc-neutral-200);
+  --uc-surface-sunken: var(--uc-neutral-100);
+  --uc-surface-inverse: var(--uc-prussian-500);
+  --uc-primary-nav-background: var(--uc-prussian-500);
+  --uc-primary-nav-text: var(--uc-neutral-0);
+  --uc-primary-action: var(--uc-prussian-500);
+  --uc-primary-action-hover: var(--uc-prussian-600);
+  --uc-primary-action-active: var(--uc-prussian-700);
+  --uc-primary-action-text: var(--uc-neutral-0);
+  --uc-secondary-action-background: var(--uc-neutral-0);
+  --uc-secondary-action-border: var(--uc-neutral-400);
+  --uc-secondary-action-text: var(--uc-prussian-500);
+  --uc-secondary-action-hover: var(--uc-prussian-50);
+  --uc-link-color: var(--uc-azure-500);
+  --uc-body-text: var(--uc-neutral-900);
+  --uc-muted-text: var(--uc-neutral-500);
+  --uc-disabled-text: var(--uc-neutral-400);
+  --uc-border-default: var(--uc-neutral-400);
+  --uc-border-subtle: var(--uc-neutral-200);
+  --uc-border-strong: var(--uc-neutral-600);
+  --uc-focus-ring: var(--uc-prussian-500);
+  --uc-focus-ring-on-inverse: var(--uc-signal-500);
+  --uc-emphasis-background: var(--uc-signal-500);
+  --uc-emphasis-text: var(--uc-neutral-900);
+  --uc-highlight-background: var(--uc-signal-200);
+  --uc-selection-background: var(--uc-prussian-100);
+  --uc-nav-hover-overlay: rgb(255 255 255 / 8%);
+  --uc-nav-active-overlay: rgb(255 255 255 / 14%);
+  --uc-modal-backdrop: rgb(33 33 33 / 45%);
+
+  /* typography -- two families with a fixed split (see tokens.json _split) */
+  --uc-font-family-base: Verdana, Geneva, "DejaVu Sans", Tahoma, sans-serif;
+  --uc-font-family-heading: "Kobenhavn Sans", Verdana, Geneva, "DejaVu Sans", Tahoma, sans-serif;
+  --uc-font-weight-regular: 400;
+  --uc-font-weight-semibold: 600;
+  --uc-font-weight-bold: 700;
+  --uc-font-size-page-title: 2rem;
+  --uc-line-height-page-title: 1.2;
+  --uc-font-weight-page-title: 700;
+  --uc-font-size-region-title: 1.25rem;
+  --uc-line-height-region-title: 1.2;
+  --uc-font-weight-region-title: 600;
+  --uc-font-size-card-title: 1.125rem;
+  --uc-line-height-card-title: 1.2;
+  --uc-font-weight-card-title: 600;
+  --uc-font-size-body: 0.875rem;
+  --uc-line-height-body: 1.45;
+  --uc-font-weight-body: 400;
+  --uc-font-size-meta: 0.8125rem;
+  --uc-line-height-meta: 1.45;
+  --uc-font-weight-meta: 400;
+  --uc-font-size-label: 0.6875rem;
+  --uc-line-height-label: 1.45;
+  --uc-font-weight-label: 600;
+
+  /* radius */
+  --uc-radius-sm: 2px;
+  --uc-radius-md: 4px;
+  --uc-radius-lg: 8px;
+  --uc-radius-pill: 1rem;
+  --uc-radius-input: var(--uc-radius-sm);
+  --uc-radius-button: var(--uc-radius-md);
+  --uc-radius-region: var(--uc-radius-md);
+  --uc-radius-card: var(--uc-radius-lg);
+  --uc-radius-modal: var(--uc-radius-lg);
+  --uc-radius-badge: var(--uc-radius-pill);
+
+  /* elevation */
+  --uc-elevation-card: 0 .125rem .25rem -.125rem rgba(0,0,0,.1);
+  --uc-elevation-popover: 0 .75rem 1.5rem -.75rem rgba(0,0,0,.3);
+  --uc-elevation-modal: 0 1.5rem 3rem -1.5rem rgba(0,0,0,.3);
+
+  /* spacing -- card padding only; see tokens.json _cardPaddingNote */
+  --uc-card-padding-x: 1rem;
+  --uc-card-padding-y: 0.75rem;
+}
+
+/* Minimal base layer. Load fonts/kobenhavn-sans.css alongside this file -- it
+   carries the @font-face declarations and is deliberately kept separate so this
+   file stays free of any assumption about where the font files sit.
+
+   font-size is in rem against a 16px root. Core.min.css sets
+   html{font-size:var(--ut-html-font-size,1em)}, so 1rem is 16px and NOT the 14px
+   APEX renders body text at -- that comes from component rules. A scale computed
+   against a 14px base renders every step ~14% too large. */
+body {
+  font-family: var(--uc-font-family-base);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--uc-body-text);
+  background-color: var(--uc-work-area-background);
+}
+
+/* The heading half of the typeface split. These three roles -- and only these
+   three -- carry Kobenhavn Sans. Universal Theme has no font-family variable for
+   a region title or a card title, which is why the APEX side of this needs a
+   selector rule too (apex-uc-overrides.css). */
+.uc-page-title {
+  font-family: var(--uc-font-family-heading);
+  font-size: var(--uc-font-size-page-title);
+  line-height: var(--uc-line-height-page-title);
+  font-weight: var(--uc-font-weight-page-title);
+}
+
+.uc-region-title {
+  font-family: var(--uc-font-family-heading);
+  font-size: var(--uc-font-size-region-title);
+  line-height: var(--uc-line-height-region-title);
+  font-weight: var(--uc-font-weight-region-title);
+}
+
+.uc-card-title {
+  font-family: var(--uc-font-family-heading);
+  font-size: var(--uc-font-size-card-title);
+  line-height: var(--uc-line-height-card-title);
+  font-weight: var(--uc-font-weight-card-title);
+  color: var(--uc-body-text);
+}

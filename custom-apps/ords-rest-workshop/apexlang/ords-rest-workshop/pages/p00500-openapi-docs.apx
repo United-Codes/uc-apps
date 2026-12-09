@@ -1,0 +1,57 @@
+page 500 (
+    name: OpenAPI Docs
+    alias: OPENAPI-DOCS
+    title: "&{OPENAPI_DOCS}."
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: [
+            #DEFAULT#
+            ui-dialog--stretch
+        ]
+    }
+    help {
+        helpText: "&{HELP_TEXT_28}!RAW."
+    }
+
+    region open-api-documentation (
+        name: "Open API Documentation "
+        title: "&{OPEN_API_DOCUMENTATION}."
+        type: plugin/aisSwaggerUi
+        source {
+            pageItemsToSubmit: P500_ENDPOINT_URL
+        }
+        layout {
+            sequence: 20
+            slot: contentBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--hideHeader js-addHiddenHeadingRoleDesc
+                t-Region--scrollBody
+            ]
+        }
+        settings {
+            apiUrl: &P500_ENDPOINT_URL.
+            tryItOut: true
+            minimumHeight: 360
+            noApiMessage: "&{NO_API_DOCUMENTATION_TO_DISPLAY}."
+            confirmMessage: "&{SEND_0_1_THIS_REQUEST_MAY_CHANGE_DATA}."
+        }
+    )
+
+    pageItem P500_ENDPOINT_URL (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @open-api-documentation
+            slot: regionBody
+        }
+    )
+
+)
+
