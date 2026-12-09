@@ -1,0 +1,983 @@
+page 130 (
+    name: Resource Template
+    alias: RESOURCE-TEMPLATE
+    title: "&{RESOURCE_TEMPLATE}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_17}!RAW."
+    }
+
+    region resource-handlers (
+        name: Resource Handlers
+        title: "&{RESOURCE_HANDLERS}."
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select n001 id,
+                       n002 template_id,
+                       c001 source_type,
+                       c002 method,
+                       c003 mimes_allowed,
+                       n003 items_per_page,
+                       case 
+                           when dbms_lob.getlength(clob001) > 50 then
+                                substr(clob001,1,50)||' ...'
+                           else 
+                                clob001
+                       end source,
+                       case when length(c004) > 50 then 
+                                substr(c004,1,50)||' ...'
+                            else 
+                                 c004
+                            end comments,
+                       n005 schema_id, 
+                       c049 created_by,
+                       d001 created_on,
+                       c050 updated_by,
+                       d002 updated_on  
+                from apex_collections 
+                where collection_name = 'ORDS_HANDLERS'
+                and n002 = :P130_TEMPLATE_ID
+                ```
+        }
+        layout {
+            sequence: 30
+            parentRegion: @/content-holder
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--stacked
+                t-Region--scrollBody
+            ]
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P130_TEMPLATE_ID
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        heading {
+            fixedTo: region
+            maxReportHeight: 600
+        }
+        advanced {
+            savedReportMappingIdentifier: 18634472496975235
+        }
+
+        column COMMENTS (
+            type: plainText
+            heading {
+                heading: "&{COMMENTS}."
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column CREATED_BY (
+            type: plainText
+            heading {
+                heading: "&{CREATED_BY}."
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column CREATED_ON (
+            type: plainText
+            heading {
+                heading: "&{CREATED_ON}."
+            }
+            layout {
+                sequence: 110
+            }
+            appearance {
+                formatMask: SINCE
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column ID (
+            type: plainText
+            heading {
+                heading: "&{ID}."
+                alignment: end
+            }
+            layout {
+                sequence: 10
+                columnAlignment: end
+            }
+            source {
+                primaryKey: true
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column ITEMS_PER_PAGE (
+            type: plainText
+            heading {
+                heading: "&{ITEMS_PER_PAGE}."
+                alignment: end
+            }
+            layout {
+                sequence: 60
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column METHOD (
+            type: link
+            heading {
+                heading: "&{HTTP_METHOD}."
+            }
+            layout {
+                sequence: 40
+            }
+            link {
+                target: {
+                    page: 140
+                    items: {
+                        P140_HANDLER_ID: #ID#
+                        P0_SELECTED_NODE: TH#ID#
+                    }
+                    clearCache: 140
+                }
+                linkText: #METHOD#
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column MIMES_ALLOWED (
+            type: plainText
+            heading {
+                heading: "&{MIMES_ALLOWED}."
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column SCHEMA_ID (
+            type: plainText
+            heading {
+                heading: "&{SCHEMA_ID}."
+                alignment: end
+            }
+            layout {
+                sequence: 90
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column SOURCE (
+            type: plainText
+            heading {
+                heading: "&{SOURCE}."
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: clob
+            }
+            columnFilter {
+                type: none
+            }
+            advanced {
+                endUserAlias: G
+            }
+            enableUsersTo {
+                sort: false
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        column SOURCE_TYPE (
+            type: plainText
+            heading {
+                heading: "&{SOURCE_TYPE}."
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column TEMPLATE_ID (
+            type: plainText
+            heading {
+                heading: "&{TEMPLATE_ID}."
+                alignment: end
+            }
+            layout {
+                sequence: 20
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column UPDATED_BY (
+            type: plainText
+            heading {
+                heading: "&{UPDATED_BY}."
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column UPDATED_ON (
+            type: plainText
+            heading {
+                heading: "&{UPDATED_ON}."
+            }
+            layout {
+                sequence: 130
+            }
+            appearance {
+                formatMask: SINCE
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMMENTS (
+                sequence: 5
+            )
+
+            displayColumn CREATED_ON (
+                sequence: 6
+            )
+
+            displayColumn ITEMS_PER_PAGE (
+                sequence: 3
+            )
+
+            displayColumn METHOD (
+                sequence: 1
+            )
+
+            displayColumn MIMES_ALLOWED (
+                sequence: 4
+            )
+
+            displayColumn SOURCE_TYPE (
+                sequence: 2
+            )
+
+            displayColumn UPDATED_ON (
+                sequence: 7
+            )
+
+        )
+
+    )
+
+    region resource-template (
+        name: Resource Template
+        title: "&{RESOURCE_TEMPLATE}."
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @/content-holder
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                t-Region--stacked
+                t-Region--scrollBody
+                t-Form--large
+            ]
+        }
+    )
+
+    pageItem P130_COMMENTS (
+        type: textarea
+        label {
+            label: "&{COMMENTS}."
+            alignment: left
+        }
+        settings {
+            charCounter: true
+        }
+        layout {
+            sequence: 100
+            region: @resource-template
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 80
+            height: 5
+        }
+        validation {
+            maxLength: 4000
+        }
+    )
+
+    pageItem P130_ETAG_QUERY (
+        type: plugin/ucAceSqlCodeEditorItem
+        label {
+            label: "&{ETAG_QUERY}."
+            alignment: left
+        }
+        settings {
+            height: 200
+            fontSize: 13
+        }
+        layout {
+            sequence: 90
+            region: @resource-template
+            slot: regionBody
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P130_ETAG_TYPE (
+        type: selectList
+        label {
+            label: "&{HTTP_ENTITY_TAG_TYPE}."
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:Secure Hash;HASH,Query;QUERY,None;NONE
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 80
+            region: @resource-template
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        validation {
+            valueRequired: true
+        }
+        default {
+            type: static
+            staticValue: HASH
+        }
+        help {
+            helpText: "&{HELP_TEXT_46}!RAW."
+        }
+    )
+
+    pageItem P130_MODULE_BASE_PATH (
+        type: textField
+        label {
+            label: "&{MODULE_BASE_PATH}."
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @resource-template
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 80
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P130_MODULE_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @resource-template
+            slot: regionBody
+        }
+    )
+
+    pageItem P130_MODULE_NAME (
+        type: textField
+        label {
+            label: "&{RESTFUL_SERVICE_MODULE}."
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @resource-template
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 80
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    pageItem P130_PRIORITY (
+        type: selectList
+        label {
+            label: "&{PRIORITY}."
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:0,1,2,3,4,5,6,7,8,9
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 70
+            region: @resource-template
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        default {
+            type: static
+            staticValue: 0
+        }
+        help {
+            helpText: "&{HELP_TEXT_45}."
+        }
+    )
+
+    pageItem P130_TEMPLATE_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @resource-template
+            slot: regionBody
+        }
+    )
+
+    pageItem P130_URI (
+        type: displayOnly
+        label {
+            label: "&{FULL_URI}."
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 60
+            region: @resource-template
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: <button class="a-Button a-Button--noLabel a-Button--withIcon a-Button--small" onclick="void(0);" aria-label="&APP_TEXT$REST_WS_COPY_TO_CLIPBOARD_ARIA." type="button"  title="&APP_TEXT$REST_WS_COPY_TO_CLIPBOARD." data-clipboard-source="#P130_URI" style="margin-left:5px;"><span class="a-Icon icon-copy" aria-hidden="true"></span></button>
+        }
+        source {
+            type: staticValue
+            staticValue: &G_APEX_PATH.&G_SCHEMA_ALIAS.&P130_MODULE_BASE_PATH.<font color="#EE0000">&P130_URI_PATTERN.</font>
+            used: always
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P130_TEMPLATE_ID
+        }
+    )
+
+    pageItem P130_URI_PATTERN (
+        type: textField
+        label {
+            label: "&{URI_TEMPLATE}."
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @resource-template
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required
+            templateOptions: #DEFAULT#
+            width: 80
+        }
+        validation {
+            maxLength: 600
+        }
+        help {
+            helpText: "&{HELP_TEXT_44}!RAW."
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: "&{CANCEL}."
+        layout {
+            sequence: 10
+            region: @resource-template
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 120
+                items: {
+                    P0_SELECTED_NODE: MM&P120_MODULE_ID.
+                    P120_MODULE_ID: &P130_MODULE_ID.
+                }
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button create-handler (
+        buttonName: CREATE_HANDLER
+        label: "&{CREATE_HANDLER}."
+        layout {
+            sequence: 10
+            region: @resource-handlers
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--primary
+                t-Button--iconRight
+            ]
+            icon: fa-chevron-right
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 140
+                items: {
+                    P140_MODULE_ID: &P130_MODULE_ID.
+                    P140_TEMPLATE_ID: &P130_TEMPLATE_ID.
+                }
+                clearCache: 140
+                action: resetPagination
+            }
+        }
+    )
+
+    button create-template (
+        buttonName: CREATE_TEMPLATE
+        label: "&{CREATE_TEMPLATE}."
+        layout {
+            sequence: 30
+            region: @resource-template
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P130_TEMPLATE_ID
+        }
+    )
+
+    button new (
+        buttonName: DELETE_TEMPLATE
+        label: "&{DELETE}."
+        layout {
+            sequence: 20
+            region: @resource-template
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P130_TEMPLATE_ID
+        }
+    )
+
+    button update-template (
+        buttonName: UPDATE_TEMPLATE
+        label: "&{APPLY_CHANGES}."
+        layout {
+            sequence: 40
+            region: @resource-template
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P130_TEMPLATE_ID
+        }
+    )
+
+    dynamicAction hide-show-etag-query (
+        name: Hide/Show ETag Query
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P130_ETAG_TYPE
+        }
+        clientSideCondition {
+            type: item=value
+            item: P130_ETAG_TYPE
+            value: QUERY
+        }
+
+        action native-hide (
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P130_ETAG_QUERY
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action native-show (
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P130_ETAG_QUERY
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction process-delete (
+        name: Process Delete
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @new
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.confirm(apex.lang.getMessage('CONFIRM.DELETE_TEMPLATE'),'DELETE_TEMPLATE');
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    validation validate-uri (
+        name: Validate URI
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: functionBody
+            plsqlFunctionBody: RETURN rws_rest_ws.validate_uri(:P130_URI_PATTERN);
+            alwaysExecute: true
+        }
+        error {
+            associatedItem: @P130_URI_PATTERN
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE_TEMPLATE,UPDATE_TEMPLATE
+        }
+    )
+
+    process fetch-row-from-ords-templates-collection (
+        name: Fetch row from ORDS_TEMPLATES collection
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                DECLARE 
+                    l_template_id       number;
+                    l_module_id         number;
+                    l_uri_pattern       varchar2(4000);
+                    l_priority          number;
+                    l_etag_type         varchar2(4000);
+                    l_etag_query        varchar2(4000);
+                    l_comments          varchar2(4000);
+                BEGIN
+                   select 
+                       n001 template_id,
+                       n002 module_id,
+                       c001 uri_pattern, 
+                       n003 priority,
+                       c002 etag_type,
+                       c003 etag_query,
+                       c004 comments
+                  INTO 
+                       l_template_id,
+                       l_module_id,
+                       l_uri_pattern,
+                       l_priority,  
+                       l_etag_type, 
+                       l_etag_query,
+                       l_comments  
+                  from apex_collections
+                 where collection_name = 'ORDS_TEMPLATES'
+                   and (    n001 = :P130_TEMPLATE_ID
+                         OR (     c001 = :P130_URI_PATTERN
+                              AND n002 = :P130_MODULE_ID ) )
+                   and rownum = 1;
+                  
+                   :P130_TEMPLATE_ID     := l_template_id;
+                   :P130_MODULE_ID       := l_module_id;
+                   :P130_URI_PATTERN     := l_uri_pattern;
+                   :P130_PRIORITY        := l_priority;
+                   :P130_etag_type       := l_etag_type;
+                   :P130_etag_query      := l_etag_query;
+                   :P130_comments        := l_comments;
+                   --
+                   :P0_SELECTED_NODE := 'MT'||l_template_id;
+                   
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 18692507725424622
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P130_TEMPLATE_ID
+        }
+    )
+
+    process get-module-name-and-base-path (
+        name: Get Module Name and Base Path
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                select c001 module_name, 
+                       case when substr(c002,1,1) = '/' then c002
+                            else '/'||c002
+                       end base_path 
+                  into :P130_MODULE_NAME,
+                       :P130_MODULE_BASE_PATH
+                  from apex_collections
+                 where COLLECTION_NAME= 'ORDS_MODULES'
+                   and n001 = :P130_MODULE_ID;
+                ```
+        }
+        execution {
+            sequence: 20
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 18692693626424623
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P130_MODULE_ID
+        }
+    )
+
+    process process-template-changes (
+        name: Process Template Changes
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                BEGIN 
+                  rws_rest_ws.process_rest_ws_request(p_request=> :REQUEST, p_parse_as => :P0_CURRENT_SCHEMA);
+                  -- Set Template ID to -1 to force a refresh of the details when we are creating a new Template.
+                  :P130_TEMPLATE_ID := -1;
+                END;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 18692293988424619
+        }
+    )
+
+    branch (
+        name: Go To Page 120 on DELETE
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 120
+                items: {
+                    P0_SELECTED_NODE: MM&P130_MODULE_ID.
+                    P120_MODULE_ID: &P130_MODULE_ID.
+                }
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @new
+        }
+    )
+
+    branch (
+        name: Go To Page 130 on CREATE or UPDATE
+        execution {
+            sequence: 20
+        }
+        behavior {
+            target: {
+                page: 130
+            }
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE_TEMPLATE,UPDATE_TEMPLATE
+        }
+    )
+
+)
+

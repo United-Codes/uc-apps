@@ -1,0 +1,11 @@
+authorization administration-rights (
+    name: Administration Rights
+    type: plSqlFunctionBody
+    settings {
+        plsqlFunctionBody: return true;
+    }
+    error {
+        errorMessage: "&{AUTH.ADMIN_REQUIRED}."
+    }
+)
+

@@ -1,0 +1,162 @@
+appComputation g-apex-path (
+    itemName: G_APEX_PATH
+    execution {
+        sequence: 10
+    }
+    computation {
+        type: expression
+        plsqlExpression: APEX_UTIL.HOST_URL('APEX_PATH')
+    }
+)
+
+appComputation g-is-owning-schema (
+    itemName: G_IS_OWNING_SCHEMA
+    execution {
+        sequence: 10
+        point: afterHeader
+    }
+    computation {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            declare
+                l_owner_count pls_integer;
+            begin
+                -- Does the current schema OWN RWS_REST_WS
+                select count(*)
+                  into l_owner_count
+                  from all_objects
+                 where owner = upper(trim(:P0_CURRENT_SCHEMA))
+                   and object_name = 'RWS_REST_WS'
+                   and object_type = 'PACKAGE';
+            
+                if l_owner_count > 0 
+                    then return 'TRUE';
+                    else return 'FALSE';
+                end if;
+             
+            
+            end;
+            ```
+    }
+)
+
+appComputation g-ords-pages (
+    itemName: G_ORDS_PAGES
+    execution {
+        sequence: 10
+    }
+    computation {
+        staticValue: :100:110:120:130:140:150:160:170:180:190:194:195:1000:
+    }
+)
+
+appComputation g-schema-alias (
+    itemName: G_SCHEMA_ALIAS
+    execution {
+        sequence: 10
+        point: afterHeader
+    }
+    computation {
+        type: sqlQuerySingleValue
+        sqlQuery:
+            ```sql
+              select c003
+                from wwv_flow_collections
+               where collection_name = 'ORDS_SCHEMAS';
+            
+            ```
+    }
+    error {
+        errorMessage: "&{APP.SCHEMA_ALIAS_LOOKUP_FAILED}."
+    }
+)
+
+appComputation g-schema-has-execute (
+    itemName: G_SCHEMA_HAS_EXECUTE
+    execution {
+        sequence: 10
+        point: afterHeader
+    }
+    computation {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            declare
+                l_grant_count pls_integer;
+                l_owner_count pls_integer;
+            begin
+                -- Is RWS_REST_WS granted to the current schema
+                select count(*)
+                  into l_grant_count
+                  from all_tab_privs
+                 where table_name = 'RWS_REST_WS'
+                   and privilege = 'EXECUTE'
+                   and grantee = upper(trim(:P0_CURRENT_SCHEMA));
+            
+                -- Does the current schema OWN RWS_REST_WS
+                select count(*)
+                  into l_owner_count
+                  from all_objects
+                 where owner = upper(trim(:P0_CURRENT_SCHEMA))
+                   and object_name = 'RWS_REST_WS'
+                   and object_type = 'PACKAGE';
+            
+                if l_grant_count > 0 or l_owner_count > 0 
+                    then return 'TRUE';
+                    else return 'FALSE';
+                end if;
+             
+            
+            end;
+            ```
+    }
+)
+
+appComputation g-schema-is-ords-enabled (
+    itemName: G_SCHEMA_IS_ORDS_ENABLED
+    execution {
+        sequence: 10
+        point: afterHeader
+    }
+    computation {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            declare
+                l_schema_count pls_integer;
+            begin
+                -- Check to see if schema is registered. 
+                -- If so schema will appear in ORDS_SCHEMAS collection
+               
+                select count(*)
+                  into l_schema_count
+                  from apex_collections
+                 where collection_name = 'ORDS_SCHEMAS'
+                   and c001 = :P0_CURRENT_SCHEMA;
+            
+                if l_schema_count >0 
+                    then return 'TRUE';
+                    else return 'FALSE';
+                end if;
+            
+            end;
+            ```
+    }
+)
+
+appComputation p0-current-schema (
+    itemName: P0_CURRENT_SCHEMA
+    execution {
+        sequence: 10
+    }
+    computation {
+        type: expression
+        plsqlExpression: APEX_UTIL.GET_DEFAULT_SCHEMA
+    }
+    serverSideCondition {
+        type: itemIsNull
+        item: P0_CURRENT_SCHEMA
+    }
+)
+

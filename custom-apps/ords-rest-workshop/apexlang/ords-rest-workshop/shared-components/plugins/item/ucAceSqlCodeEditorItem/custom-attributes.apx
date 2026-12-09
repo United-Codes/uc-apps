@@ -1,0 +1,48 @@
+customAttribute attribute_01 (
+    apexlangName: height
+    attribute: 1
+    name: Height
+    type: number
+    appearance {
+        sequence: 10
+    }
+    default {
+        value: 400
+    }
+    help {
+        helpText: Editor height in pixels.
+    }
+)
+
+customAttribute attribute_04 (
+    apexlangName: showValidateButton
+    attribute: 4
+    name: Show Validate Button
+    type: yesNo
+    appearance {
+        sequence: 40
+    }
+    default {
+        value: true
+    }
+    help {
+        helpText: Show the SQL validation button.
+    }
+)
+
+customAttribute attribute_05 (
+    apexlangName: fontSize
+    attribute: 5
+    name: Font Size
+    type: number
+    appearance {
+        sequence: 50
+    }
+    default {
+        value: 13
+    }
+    help {
+        helpText: Editor font size in pixels.
+    }
+)
+

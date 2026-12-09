@@ -1,0 +1,448 @@
+page 190 (
+    name: Enabled Objects
+    alias: ENABLED-OBJECTS
+    title: "&{ENABLED_OBJECTS}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_23}!RAW."
+    }
+
+    region autorest-object-help (
+        name: AutoREST Object Help
+        title: "&{AUTOREST_OBJECT_HELP}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_8}!RAW."
+        }
+        layout {
+            sequence: 10
+            slot: dialogsDrawersAndPopups
+        }
+        appearance {
+            template: @/inline-dialog
+            templateOptions: [
+                #DEFAULT#
+                js-dialog-size600x400
+            ]
+        }
+    )
+
+    region enabled-objects (
+        name: Enabled Objects
+        title: "&{ENABLED_OBJECTS}."
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select c001 parsing_schema, 
+                       c002 parsing_object,
+                       c003 object_alias,
+                       case c004
+                            when 'TABLE' then wwv_flow_lang.system_message('WIZARD.FORM.TABLE')
+                            when 'VIEW' then wwv_flow_lang.system_message('view_in_builder')
+                            when 'PACKAGE' then wwv_flow_lang.system_message('WWV_FLOW_F4000_PLUGINS.CODE_COMPLETE.PACKAGE')
+                            when 'PROCEDURE' then wwv_flow_lang.system_message('CA.PROCEDURE')
+                            when 'FUNCTION' then wwv_flow_lang.system_message('CA.FUNCTION')
+                            when 'MVIEW' then wwv_flow_lang.system_message('MATERIALIZED_VIEW')
+                       end type,
+                       c005 status,
+                       c006 auto_rest_auth,
+                       n003 ops_allowed,
+                       c007 type_path,
+                       c008 pre_hook, 
+                      case  when upper(c002) = upper(c003) then '<span class="fa fa-times" aria-hidden="true" style="background-color:var(--ut-palette-danger);color:var(--ut-palette-danger-contrast);border-radius:26px;width:26px;height:26px;padding:5px;"></span>'
+                            else  '<span class="fa fa-check" aria-hidden="true" style="background-color:var(--ut-palette-success);color:var(--ut-palette-success-contrast);border-radius:26px;width:26px;height:26px;padding:5px;"></span> '
+                      end aliased,
+                      case  when upper(c002) = upper(c003) then 'N'
+                            else  'Y'
+                      end aliased_YN
+                
+                from APEX_COLLECTIONS 
+                where collection_name = 'ORDS_ENABLED_OBJECTS'
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @/content-holder
+            slot: subRegions
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--stacked
+                t-Region--scrollBody
+            ]
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        messages {
+            whenNoDataFound: "&{NO_AUTOREST_ENABLED_OBJECTS_FOUND}."
+            whenMoreDataFound: "&{MAX_ROW_COUNT_MESSAGE MAX_ROW_COUNT=#MAX_ROW_COUNT#}."
+        }
+        heading {
+            fixedTo: none
+        }
+        advanced {
+            savedReportMappingIdentifier: 25692056931441758
+        }
+
+        column ALIASED (
+            type: plainText
+            heading {
+                heading: "&{ALIASED}."
+                alignment: center
+            }
+            layout {
+                sequence: 10
+                columnAlignment: center
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column ALIASED_YN (
+            type: plainText
+            heading {
+                heading: "&{ALIASED_YN}."
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column AUTO_REST_AUTH (
+            type: plainText
+            heading {
+                heading: "&{AUTO_REST_AUTH}."
+            }
+            layout {
+                sequence: 6
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column OBJECT_ALIAS (
+            type: plainText
+            heading {
+                heading: "&{OBJECT_ALIAS}."
+            }
+            layout {
+                sequence: 3
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column OPS_ALLOWED (
+            type: plainText
+            heading {
+                heading: "&{OPS_ALLOWED}."
+                alignment: end
+            }
+            layout {
+                sequence: 7
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column PARSING_OBJECT (
+            type: link
+            heading {
+                heading: "&{PARSING_OBJECT}."
+            }
+            layout {
+                sequence: 2
+            }
+            link {
+                target: {
+                    page: 195
+                    items: {
+                        P195_DB_OBJECT: #PARSING_OBJECT#
+                        P195_DB_OBJECT_ALIAS: #OBJECT_ALIAS#
+                        P195_OBJECT_TYPE: #TYPE#
+                        P195_SCHEMA: #PARSING_SCHEMA#
+                        P195_AUTH_REQUIRED: #AUTO_REST_AUTH#
+                        P195_HOLD: #AUTO_REST_AUTH#
+                    }
+                }
+                linkText: #PARSING_OBJECT#
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column PARSING_SCHEMA (
+            type: hidden
+            heading {
+                heading: "&{PARSING_SCHEMA}."
+            }
+            layout {
+                sequence: 1
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column PRE_HOOK (
+            type: plainText
+            heading {
+                heading: "&{PRE_HOOK}."
+            }
+            layout {
+                sequence: 9
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column STATUS (
+            type: plainText
+            heading {
+                heading: "&{STATUS}."
+            }
+            layout {
+                sequence: 5
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column TYPE (
+            type: plainText
+            heading {
+                heading: "&{TYPE}."
+            }
+            layout {
+                sequence: 4
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column TYPE_PATH (
+            type: plainText
+            heading {
+                heading: "&{TYPE_PATH}."
+            }
+            layout {
+                sequence: 8
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ALIASED (
+                sequence: 10
+            )
+
+            displayColumn AUTO_REST_AUTH (
+                sequence: 6
+            )
+
+            displayColumn OBJECT_ALIAS (
+                sequence: 3
+            )
+
+            displayColumn OPS_ALLOWED (
+                sequence: 7
+            )
+
+            displayColumn PARSING_OBJECT (
+                sequence: 2
+            )
+
+            displayColumn PARSING_SCHEMA (
+                sequence: 1
+            )
+
+            displayColumn PRE_HOOK (
+                sequence: 9
+            )
+
+            displayColumn STATUS (
+                sequence: 5
+            )
+
+            displayColumn TYPE (
+                sequence: 4
+            )
+
+            displayColumn TYPE_PATH (
+                sequence: 8
+            )
+
+        )
+
+    )
+
+    region legend (
+        name: Legend
+        title: "&{LEGEND}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_9}!RAW."
+        }
+        layout {
+            sequence: 20
+            parentRegion: @/content-holder
+            slot: subRegions
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    button create-default-rest (
+        buttonName: CREATE_DEFAULT_REST
+        label: "&{CREATE_AUTOREST_OBJECT}."
+        layout {
+            sequence: 20
+            region: @enabled-objects
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-chevron-right
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 194
+                items: {
+                    P194_SCHEMA: &P0_CURRENT_SCHEMA.
+                }
+                clearCache: 194
+                action: resetPagination
+            }
+        }
+    )
+
+    button object-help_1 (
+        buttonName: OBJECT_HELP
+        label: "&{OBJECT_HELP}."
+        layout {
+            sequence: 10
+            region: @enabled-objects
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--gapRight
+            ]
+            icon: fa-question-circle-o
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    dynamicAction display-autorest-help (
+        name: Display AutoREST Help
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @object-help_1
+        }
+
+        action native-open-region (
+            action: openRegion
+            affectedElements {
+                selectionType: region
+                region: @autorest-object-help
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

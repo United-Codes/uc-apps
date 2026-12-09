@@ -1,0 +1,188 @@
+lov i18n-iana-charset (
+    name: I18N_IANA_CHARSET
+    source {
+        location: staticValues
+    }
+
+    entry big5 (
+        sequence: 1
+        display: "&{CHINESE_BIG5}."
+        return: big5
+    )
+
+    entry euc-jp (
+        sequence: 1
+        display: "&{JAPANESE_EUC}."
+        return: euc-jp
+    )
+
+    entry euc-kr (
+        sequence: 1
+        display: "&{KOREAN_EUC}."
+        return: euc-kr
+    )
+
+    entry gbk (
+        sequence: 1
+        display: "&{CHINESE_GBK}."
+        return: gbk
+    )
+
+    entry iso-8859-1 (
+        sequence: 1
+        display: "&{WESTERN_EUROPEAN_ISO88591}."
+        return: iso-8859-1
+    )
+
+    entry iso-8859-2 (
+        sequence: 1
+        display: "&{EASTERN_EUROPEAN_ISO88592}."
+        return: iso-8859-2
+    )
+
+    entry iso-8859-3 (
+        sequence: 1
+        display: "&{SOUTHERN_EUROPEAN_ISO88593}."
+        return: iso-8859-3
+    )
+
+    entry iso-8859-4 (
+        sequence: 1
+        display: "&{NORTHERN_EUROPEAN_ISO88594}."
+        return: iso-8859-4
+    )
+
+    entry iso-8859-5 (
+        sequence: 1
+        display: "&{CYRILIC_ISO88595}."
+        return: iso-8859-5
+    )
+
+    entry iso-8859-6 (
+        sequence: 1
+        display: "&{ARABIC_ISO88596}."
+        return: iso-8859-6
+    )
+
+    entry iso-8859-7 (
+        sequence: 1
+        display: "&{GREEK_ISO88597}."
+        return: iso-8859-7
+    )
+
+    entry iso-8859-8-i (
+        sequence: 1
+        display: "&{HEBREW_ISO88598I}."
+        return: iso-8859-8-i
+    )
+
+    entry iso-8859-9 (
+        sequence: 1
+        display: "&{TURKISH_ISO88599}."
+        return: iso-8859-9
+    )
+
+    entry koi8-r (
+        sequence: 1
+        display: "&{CYRILIC_KOI8R}."
+        return: koi8-r
+    )
+
+    entry koi8-u (
+        sequence: 1
+        display: "&{CYRILIC_KOI8U}."
+        return: koi8-u
+    )
+
+    entry shift-jis (
+        sequence: 1
+        display: "&{JAPANESE_SHIFT_JIS}."
+        return: shift_jis
+    )
+
+    entry tis-620 (
+        sequence: 1
+        display: "&{THAI_TIS620}."
+        return: tis-620
+    )
+
+    entry us-ascii (
+        sequence: 1
+        display: "&{USASCII}."
+        return: us-ascii
+    )
+
+    entry utf-16be (
+        sequence: 1
+        display: "&{UNICODE_UTF16_BIG_ENDIAN}."
+        return: utf-16be
+    )
+
+    entry utf-16le (
+        sequence: 1
+        display: "&{UNICODE_UTF16_LITTLE_ENDIAN}."
+        return: utf-16le
+    )
+
+    entry utf-8 (
+        sequence: 1
+        display: "&{UNICODE_UTF8}."
+        return: utf-8
+    )
+
+    entry windows-1250 (
+        sequence: 1
+        display: "&{EASTERN_EUROPEAN_WINDOWS_1250}."
+        return: windows-1250
+    )
+
+    entry windows-1251 (
+        sequence: 1
+        display: "&{CYRILIC_WINDOWS_1251}."
+        return: windows-1251
+    )
+
+    entry windows-1252 (
+        sequence: 1
+        display: "&{WESTERN_EUROPEAN_WINDOWS_1252}."
+        return: windows-1252
+    )
+
+    entry windows-1253 (
+        sequence: 1
+        display: "&{GREEK_WINDOWS_1253}."
+        return: windows-1253
+    )
+
+    entry windows-1254 (
+        sequence: 1
+        display: "&{TURKISH_WINDOWS_1254}."
+        return: windows-1254
+    )
+
+    entry windows-1255 (
+        sequence: 1
+        display: "&{HEBREW_WINDOWS_1255}."
+        return: windows-1255
+    )
+
+    entry windows-1256 (
+        sequence: 1
+        display: "&{ARABIC_WINDOWS_1256}."
+        return: windows-1256
+    )
+
+    entry windows-1257 (
+        sequence: 1
+        display: "&{NORTHERN_EUROPEAN_WINDOWS_1257}."
+        return: windows-1257
+    )
+
+    entry windows-1258 (
+        sequence: 1
+        display: "&{VIETNAMESE_WINDOWS_1258}."
+        return: windows-1258
+    )
+
+)
+

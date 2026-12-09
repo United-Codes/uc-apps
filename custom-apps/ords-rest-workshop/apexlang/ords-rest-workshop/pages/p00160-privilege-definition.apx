@@ -1,0 +1,942 @@
+page 160 (
+    name: Privilege Definition
+    alias: PRIVILEGE-DEFINITION
+    title: "&{PRIVILEGE_DEFINITION}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_20}!RAW."
+    }
+
+    region pattern-help (
+        name: Pattern Help
+        title: "&{PATTERN_HELP}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_7}!RAW."
+        }
+        layout {
+            sequence: 10
+            slot: dialogsDrawersAndPopups
+        }
+        appearance {
+            template: @/inline-dialog
+            templateOptions: [
+                #DEFAULT#
+                js-dialog-size600x400
+            ]
+        }
+    )
+
+    region privilege-definition (
+        name: Privilege Definition
+        title: "&{PRIVILEGE_DEFINITION}."
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @/content-holder
+            slot: subRegions
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--stacked
+                t-Region--scrollBody
+            ]
+        }
+        readOnly {
+            type: expression
+            plsqlExpression: :P160_OWNER != :P0_CURRENT_SCHEMA
+        }
+    )
+
+    region protected-modules (
+        name: Protected Modules
+        title: "&{PROTECTED_MODULES}."
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @/content-holder
+            slot: subRegions
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--stacked
+                t-Region--scrollBody
+            ]
+        }
+        readOnly {
+            type: expression
+            plsqlExpression:
+                ```plsql
+                :P160_OWNER != :P0_CURRENT_SCHEMA
+                
+                ```
+        }
+    )
+
+    region protected-resources (
+        name: Protected Resources
+        title: "&{PROTECTED_RESOURCES}."
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select c002 pattern, 
+                       c003 guid
+                  from apex_collections
+                 where COLLECTION_NAME = 'ORDS_PRIVILEGE_MAPPINGS'
+                   and n001 = :P160_PRIVILEGE_ID
+                ```
+            pageItemsToSubmit: P160_HANDLER_ID
+        }
+        layout {
+            sequence: 30
+            parentRegion: @/content-holder
+            slot: subRegions
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--stacked
+                t-Region--scrollBody
+            ]
+        }
+        readOnly {
+            type: expression
+            plsqlExpression: :P160_OWNER != :P0_CURRENT_SCHEMA
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+            addRowIfEmpty: false
+        }
+        componentAppearance {
+            showNullValuesAs: -
+            selectFirstRow: false
+        }
+        messages {
+            whenNoDataFound: "&{NO_RESOURCES_DEFINED}."
+        }
+        toolbar {
+            controls: [
+                searchCol
+                searchField
+                actionsMenu
+                resetButton
+            ]
+        }
+        enableUsersTo {
+            download: false
+        }
+        heading {
+            fixedTo: region
+            fixedReportHeight: 500
+        }
+        advanced {
+            savedReportMappingIdentifier: 25633841628996505
+        }
+
+        savedReport primary (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @PATTERN
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @GUID
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column GUID (
+            type: hidden
+            heading {
+                heading: "&{GUID}."
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: GUID
+                dataType: varchar2
+                queryOnly: true
+                primaryKey: true
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column PATTERN (
+            type: textField
+            heading {
+                heading: "&{PATTERN}."
+            }
+            layout {
+                sequence: 30
+            }
+            appearance {
+                width: 20
+            }
+            validation {
+                maxLength: 255
+            }
+            source {
+                databaseColumn: PATTERN
+                dataType: varchar2
+            }
+            columnFilter {
+                enabled: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+            enableUsersTo {
+                controlBreakAggregate: false
+                hide: false
+            }
+            help {
+                helpText: "&{HELP_TEXT_6}!RAW."
+            }
+        )
+
+    )
+
+    pageItem P160_COMMENTS (
+        type: textarea
+        label {
+            label: "&{COMMENTS}."
+            alignment: left
+        }
+        settings {
+            charCounter: true
+        }
+        layout {
+            sequence: 60
+            region: @privilege-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 89
+            height: 5
+        }
+        validation {
+            maxLength: 4000
+        }
+    )
+
+    pageItem P160_DESCRIPTION (
+        type: textarea
+        label {
+            label: "&{DESCRIPTION}."
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @privilege-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 89
+            height: 5
+        }
+        validation {
+            maxLength: 4000
+        }
+        help {
+            helpText: "&{DESCRIBES_THE_RESTFUL_SERVICE_PRIVILEGE}."
+        }
+    )
+
+    pageItem P160_LABEL (
+        type: textField
+        label {
+            label: "&{TITLE}."
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @privilege-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required
+            templateOptions: #DEFAULT#
+            width: 90
+        }
+        validation {
+            valueRequired: true
+            maxLength: 255
+        }
+        help {
+            helpText: "&{IDENTIFIES_THE_RESTFUL_SERVICE_PRIVILEGE_TITLE}."
+        }
+    )
+
+    pageItem P160_MODULES (
+        type: shuttle
+        label {
+            label: "&{MODULES}."
+            alignment: left
+        }
+        settings {
+            showControls: movingOnly
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select c001 d, n001 r
+                  from APEX_COLLECTIONS
+                where collection_name = 'ORDS_MODULES'
+                ```
+            displayExtraValues: false
+        }
+        layout {
+            sequence: 10
+            region: @protected-modules
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+            height: 5
+        }
+    )
+
+    pageItem P160_OWNER (
+        type: displayOnly
+        label {
+            label: "&{OWNER}."
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @privilege-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: expression
+            plsqlExpression: :P0_CURRENT_SCHEMA
+        }
+    )
+
+    pageItem P160_PRIVILEGE_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @privilege-definition
+            slot: regionBody
+        }
+    )
+
+    pageItem P160_PRIVILEGE_NAME (
+        type: textField
+        label {
+            label: "&{NAME}."
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @privilege-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required
+            templateOptions: #DEFAULT#
+            width: 90
+        }
+        validation {
+            valueRequired: true
+            maxLength: 255
+        }
+        help {
+            helpText: "&{IDENTIFIES_THE_RESTFUL_SERVICE_PRIVILEGE_NAME}."
+        }
+    )
+
+    pageItem P160_ROLES (
+        type: shuttle
+        label {
+            label: "&{ROLES}."
+            alignment: left
+        }
+        settings {
+            showControls: movingOnly
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select c001 d, n001 r
+                  from APEX_COLLECTIONS
+                where collection_name = 'ORDS_ROLES'
+                ```
+            displayExtraValues: false
+        }
+        layout {
+            sequence: 70
+            region: @privilege-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+            height: 5
+        }
+        help {
+            helpText: "&{HELP_TEXT_52}."
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: "&{CANCEL}."
+        layout {
+            sequence: 10
+            region: @privilege-definition
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 150
+                items: {
+                    P0_SELECTED_NODE: PR-2
+                }
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button create-privilege (
+        buttonName: CREATE_PRIVILEGE
+        label: "&{CREATE_PRIVILEGE}."
+        layout {
+            sequence: 40
+            region: @privilege-definition
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P160_PRIVILEGE_ID
+        }
+    )
+
+    button delete-privilege (
+        buttonName: DELETE_PRIVILEGE
+        label: "&{DELETE_PRIVILEGE}."
+        layout {
+            sequence: 30
+            region: @privilege-definition
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :P160_PRIVILEGE_ID is not null and :P160_OWNER = :P0_CURRENT_SCHEMA
+        }
+    )
+
+    button new (
+        buttonName: SHOW_PATTERN_HELP
+        label: "&{SHOW_PATTERN_HELP}."
+        layout {
+            sequence: 10
+            region: @protected-resources
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: #DEFAULT#
+            icon: fa-question-circle-o
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button update-privilege (
+        buttonName: UPDATE_PRIVILEGE
+        label: "&{APPLY_CHANGES}."
+        layout {
+            sequence: 50
+            region: @privilege-definition
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :P160_PRIVILEGE_ID is not null and :P160_OWNER = :P0_CURRENT_SCHEMA
+        }
+    )
+
+    dynamicAction process-delete (
+        name: Process Delete
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @delete-privilege
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.confirm(apex.lang.getMessage('CONFIRM.DELETE_PRIVILEGE'),'DELETE_PRIVILEGE');
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction show-pattern-help (
+        name: Show Pattern Help
+        execution {
+            sequence: 20
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @new
+        }
+
+        action native-open-region (
+            action: openRegion
+            affectedElements {
+                selectionType: region
+                region: @pattern-help
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    validation pattern-does-not-have-double-slash (
+        name: Pattern does not have double slash
+        execution {
+            sequence: 20
+        }
+        validation {
+            editableRegion: @protected-resources
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                declare
+                    l_error_text  varchar2(32767);
+                    l_number      number;
+                BEGIN
+                -- Must not have two slashes together
+                   l_number := instr(:PATTERN, '//');
+                   if l_number > 0 then
+                       l_error_text := APEX_LANG.GET_MESSAGE(p_name => 'PRIVILEGE.PATTERN.REPEATED_SLASH');
+                   end if;
+                return l_error_text;
+                end;
+                ```
+            alwaysExecute: true
+        }
+        error {
+            associatedColumn: PATTERN
+        }
+    )
+
+    validation pattern-limit-values (
+        name: PATTERN Limit Values
+        execution {
+            sequence: 40
+        }
+        validation {
+            editableRegion: @protected-resources
+            type: columnMatchesRegexp
+            column: PATTERN
+            regexp: "^[a-zA-Z0-9/\\*]*$"
+            alwaysExecute: true
+        }
+        error {
+            errorMessage: "&{PRIVILEGE.NAME_ALLOWED_CHARACTERS column_header=#COLUMN_HEADER#}."
+            associatedColumn: PATTERN
+        }
+    )
+
+    validation pattern-stars-with-slash (
+        name: PATTERN Stars with SLASH
+        execution {
+            sequence: 10
+        }
+        validation {
+            editableRegion: @protected-resources
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                DECLARE 
+                    l_error_text  varchar2(32767);
+                    l_char        varchar2(32767);
+                BEGIN
+                -- Must start with /
+                    l_char := substr (:PATTERN, 1,1);
+                    if l_char != '/' then
+                
+                       l_error_text := APEX_LANG.GET_MESSAGE(p_name => 'PRIVILEGE.PATTERN.STARTS_WITH_SLASH');
+                    end if;
+                --
+                 return l_error_text;
+                
+                end;
+                ```
+            alwaysExecute: true
+        }
+        error {
+            associatedColumn: PATTERN
+        }
+    )
+
+    validation pattern-wildcard-must-be-last-character (
+        name: PATTERN Wildcard must be last character
+        execution {
+            sequence: 30
+        }
+        validation {
+            editableRegion: @protected-resources
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                declare
+                    l_error_text  varchar2(32767);
+                    l_number      number;
+                    l_char        varchar2(1);
+                BEGIN
+                -- Wildcard must be the last character.
+                   l_number := instr(:PATTERN, '*');
+                   if l_number != 0 then
+                      if l_number != length(:PATTERN) then
+                         l_error_text :=  APEX_LANG.GET_MESSAGE(p_name => 'PRIVILEGE.PATTERN.WILDCARD_LAST');
+                      else 
+                         l_char := substr(:PATTERN, length(:PATTERN)-1, 1);
+                         if l_char != '/' then 
+                           l_error_text := APEX_LANG.GET_MESSAGE(p_name => 'PRIVILEGE.PATTERN.WILDCARD_AFTER_SLASH');
+                         end if;
+                     end if;
+                  end if;
+                return l_error_text;
+                end;
+                ```
+            alwaysExecute: true
+        }
+        error {
+            associatedColumn: PATTERN
+        }
+    )
+
+    process create-changed-patterns-collection (
+        name: Create CHANGED_PATTERNS collection
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin 
+                apex_collection.create_or_truncate_collection('CHANGED_PATTERNS');
+                END;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 25637102962996538
+        }
+    )
+
+    process fetch-data-from-ords-privileges (
+        name: Fetch data from ORDS_PRIVILEGES
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                DECLARE 
+                    l_label         varchar2(255);
+                    l_name          varchar2(255);
+                    l_comments      varchar2(4000);
+                    l_description   varchar2(4000);
+                    l_roles         varchar2(32767);
+                    l_modules       varchar2(32767);
+                    l_owner         varchar2(255);
+                    l_id            number;
+                BEGIN
+                -- Get the PRIVILEGE information from the collection
+                    SELECT 
+                       n001 id,
+                       c001 label,
+                       c002 name,
+                       c003 comments, 
+                       c004 description
+                    INTO 
+                       l_id,
+                       l_label,      
+                       l_name,       
+                       l_comments,   
+                       l_description 
+                   FROM apex_collections 
+                  WHERE collection_name = 'ORDS_PRIVILEGES'
+                    AND (n001 = :P160_PRIVILEGE_ID
+                         OR
+                         c002 = :P160_PRIVILEGE_NAME);
+                    
+                   
+                -- Get the roles assigned to the privilege and prepare as colon delimted string
+                    l_roles := '';
+                    FOR r in (select n002
+                                from apex_collections 
+                               where collection_name = 'ORDS_PRIVILEGE_ROLES'
+                                 and n001 = l_id)
+                    LOOP
+                        l_roles := l_roles ||r.n002||':';
+                    END LOOP;
+                    l_roles := rtrim(l_roles,':');
+                
+                -- Get the modules assigned to the privilege and prepare as colon delimted string
+                    l_modules := '';
+                    FOR r in (select n002
+                                from apex_collections 
+                               where collection_name = 'ORDS_PRIVILEGE_MODULES'
+                                 and n001 = l_id)
+                    LOOP
+                        l_modules := l_modules ||r.n002||':';
+                    END LOOP;
+                    l_modules := rtrim(l_modules,':');
+                    
+                -- Get the Owner
+                    with privs as 
+                    (select n005 schema_id
+                       from apex_collections
+                      where collection_name = 'ORDS_PRIVILEGES'
+                        and n001 = l_id), 
+                    SCHEMAS AS
+                    (select n001 id, 
+                            c001 parsing_schema
+                       from apex_collections 
+                      where collection_name = 'ORDS_SCHEMAS')
+                    select nvl(parsing_schema, 'ORDS')
+                      into l_owner
+                      from privs p, 
+                           schemas s
+                     where p.schema_id = s.id (+);
+                  
+                -- Assign the values to the page items
+                    :P160_PRIVILEGE_ID   := l_id;
+                    :P160_PRIVILEGE_NAME := l_name;
+                    :P160_LABEL          := l_label;
+                    :P160_DESCRIPTION    := l_description;
+                    :P160_ROLES          := l_roles;
+                    :P160_MODULES        := l_modules;
+                    :P160_OWNER          := l_owner;
+                --
+                   :P0_SELECTED_NODE     := 'PP'||l_id;
+                
+                   
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 25637685488996543
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P160_PRIVILEGE_ID
+        }
+    )
+
+    process privileges-save-interactive-grid-data (
+        name: PRIVILEGES - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @protected-resources
+        target {
+            targetType: plsqlCode
+            dmlPlsqlCode:
+                ```plsql
+                BEGIN 
+                  apex_collection.add_member(p_collection_name => 'CHANGED_PATTERNS',
+                                             p_c001            => :PATTERN,
+                                             p_c002            => :APEX$ROW_STATUS,
+                                             p_c003            => :GUID);
+                end;
+                ```
+        }
+        lockRow {
+            preventLostUpdates: false
+            lockRow: false
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 25637259898996539
+        }
+    )
+
+    process process-changed-privilege (
+        name: Process Changed Privilege
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                BEGIN 
+                  rws_rest_ws.process_rest_ws_request(p_request=> :REQUEST, p_parse_as => :P0_CURRENT_SCHEMA);
+                  -- Set ID to -1 to force proper reload of data
+                  :P160_PRIVILEGE_ID := -1;
+                END;
+                ```
+        }
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 25637353834996540
+        }
+    )
+
+    branch (
+        name: Go To 150
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 150
+                items: {
+                    P0_SELECTED_NODE: PR-2
+                }
+                clearCache: 160
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete-privilege
+        }
+    )
+
+    branch (
+        name: Go To 160
+        execution {
+            sequence: 20
+        }
+        behavior {
+            target: {
+                page: 160
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE_PRIVILEGE,UPDATE_PRIVILEGE
+        }
+    )
+
+)
+

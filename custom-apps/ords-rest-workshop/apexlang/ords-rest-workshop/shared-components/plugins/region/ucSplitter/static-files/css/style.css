@@ -1,0 +1,24 @@
+/* the default z-index is too low if the region contains an IG */
+.uc-Splitter .a-Splitter-barH,
+.uc-Splitter .a-Splitter-barV {
+  z-index: 400;
+}
+
+.uc-Splitter>.row {
+  overflow: auto;
+  margin-left: 0px;
+  margin-right: 0px;
+}
+
+.uc-Splitter>.row>.col {
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+/**
+ * Fix provided by Roel Hartman to avoid losing focus to an iframe when
+ * resizing fast and the cursor tracking ahead over the iframe
+ */
+.a-Splitter-barH.is-active~.uc-Splitter-region {
+  pointer-events: none;
+}

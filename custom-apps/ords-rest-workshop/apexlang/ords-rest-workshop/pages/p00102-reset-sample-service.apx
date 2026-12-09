@@ -1,0 +1,148 @@
+page 102 (
+    name: Reset Sample Service
+    alias: RESET-SAMPLE-SERVICE
+    title: "&{RESET_SAMPLE_SERVICE}."
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_10}!RAW."
+    }
+
+    region actions (
+        name: ACTIONS
+        title: "&{ACTIONS}."
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region warning (
+        name: Warning
+        title: "&{WARNING}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_2}!RAW."
+        }
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @/alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--horizontal
+                t-Alert--defaultIcons
+                t-Alert--warning
+            ]
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: "&{CANCEL}."
+        layout {
+            sequence: 10
+            region: @actions
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button reset-service (
+        buttonName: RESET_SERVICE
+        label: "&{RESET_SAMPLE_SERVICE}."
+        layout {
+            sequence: 10
+            region: @actions
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction close-dialog (
+        name: Close Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-close (
+            action: closeDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process reset-sample-service (
+        name: Reset Sample Service
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin 
+                    rws_rest_ws.install_demo_rest_service(:P0_CURRENT_SCHEMA);
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: "&{SAMPLE.SERVICE_RESET}."
+        }
+        error {
+            errorMessage: "&{SAMPLE.SERVICE_RESET_FAILED error_details=#SQLERRM_TEXT#}."
+        }
+        advanced {
+            executionMappingIdentifier: 18296193791890741
+        }
+        serverSideCondition {
+            whenButtonPressed: @reset-service
+        }
+    )
+
+    branch (
+        name: Go To Page 100
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 100
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

@@ -1,0 +1,273 @@
+page 109 (
+    name: Import ORDS RESTful Services
+    alias: IMPORT-ORDS-RESTFUL-SERVICES
+    title: "&{IMPORT_ORDS_RESTFUL_SERVICES}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_14}!RAW."
+    }
+
+    region actions (
+        name: ACTIONS
+        title: "&{ACTIONS}."
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @import-restful-service-definitions
+            slot: wizardSubRegions
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region import-restful-service-definitions (
+        name: Import RESTful Service Definitions
+        title: "&{IMPORT_RESTFUL_SERVICE_DEFINITIONS}."
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/wizard-container
+            templateOptions: [
+                #DEFAULT#
+                t-Wizard--showTitle
+                t-Wizard--hideStepsXSmall
+                js-headingLevel-1
+                t-Form--large
+                t-Form--stretchInputs
+            ]
+        }
+        headerAndFooter {
+            headerText: "&{PLUG_HEADER_1}!RAW."
+        }
+    )
+
+    pageItem P109_FILE (
+        type: fileUpload
+        label {
+            label: "&{IMPORT_FILE}."
+            alignment: left
+        }
+        display {
+            displayAs: inlineDropzone
+        }
+        storage {
+            type: appTempFiles
+        }
+        layout {
+            sequence: 20
+            region: @import-restful-service-definitions
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            valueRequired: true
+            maxLength: 4000
+        }
+    )
+
+    pageItem P109_FILE_CHARSET (
+        type: selectList
+        label {
+            label: "&{FILE_CHARACTER_SET}."
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @i18n-iana-charset
+        }
+        layout {
+            sequence: 30
+            region: @import-restful-service-definitions
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        default {
+            type: expression
+            plsqlExpression: nvl(lower(trim(sys.owa_util.get_cgi_env('REQUEST_IANA_CHARSET'))),'utf-8')
+        }
+        help {
+            helpText: "&{HELP_TEXT_35}."
+        }
+    )
+
+    pageItem P109_SCHEMA (
+        type: displayOnly
+        label {
+            label: "&{SCHEMA}."
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @import-restful-service-definitions
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: item
+            item: P0_CURRENT_SCHEMA
+            used: always
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: "&{CANCEL}."
+        layout {
+            sequence: 10
+            region: @actions
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 100
+                clearCache: 109
+                action: resetPagination
+            }
+        }
+    )
+
+    button import (
+        buttonName: IMPORT
+        label: "&{IMPORT}."
+        layout {
+            sequence: 10
+            region: @actions
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    process check-script-type-for-apex-export (
+        name: Check Script Type for APEX_EXPORT
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                DECLARE
+                    l_blob BLOB;
+                    l_clob CLOB;
+                BEGIN
+                    SELECT blob_content
+                      INTO l_blob
+                      FROM apex_application_temp_files
+                     WHERE name = :P109_FILE;
+                
+                    l_clob := apex_util.blob_to_clob(
+                        p_blob    => l_blob,
+                        p_charset => :P109_CHARSET
+                    );
+                
+                    IF INSTR(l_clob, 'wwv_flow_imp') > 0
+                       OR INSTR(l_clob, 'wwv_flow_api') > 0
+                    THEN
+                        raise_application_error(
+                            -20851,
+                            apex_lang.get_message(p_name => 'IMPORT.NOT_REST_WORKSHOP_SCRIPT')
+                        );
+                    END IF;
+                END;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        error {
+            errorMessage: #SQLERRM_TEXT#
+        }
+        advanced {
+            executionMappingIdentifier: 18297028322890750
+        }
+    )
+
+    process upload-and-execute-script (
+        name: UPLOAD AND EXECUTE SCRIPT
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                DECLARE
+                    l_clob CLOB;
+                    l_blob BLOB;
+                    l_schema VARCHAR2(128) := NVL(:P0_CURRENT_SCHEMA, APEX_UTIL.GET_DEFAULT_SCHEMA);
+                BEGIN
+                    SELECT blob_content
+                      INTO l_blob
+                      FROM apex_application_temp_files
+                     WHERE name = :P109_FILE; 
+                
+                    l_clob := apex_util.blob_to_clob(
+                        p_blob    => l_blob,
+                        p_charset => :P109_FILE_CHARSET
+                    );
+                
+                    -- Remove the trailing slash terminator before executing the script.
+                    l_clob := RTRIM(l_clob, '/ ');
+                
+                    rws_rest_ws.install_in_schema(
+                        p_code   => l_clob,
+                        p_schema => l_schema
+                    );
+                
+                    DELETE FROM apex_application_temp_files
+                     WHERE name = :P109_FILE;
+                END;
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 18415254010981401
+        }
+    )
+
+    branch (
+        name: Go To Page 100
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 100
+                clearCache: 109
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

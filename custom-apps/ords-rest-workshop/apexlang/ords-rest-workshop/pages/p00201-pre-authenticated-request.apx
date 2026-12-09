@@ -1,0 +1,153 @@
+page 201 (
+    name: Pre Authenticated Request
+    alias: PRE-AUTHENTICATED-REQUEST
+    title: "&{PRE_AUTHENTICATED_REQUEST}."
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        width: 500
+    }
+    help {
+        helpText: "&{HELP_TEXT_27}!RAW."
+    }
+
+    region buttons (
+        name: "{{BUTTONS}}"
+        title: "&{BUTTONS}."
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region par-details (
+        name: "{{PAR DETAILS}}"
+        title: "&{PAR_DETAILS}."
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--scrollBody
+                t-Form--large
+                t-Form--stretchInputs
+            ]
+        }
+    )
+
+    pageItem P201_ALIAS (
+        type: textField
+        label {
+            label: "&{ALIAS}."
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @par-details
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        advanced {
+            postText: "&{POST_ELEMENT_TEXT}!RAW."
+        }
+    )
+
+    pageItem P201_TOKEN (
+        type: textField
+        label {
+            label: "&{TOKEN}."
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @par-details
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        advanced {
+            postText: "&{POST_ELEMENT_TEXT_1}!RAW."
+        }
+        help {
+            inlineHelpText: "&{INLINE_HELP_TEXT}!RAW."
+        }
+    )
+
+    pageItem P201_URI (
+        type: textField
+        label {
+            label: "&{URL}."
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @par-details
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        advanced {
+            postText: "&{POST_ELEMENT_TEXT_2}!RAW."
+        }
+    )
+
+    button ok (
+        buttonName: CLOSE
+        label: "&{CLOSE}."
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            showProcessing: true
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    branch (
+        name: Goto 140
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 140
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

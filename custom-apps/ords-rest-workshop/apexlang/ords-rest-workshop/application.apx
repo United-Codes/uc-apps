@@ -1,0 +1,72 @@
+app ORDS-REST-WORKSHOP (
+    name: ORDS REST Workshop
+    version: V26.04.70
+    logo {
+        type: imageAndText
+        imageUrl: #APP_FILES#icons/app-icon-256-rounded.png
+        text: "&{ORDS_REST_WORKSHOP}."
+    }
+    navigation {
+        homeUrl: {
+            page: 100
+        }
+        loginUrl: {
+            page: LOGIN
+        }
+    }
+    navigationMenu {
+        listTemplate: @/top-navigation-menu
+        templateOptions: [
+            #DEFAULT#
+            js-tabLike
+        ]
+        listPosition: top
+    }
+    navigationBar {
+        list: @navigation-bar
+        listTemplate: @/navigation-bar
+        templateOptions: #DEFAULT#
+    }
+    userInterface {
+        currentTheme: @universal-theme
+        globalPage: 0
+        usersCanChooseThemeStyle: true
+        autoDismissSuccessMessages: true
+    }
+    appFormatMasks {
+        date: DS
+        timestamp: DS
+        timestampTimeZone: DS
+    }
+    authentication {
+        scheme: @oracle-apex-accounts
+    }
+    databaseSession {
+        initPlsqlCode:
+            ```plsql
+            select listagg(grantee, ':') within group (order by grantee)
+              into :G_RWS_EXECUTE_SCHEMAS
+              from user_tab_privs_made
+             where table_name = 'RWS_REST_WS'
+               and privilege = 'EXECUTE'
+               and type = 'PACKAGE';
+            
+            if :G_CURRENT_SCHEMA IS NOT NULL THEN 
+                APEX_UTIL.SET_PARSING_SCHEMA_FOR_REQUEST (
+                        p_schema => :G_CURRENT_SCHEMA
+                );
+            end if;
+            ```
+    }
+    globalization {
+        translationMethod: textMessages
+    }
+
+    substitution APP_NAME (
+        value {
+            staticValue: "&{ORDS_REST_WORKSHOP}."
+        }
+    )
+
+)
+

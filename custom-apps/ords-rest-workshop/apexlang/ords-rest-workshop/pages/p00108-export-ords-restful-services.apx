@@ -1,0 +1,338 @@
+page 108 (
+    name: Export ORDS RESTful Services
+    alias: EXPORT-ORDS-RESTFUL-SERVICES
+    title: "&{EXPORT_ORDS_RESTFUL_SERVICES}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+    help {
+        helpText: "&{HELP_TEXT_13}!RAW."
+    }
+
+    region actions (
+        name: ACTIONS
+        title: "&{ACTIONS}."
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @export-restful-service-definitions
+            slot: wizardSubRegions
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region export-restful-service-definitions (
+        name: Export RESTful Service Definitions
+        title: "&{EXPORT_RESTFUL_SERVICE_DEFINITIONS}."
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/wizard-container
+            templateOptions: [
+                #DEFAULT#
+                t-Wizard--showTitle
+                t-Wizard--hideStepsXSmall
+                js-headingLevel-1
+                t-Form--large
+                t-Form--stretchInputs
+            ]
+            renderComponents: belowContent
+        }
+        headerAndFooter {
+            headerText: "&{PLUG_HEADER}!RAW."
+        }
+    )
+
+    pageItem P108_FILE_CHARSET (
+        type: selectList
+        label {
+            label: "&{FILE_CHARACTER_SET}."
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @i18n-iana-charset
+            displayNullValue: false
+        }
+        layout {
+            sequence: 60
+            region: @export-restful-service-definitions
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        default {
+            type: expression
+            plsqlExpression: nvl(lower(trim(sys.owa_util.get_cgi_env('REQUEST_IANA_CHARSET'))),'utf-8')
+        }
+        help {
+            helpText: "&{HELP_TEXT_39}."
+        }
+    )
+
+    pageItem P108_INCLUDE_ENABLE_SCHEMA (
+        type: switch
+        label {
+            label: "&{INCLUDE_ENABLE_SCHEMA}."
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @export-restful-service-definitions
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        help {
+            helpText: "&{HELP_TEXT_37}."
+        }
+    )
+
+    pageItem P108_INCLUDE_PRIVILEGES (
+        type: switch
+        label {
+            label: "&{INCLUDE_PRIVILEGES}."
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @export-restful-service-definitions
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        help {
+            helpText: "&{HELP_TEXT_38}."
+        }
+    )
+
+    pageItem P108_MODULES (
+        type: selectList
+        label {
+            label: "&{RESTFUL_SERVICE}."
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select d, r
+                from 
+                (select 1 ord1, upper(c001) ord2, c001 d, c001 r 
+                  from apex_collections 
+                 where collection_name = 'ORDS_MODULES'
+                union 
+                select 0 ord1, 'ALL SERVICES' ord2, APEX_LANG.GET_MESSAGE(p_name => 'EXPORT.ALL_SERVICES') d ,'ALL' r
+                  from sys.dual
+                order by ord1 asc, ord2 asc)
+                ```
+            displayExtraValues: false
+            nullDisplayValue: "&{SELECT_A_SERVICE}."
+        }
+        layout {
+            sequence: 30
+            region: @export-restful-service-definitions
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+    )
+
+    pageItem P108_MODULE_COUNT (
+        type: displayOnly
+        label {
+            label: "&{NUMBER_OF_RESTFUL_SERVICES_AVAILABLE_FOR_EXPORT}."
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @export-restful-service-definitions
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery:
+                ```sql
+                select count(*)
+                from apex_collections
+                where collection_name = 'ORDS_MODULES'
+                ```
+        }
+        help {
+            helpText: "&{HELP_TEXT_36}."
+        }
+    )
+
+    pageItem P108_SCHEMA (
+        type: displayOnly
+        label {
+            label: "&{SCHEMA}."
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @export-restful-service-definitions
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: item
+            item: P0_CURRENT_SCHEMA
+            used: always
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: "&{CANCEL}."
+        layout {
+            sequence: 10
+            region: @actions
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 100
+                clearCache: 108
+                action: resetPagination
+            }
+        }
+    )
+
+    button export (
+        buttonName: EXPORT
+        label: "&{EXPORT}."
+        layout {
+            sequence: 10
+            region: @actions
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    process download (
+        name: DOWNLOAD
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                DECLARE
+                    l_clob                   CLOB;
+                    l_blob                   BLOB;
+                    l_code                   VARCHAR2(32767);
+                    l_schema                 VARCHAR2(128) :=
+                        NVL(:P0_CURRENT_SCHEMA, APEX_UTIL.GET_DEFAULT_SCHEMA);
+                    l_include_enable_schema  VARCHAR2(5);
+                    l_include_privileges     VARCHAR2(5);
+                    l_filename_module        VARCHAR2(255);
+                BEGIN
+                    l_include_enable_schema :=
+                        CASE WHEN :P108_INCLUDE_ENABLE_SCHEMA = 'Y'
+                             THEN 'TRUE' ELSE 'FALSE' END;
+                
+                    l_include_privileges :=
+                        CASE WHEN :P108_INCLUDE_PRIVILEGES = 'Y'
+                             THEN 'TRUE' ELSE 'FALSE' END;
+                
+                    IF :P108_MODULES = 'ALL' THEN
+                        l_code :=
+                            'BEGIN ' ||
+                            ':result := ORDS_METADATA.ORDS_EXPORT.EXPORT_SCHEMA(' ||
+                            'p_include_enable_schema => ' || l_include_enable_schema ||
+                            ', p_include_privs => ' || l_include_privileges ||
+                            '); END;';
+                    ELSE
+                        l_code :=
+                            'BEGIN ' ||
+                            ':result := ORDS_METADATA.ORDS_EXPORT.EXPORT_MODULE(' ||
+                            'p_module_name => ' ||
+                            SYS.DBMS_ASSERT.ENQUOTE_LITERAL(:P108_MODULES) ||
+                            ', p_include_enable_schema => ' || l_include_enable_schema ||
+                            ', p_include_privs => ' || l_include_privileges ||
+                            '); END;';
+                    END IF;
+                
+                    -- Bind the returned CLOB instead of embedding its content in the block.
+                    EXECUTE IMMEDIATE l_code USING OUT l_clob;
+                
+                    l_blob := APEX_UTIL.CLOB_TO_BLOB(
+                        p_clob    => l_clob,
+                        p_charset => 'AL32UTF8'
+                    );
+                
+                    l_filename_module :=
+                        REGEXP_REPLACE(:P108_MODULES, '[^[:alnum:]_-]', '_');
+                
+                    APEX_HTTP.DOWNLOAD(
+                        p_blob         => l_blob,
+                        p_content_type => 'application/x-sql',
+                        p_filename     => 'ORDS_REST_' || l_schema || '_' ||
+                                          l_filename_module || '_' ||
+                                          TO_CHAR(SYSDATE, 'YYYY_MM_DD') || '.sql'
+                    );
+                END;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 18416570380981414
+        }
+    )
+
+)
+

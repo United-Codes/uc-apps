@@ -1,0 +1,636 @@
+page 0 (
+    name: Global Page
+
+    region breadcrumb (
+        name: Breadcrumb
+        title: "&{BREADCRUMB}."
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            parentRegion: @content-holder
+            slot: regionBody
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--scrollBody
+            ]
+        }
+        serverSideCondition {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                begin 
+                    if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                        return true;
+                    else
+                         return false;
+                    end if;
+                end;
+                ```
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region content-holder (
+        name: SPLITTER RIGHT SIDE
+        title: "&{SPLITTER_RIGHT_SIDE}."
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @splitter
+            slot: subRegions
+        }
+    )
+
+    region javascript-for-spinner-on-tree-click (
+        name: JavaScript for Spinner on Tree Click
+        title: "&{JAVASCRIPT_FOR_SPINNER_ON_TREE_CLICK}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_10}!RAW."
+        }
+        layout {
+            sequence: 10
+            slot: footer
+        }
+        serverSideCondition {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                begin 
+                    if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                        return true;
+                    else
+                         return false;
+                    end if;
+                end;
+                ```
+        }
+    )
+
+    region ords-restful-service-definitions (
+        name: "ORDS RESTful Service Definitions "
+        title: "&{ORDS_RESTFUL_SERVICE_DEFINITIONS}."
+        type: tree
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with nodes as 
+                (
+                -- MAIN PARENT NODE
+                SELECT 1 as seq, -10 as ID, APEX_LANG.GET_MESSAGE(p_name => 'ORDS_RESTFUL_SERVICES') as name, -99 as node, 'RS' as type, 'RS'||-10 as tree_id
+                from sys.dual
+                UNION
+                -- MODULES NODE
+                select 2 as seq, -3 as ID, APEX_LANG.GET_MESSAGE(p_name => 'MODULES') as name, -10 as node, 'MD' as type, 'MD'||-3 as tree_id
+                from sys.dual
+                UNION
+                -- Individual Modules
+                select 3 as seq, n001 as ID, c001 as name, -3 as node, 'MM' as type, 'MM'||n001 as tree_id
+                  from apex_collections 
+                 where collection_name = 'ORDS_MODULES'
+                
+                UNION
+                -- Individual Templates
+                select 4 as seq, n001 as ID ,  c001 as name , n002 as node, 'MT' as type, 'MT'||n001 as tree_id
+                  from apex_collections 
+                 where collection_name = 'ORDS_TEMPLATES'
+                UNION 
+                -- Individual Handlers
+                select 5 as seq, n001 as ID , c002 as name, n002 as node, 'TH' as type, 'TH'||n001 as tree_id
+                  from apex_collections 
+                 where collection_name = 'ORDS_HANDLERS'
+                UNION 
+                -- Individual Parmeters
+                select 6 as seq, n001 as ID, c001 as name, n002 as node, 'HP' as type, 'HP'||n001 as tree_id
+                  from apex_collections 
+                 where collection_name = 'ORDS_PARAMETERS'
+                UNION
+                -- PRIVILEGE NODE
+                SELECT 7 as seq, -2 as ID, APEX_LANG.GET_MESSAGE(p_name => 'PRIVILEGES') as name, -10 as node, 'PR' as type, 'PR'||-2 as tree_id
+                from sys.dual
+                UNION 
+                -- Individual Privileges
+                select 8 as seq, n001 as ID, c002 as name, -2 as node, 'PP' as type, 'PP'||n001 as tree_id
+                from apex_collections 
+                 where collection_name = 'ORDS_PRIVILEGES'
+                UNION
+                -- ROLES NODE
+                SELECT 9 as seq, -1 as ID, APEX_LANG.GET_MESSAGE(p_name => 'ROLES') as name, -10 as node, 'RO' as type, 'RO'||-1 as tree_id
+                from sys.dual
+                UNION 
+                -- Individual Roles
+                select 10 as seq, n001 as ID, c001 as name, -1 as node, 'RR' as type, 'RR'||n001 as tree_id
+                from apex_collections 
+                 where collection_name = 'ORDS_ROLES'
+                UNION 
+                -- OBJECTS NODE
+                SELECT 0 as seq, 0 as ID, APEX_LANG.GET_MESSAGE(p_name => 'ENABLED_OBJECTS') as name, -10 as node, 'OB' as type, 'OB'||0 as tree_id
+                from sys.dual
+                )
+                , dynamic_tree as (
+                select 
+                        case when connect_by_isleaf = 1 then 0 
+                              when level = 1 then 1 
+                              else -1 
+                        end as status,
+                        level as tree_level,
+                        name as title,
+                        case when type = 'RS'  then 'fa-database-wrench rws rws-re'
+                             when type = 'MD'  then 'fa-cubes rws rws-md'
+                             when type = 'MM'  then 'fa-cube rws rws-mm'
+                             when type = 'MT'  then 'fa-ai-sparkle-select rws rws-mt'
+                             when type = 'TH'  then 'fa-box-arrow-in-ne rws rws-th'
+                             when type = 'HP'  then 'fa-procedure rws rws-hp'
+                             when type = 'PR'  then 'fa-lock rws rws-pr'
+                             when type = 'PP'  then 'fa-key rws rws-pp'
+                             when type = 'RO'  then 'fa-users rws rws-ro'
+                             when type = 'RR'  then 'fa-user rws rws-rr'
+                             when type = 'OB'  then 'fa-code-group rws rws-ob'
+                             when TYPE = 'AD'  then 'ffa-gears rws rws-ad'
+                             else null
+                       end as icon, 
+                       tree_id as value,
+                       name as tooltip,
+                        case when type = 'RS' then apex_util.prepare_url('f?p='||:app_id||':100:'||:app_session||':::100:P0_SELECTED_NODE:'||tree_id)
+                             when type = 'MD' then apex_util.prepare_url('f?p='||:app_id||':110:'||:app_session||'::110:RP,RIR:P0_SELECTED_NODE:'||tree_id)
+                             when type = 'MM'  then apex_util.prepare_url('f?p='||:app_id||':120:'||:app_session||':::120:P0_SELECTED_NODE,P120_MODULE_ID:'||tree_id||','||id)
+                             when type = 'MT'  then apex_util.prepare_url('f?p='||:app_id||':130:'||:app_session||':::130:P0_SELECTED_NODE,P130_TEMPLATE_ID:'||tree_id||','||id)
+                             when type = 'TH'  then apex_util.prepare_url('f?p='||:app_id||':140:'||:app_session||':::140:P0_SELECTED_NODE,P140_HANDLER_ID:'||tree_id||','||id)
+                             when type = 'HP'  then apex_util.prepare_url('f?p='||:app_id||':140:'||:app_session||':::140:P0_SELECTED_NODE,P140_HANDLER_ID:'||tree_id||','||node)
+                             when type = 'PR' then apex_util.prepare_url('f?p='||:app_id||':150:'||:app_session||':::150:P0_SELECTED_NODE:'||tree_id)
+                             when type = 'PP'  then apex_util.prepare_url('f?p='||:app_id||':160:'||:app_session||':::160:P0_SELECTED_NODE,P160_PRIVILEGE_ID:'||tree_id||','||id)
+                             when type = 'RO' then apex_util.prepare_url('f?p='||:app_id||':170:'||:app_session||':::170:P0_SELECTED_NODE:'||tree_id)
+                             when type = 'RR'  then apex_util.prepare_url('f?p='||:app_id||':180:'||:app_session||':::180:P0_SELECTED_NODE,P180_ROLE_ID:'||tree_id||','||id)
+                             when type = 'OB'  then apex_util.prepare_url('f?p='||:app_id||':190:'||:app_session||':::RP,RIR:P0_SELECTED_NODE:'||tree_id)
+                             else null
+                       end as link
+                from nodes
+                connect by prior ID = node
+                start with node = -99
+                order siblings by seq, upper(title)
+                )
+                select status
+                	 , tree_level
+                	 , title
+                	 , icon
+                	 , value
+                	 , tooltip
+                	 , link
+                 from dynamic_tree
+                UNION ALL
+                select 0 as status
+                	 , 1 as tree_level
+                	 , 'Administration' as title
+                	 , 'fa-gears rws rws-ad' as icon
+                	 , 'AD'||-10 as value
+                	 , 'Administration' as tooltip
+                	 , apex_util.prepare_url('f?p='||:app_id||':1000:'||:app_session||':::RP,RIR:P0_SELECTED_NODE:AD'||-10) as link
+                  from sys.dual
+                
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @splitter
+            slot: subRegions
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                t-Region--hideHeader js-addHiddenHeadingRoleDesc
+                t-Region--noUI
+                t-Region--scrollBody
+                t-Form--large
+                t-Form--stretchInputs
+            ]
+            cssClasses: .rws-tree-region
+        }
+        advanced {
+            htmlDomId: ords-restful-service
+        }
+        serverSideCondition {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                begin 
+                    if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                        return true;
+                    else
+                         return false;
+                    end if;
+                end;
+                ```
+        }
+        settings {
+            nodeLabelColumn: TITLE
+            nodeValueColumn: VALUE
+            hierarchy: notComputed
+            nodeStatusColumn: STATUS
+            hierarchyLevelColumn: TREE_LEVEL
+            tooltip: databaseCol
+            tooltipColumn: TOOLTIP
+            linkColumn: LINK
+            iconCssClassColumn: ICON
+            defaultIconCssClass: icon-tree-folder
+            iconTypeCssClass: fa
+            selectedNodePageItem: P0_SELECTED_NODE
+        }
+    )
+
+    region splitter (
+        name: Splitter
+        title: "&{SPLITTER}."
+        type: plugin/ucSplitter
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: page-zero-splitter
+        }
+        serverSideCondition {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                begin 
+                    if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                        return true;
+                    else
+                         return false;
+                    end if;
+                end;
+                ```
+        }
+        settings {
+            splitterPosition: 14
+            javascriptExpressionEvaluatingToRegionHe: "$(window).height() - $('#t_Header').height() "
+            options: [
+                continuousResize
+                persistStateLocalStorage
+            ]
+        }
+    )
+
+    pageItem P0_CURRENT_SCHEMA (
+        type: selectList
+        label {
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @workspace-schemas
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 10
+            region: @ords-restful-service-definitions
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+    )
+
+    pageItem P0_EXPANDED_NODES (
+        type: hidden
+        layout {
+            sequence: 50
+            region: @ords-restful-service-definitions
+            slot: regionBody
+        }
+    )
+
+    pageItem P0_SELECTED_NODE (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 40
+            region: @ords-restful-service-definitions
+            slot: regionBody
+        }
+    )
+
+    button actions (
+        buttonName: ACTIONS
+        label: "&{ACTIONS_1}."
+        layout {
+            sequence: 30
+            region: @ords-restful-service-definitions
+            slot: regionBody
+            startNewRow: false
+            columnSpan: 2
+        }
+        appearance {
+            buttonTemplate: @/icon
+            templateOptions: #DEFAULT#
+            icon: fa-ellipsis-v
+        }
+        behavior {
+            type: menu
+        }
+
+        menu collapse-selected (
+            label: "&{COLLAPSE_SELECTED}."
+            layout {
+                sequence: 30
+            }
+            behavior {
+                type: triggerAction
+            }
+            appearance {
+                icon: fa-angle-up
+            }
+
+            triggerAction native-javascript-code (
+                action: executeJsCode
+                settings {
+                    jsCode:
+                        ```javascript-browser
+                        var tree$ = $("#ords-restful-service .a-TreeView");
+                        
+                        tree$.treeView("collapse", tree$.treeView("getSelection"));
+                        ```
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+        )
+
+        menu collapse-tree (
+            label: "&{COLLAPSE_TREE}."
+            layout {
+                sequence: 40
+            }
+            behavior {
+                type: triggerAction
+            }
+            appearance {
+                icon: fa-angle-double-up
+            }
+
+            triggerAction native-tree-collapse (
+                action: collapseTree
+                affectedElements {
+                    selectionType: region
+                    region: @ords-restful-service-definitions
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+        )
+
+        menu expand-selected (
+            label: "&{EXPAND_SELECTED}."
+            layout {
+                sequence: 20
+            }
+            behavior {
+                type: triggerAction
+            }
+            appearance {
+                icon: fa-angle-down
+            }
+
+            triggerAction native-javascript-code (
+                action: executeJsCode
+                settings {
+                    jsCode:
+                        ```javascript-browser
+                        var tree$ = $("#ords-restful-service .a-TreeView");
+                        
+                        tree$.treeView("expand", tree$.treeView("getSelection"));
+                        ```
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+        )
+
+        menu expand-tree (
+            label: "&{EXPAND_TREE}."
+            layout {
+                sequence: 10
+            }
+            behavior {
+                type: triggerAction
+            }
+            appearance {
+                icon: fa-angle-double-down
+            }
+
+            triggerAction native-tree-expand (
+                action: expandTree
+                affectedElements {
+                    selectionType: region
+                    region: @ords-restful-service-definitions
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+        )
+
+    )
+
+    dynamicAction restore-tree-state (
+        name: Restore Tree State
+        execution {
+            sequence: 30
+        }
+        when {
+            event: ready
+        }
+        serverSideCondition {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                begin 
+                    if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                        return true;
+                    else
+                         return false;
+                    end if;
+                end;
+                ```
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    // Get the tree region's widget so we can call its Tree View APIs.
+                    const tree$ = apex.region("ords-restful-service").widget();
+                    
+                    // Read the comma-separated list of expanded node IDs from the cookie.
+                    const savedState = apex.storage.getCookie("myTreeState");
+                    
+                    if (savedState) {
+                        // Split the cookie into IDs and ignore empty entries.
+                        savedState.split(",").filter(Boolean).forEach(function (id) {
+                            // Search the tree for the node with this ID.
+                            const node$ = tree$.treeView("find", {
+                                depth: -1,
+                                findAll: false,
+                                match: function (node) {
+                                    return String(node.id) === id;
+                                }
+                            });
+                    
+                            // Expand the node if it was found in the tree.
+                            if (node$.length) {
+                                tree$.treeView("expand", node$);
+                            }
+                        });
+                    }
+                    ```
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction save-current-tree-state (
+        name: Save Current Tree State
+        execution {
+            sequence: 20
+        }
+        when {
+            event: pagehide
+        }
+        serverSideCondition {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                begin 
+                    if instr(:G_ORDS_PAGES,':'||:APP_PAGE_ID||':') != 0 then 
+                        return true;
+                    else
+                         return false;
+                    end if;
+                end;
+                ```
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    // Get the tree region's widget so we can call its Tree View APIs.
+                    const tree$ = apex.region("ords-restful-service").widget();
+                    
+                    // Get a map of node IDs to their expanded state.
+                    // A value of true means the node is expanded.
+                    const expandedState = tree$.treeView("getExpandedState");
+                    
+                    // Keep only the IDs of nodes that are currently expanded.
+                    const expandedIds = Object.keys(expandedState).filter(function (id) {
+                        return expandedState[id];
+                    });
+                    
+                    // Save the expanded node IDs as a comma-separated cookie value.
+                    apex.storage.setCookie("myTreeState", expandedIds.join(","));
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction set-current-schema-and-submit (
+        name: Set Current Schema and submit
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P0_CURRENT_SCHEMA
+        }
+
+        action set-current-schema (
+            name: Set Session State and go to Page 100
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    // 1. Fetch the value currently sitting in your source page item
+                    var currentSchema = apex.item("P0_CURRENT_SCHEMA").getValue();
+                    var selectedNode = "RS-10";
+                    
+                    // 2. Call your custom AJAX Callback instead of the 'DUMMY' process
+                    apex.server.process(
+                        'SET_SESSION_VARIABLES', 
+                        {
+                            // Pass values directly to the PL/SQL process variables g_x01 and g_x02
+                            x01: currentSchema, 
+                            x02: selectedNode
+                        },
+                        {
+                            dataType: "json", // Expecting the JSON object we built in the PL/SQL
+                            loadingIndicatorPosition: "page", 
+                            success: function(pData) {
+                                if (pData.status === 'success') {
+                                    // 3. Redirect to page 100 now that state is safely stored
+                                    apex.navigation.redirect(
+                                        apex.util.makeApplicationUrl({
+                                            pageId: 100
+                                        })
+                                    );
+                                }
+                            },
+                            error: function(request, status, error) {
+                                console.error("Failed to save session state: " + error);
+                            }
+                        }
+                    );
+                    
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

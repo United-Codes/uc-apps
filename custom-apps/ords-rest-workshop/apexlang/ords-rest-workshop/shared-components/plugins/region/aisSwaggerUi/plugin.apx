@@ -1,0 +1,182 @@
+plugin aisSwaggerUi (
+    name: Swagger UI
+    staticId: AIS_SWAGGER_UI
+    type: region
+    component {
+        standardAttributes: [
+            pageItemsToSubmitAttr
+            initJavascriptCodeAttr
+        ]
+    }
+    source {
+        plsqlCode:
+            ```plsql
+            -- Swagger UI region plug-in (AIS_SWAGGER_UI). Self-contained: uses no tables or packages of its own.
+            
+            -- Swagger UI display options the Options Source may set. Any other key is ignored.
+            c_display_keys constant varchar2(400) := ',docExpansion,defaultModelsExpandDepth,defaultModelExpandDepth,filter,'
+                || 'displayRequestDuration,showExtensions,showCommonExtensions,tryItOutEnabled,displayOperationId,maxDisplayedTags,syntaxHighlight,';
+            
+            -- Plug-in attribute by name (APEX 26.1 stores them as JSON, keyed by the attribute's Static ID), else by number.
+            -- The Static IDs are lowercase (apisource, apiurl, ...), the way App Builder saves them, so opening and saving
+            -- the plug-in in App Builder changes nothing. The name as written is tried too, for copies with mixed-case IDs.
+            function attr(p_region in apex_plugin.t_region, p_name in varchar2, p_number in varchar2) return varchar2 is
+                l_value varchar2(32767);
+            begin
+                if p_region.attributes is not null then
+                    l_value := coalesce(p_region.attributes.get_varchar2(lower(p_name)), p_region.attributes.get_varchar2(p_name));
+                end if;
+                return coalesce(l_value, p_number);
+            end attr;
+            
+            -- Substitutes &NAME. references in a setting, without HTML escaping. References to items of the current page
+            -- (or page 0) are kept: the browser fills them with the item's current value when it loads the API description.
+            function resolve(p_text in varchar2) return varchar2 is
+                l_text varchar2(32767) := p_text;
+            begin
+                if l_text is null or instr(l_text, '&') = 0 then
+                    return l_text;
+                end if;
+                for r in (select item_name from apex_application_page_items
+                           where application_id = apex_application.g_flow_id
+                             and page_id in (apex_application.g_flow_step_id, 0)) loop
+                    l_text := regexp_replace(l_text, '&' || replace(r.item_name, '$', '\$') || '\.',
+                                             chr(1) || r.item_name || chr(2), 1, 0, 'i');
+                end loop;
+                l_text := apex_plugin_util.replace_substitutions(p_value => l_text, p_escape => false);
+                return replace(replace(l_text, chr(1), '&'), chr(2), '.');
+            end resolve;
+            
+            function display_options(p_region in apex_plugin.t_region) return json_object_t is
+                l_result json_object_t := json_object_t();
+                l_depth  number;
+                l_code   varchar2(32767) := attr(p_region, 'optionsSource', p_region.attribute_13);
+                l_text   varchar2(32767);
+                l_source json_object_t;
+                l_keys   json_key_list;
+            begin
+                l_result.put('docExpansion', nvl(attr(p_region, 'docExpansion', p_region.attribute_09), 'list'));
+                l_depth := to_number(nvl(attr(p_region, 'modelsExpandDepth', p_region.attribute_10), '1') default 1 on conversion error);
+                l_result.put('defaultModelsExpandDepth', greatest(-1, least(10, trunc(l_depth))));
+                l_result.put('filter', attr(p_region, 'showFilter', p_region.attribute_11) = 'Y');
+                l_result.put('displayRequestDuration', nvl(attr(p_region, 'requestDuration', p_region.attribute_12), 'Y') = 'Y');
+                if l_code is not null then
+                    l_text := apex_plugin_util.get_plsql_function_result(p_plsql_function => l_code);
+                    if l_text is not null then
+                        l_source := json_object_t.parse(l_text);
+                        l_keys   := l_source.get_keys;
+                        for i in 1 .. l_keys.count loop
+                            if instr(c_display_keys, ',' || l_keys(i) || ',') > 0 then
+                                l_result.put(l_keys(i), l_source.get(l_keys(i)));
+                            end if;
+                        end loop;
+                    end if;
+                end if;
+                return l_result;
+            end display_options;
+            
+            function render(p_region              in apex_plugin.t_region,
+                            p_plugin              in apex_plugin.t_plugin,
+                            p_is_printer_friendly in boolean) return apex_plugin.t_region_render_result is
+                l_result     apex_plugin.t_region_render_result;
+                l_config     json_object_t := json_object_t();
+                l_source     varchar2(30)  := nvl(attr(p_region, 'apiSource', p_region.attribute_01), 'url');
+                l_try        boolean       := attr(p_region, 'tryItOut', p_region.attribute_05) = 'Y';
+                l_mount_id   varchar2(300) := p_region.static_id || '_ui';
+                l_height     number;
+                l_script     varchar2(32767);
+            begin
+                if l_source not in ('url', 'item', 'plsql', 'javascript') then
+                    l_config.put('setupError', 'Swagger UI: unsupported API Source ' || l_source || '.');
+                    l_source := 'javascript';
+                end if;
+                l_height := to_number(nvl(attr(p_region, 'minimumHeight', p_region.attribute_16), '360') default 360 on conversion error);
+                l_config.put('regionId', p_region.static_id);
+                l_config.put('mountId', l_mount_id);
+                l_config.put('ajaxId', apex_plugin.get_ajax_identifier);
+                l_config.put('source', l_source);
+                -- A missing setting is shown in the region instead of stopping the page.
+                if l_source = 'url' and attr(p_region, 'apiUrl', p_region.attribute_02) is null
+                   or l_source = 'item' and attr(p_region, 'apiItem', p_region.attribute_03) is null
+                   or l_source = 'plsql' and attr(p_region, 'apiPlsql', p_region.attribute_04) is null then
+                    l_config.put('setupError', 'Swagger UI: set the ' || case l_source when 'url' then 'URL' when 'item' then 'Page Item'
+                        else 'PL/SQL Function Body' end || ' setting for API Source ' || l_source || ', or choose another API Source.');
+                end if;
+                if l_source = 'url' then
+                    l_config.put('url', resolve(attr(p_region, 'apiUrl', p_region.attribute_02)));
+                elsif l_source = 'item' then
+                    l_config.put('item', attr(p_region, 'apiItem', p_region.attribute_03));
+                elsif l_source = 'plsql' then
+                    l_config.put('itemsToSubmit', p_region.ajax_items_to_submit);
+                end if;
+                l_config.put('tryItOut', l_try);
+                l_config.put('confirmChanging', l_try and nvl(attr(p_region, 'confirmChanging', p_region.attribute_06), 'Y') = 'Y');
+                l_config.put('confirmMessage', nvl(attr(p_region, 'confirmMessage', p_region.attribute_19), 'Send %0 %1? This request may change data.'));
+                l_config.put('bearerItem', case when l_try then attr(p_region, 'bearerItem', p_region.attribute_07) end);
+                l_config.put('sendCookies', l_try and attr(p_region, 'sendCookies', p_region.attribute_15) = 'Y');
+                l_config.put('serverUrl', resolve(attr(p_region, 'serverUrl', p_region.attribute_08)));
+                l_config.put('allowExternalRefs', attr(p_region, 'allowExternalRefs', p_region.attribute_18) = 'Y');
+                l_config.put('noSpecMessage', nvl(attr(p_region, 'noApiMessage', p_region.attribute_17), 'No API documentation to display.'));
+                l_config.put('display', display_options(p_region));
+            
+                sys.htp.p('<div id="' || apex_escape.html_attribute(l_mount_id) || '" class="ais-swagger-ui'
+                    || case when attr(p_region, 'hideAuthorize', p_region.attribute_14) = 'Y' then ' ais-swagger-ui--no-authorize' end
+                    || '" style="min-height:' || greatest(0, trunc(l_height)) || 'px"></div>');
+            
+                -- "<" is escaped so no attribute value can close the script element.
+                l_script := 'window.aisSwaggerUi.init(' || replace(l_config.to_string, '<', '\u003c');
+                if p_region.init_javascript_code is not null then
+                    l_script := l_script || ',' || p_region.init_javascript_code;
+                end if;
+                apex_javascript.add_onload_code(p_code => l_script || ');');
+                return l_result;
+            end render;
+            
+            -- API Source PL/SQL: returns the API description from the PL/SQL Function Body as JSON.
+            function ajax(p_region in apex_plugin.t_region,
+                          p_plugin in apex_plugin.t_plugin) return apex_plugin.t_region_ajax_result is
+                l_result apex_plugin.t_region_ajax_result;
+                l_spec   clob;
+                l_length pls_integer;
+                l_offset pls_integer := 1;
+            begin
+                if nvl(attr(p_region, 'apiSource', p_region.attribute_01), 'url') <> 'plsql' then
+                    raise_application_error(-20002, 'Swagger UI: this region does not load its API description from PL/SQL.');
+                end if;
+                l_spec := apex_plugin_util.get_plsql_func_result_clob(p_plsql_function => attr(p_region, 'apiPlsql', p_region.attribute_04));
+                l_length := nvl(dbms_lob.getlength(l_spec), 0);
+                if l_length = 0 then
+                    sys.htp.prn('null');
+                else
+                    while l_offset <= l_length loop
+                        sys.htp.prn(dbms_lob.substr(l_spec, 8000, l_offset));
+                        l_offset := l_offset + 8000;
+                    end loop;
+                end if;
+                return l_result;
+            end ajax;
+            ```
+    }
+    callbacks {
+        apiInterface: function
+        renderProcedureName: render
+        ajaxProcedureName: ajax
+    }
+    css {
+        fileUrls: [
+            #PLUGIN_FILES#swagger-ui.css
+            #PLUGIN_FILES#ais-swagger-ui.css
+        ]
+    }
+    javaScript {
+        fileUrls: [
+            #PLUGIN_FILES#swagger-ui-bundle.js
+            #PLUGIN_FILES#ais-swagger-ui.js
+        ]
+    }
+    information {
+        version: 1.4
+        helpText: Shows an OpenAPI 3 or Swagger 2.0 API description with Swagger UI 5.33.3 and, when Try It Out is on, sends test requests from the browser. Load the description from a URL, a page item, a PL/SQL Function Body or JavaScript (apex.region(staticId).load(spec)). Requests can be limited to a server URL, confirmed before POST, PUT, PATCH and DELETE, and given a bearer token from a page item. Display options come from the settings or from an Options Source function, for example one that reads your own configuration table. Self-contained: no tables or packages to install.
+    }
+)
+

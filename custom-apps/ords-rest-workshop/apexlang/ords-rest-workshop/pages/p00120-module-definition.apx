@@ -1,0 +1,1157 @@
+page 120 (
+    name: Module Definition
+    alias: MODULE-DEFINITION
+    title: "&{MODULE_DEFINITION}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_16}!RAW."
+    }
+
+    region button-holder (
+        name: Resource Templates
+        title: "&{RESOURCE_TEMPLATES}."
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select n001 id,
+                       n002 module_id,
+                       c001 uri_template,
+                       n003 priority,
+                       c002 etag_type,
+                       c003 etag_query,
+                       case when length(c004) > 50 then 
+                                substr(c004,1,50)||' ...'
+                            else 
+                                 c004
+                            end comments,
+                       n005 schema_id,
+                       c049 created_by,
+                       d001 created_on,
+                       c050 updated_by,
+                       d002 updated_on,
+                       case  rws_rest_ws.template_is_protected(n001)
+                       when 'F' then '<span class="fa fa-check" aria-hidden="true" style="background-color:var(--ut-palette-success);color:var(--ut-palette-success-contrast);border-radius:26px;width:26px;height:26px;padding:5px;"></span>'
+                       when 'P' then '<span class="fa fa-warning" aria-hidden="true" style="background-color:var(--ut-palette-warning);color:var(--ut-palette-warning-contrast);border-radius:26px;width:26px;height:26px;padding:4px;"></span>'
+                       when 'N' then '<span class="fa fa-times" aria-hidden="true" style="background-color:var(--ut-palette-danger);color:var(--ut-palette-danger-contrast);border-radius:26px;width:26px;height:26px;padding:5px;"></span>'
+                       end protected
+                from wwv_flow_collections 
+                where collection_name = 'ORDS_TEMPLATES'
+                and n002 = :P120_MODULE_ID
+                ```
+        }
+        layout {
+            sequence: 40
+            parentRegion: @/content-holder
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--stacked
+                t-Region--scrollBody
+            ]
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        heading {
+            fixedTo: none
+        }
+        advanced {
+            savedReportMappingIdentifier: 18418742630981436
+        }
+
+        column COMMENTS (
+            type: plainText
+            heading {
+                heading: "&{COMMENTS}."
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column CREATED_BY (
+            type: plainText
+            heading {
+                heading: "&{CREATED_BY}."
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column CREATED_ON (
+            type: plainText
+            heading {
+                heading: "&{CREATED_ON}."
+            }
+            layout {
+                sequence: 100
+            }
+            appearance {
+                formatMask: SINCE
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column ETAG_QUERY (
+            type: plainText
+            heading {
+                heading: "&{ETAG_QUERY_1}."
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column ETAG_TYPE (
+            type: plainText
+            heading {
+                heading: "&{ETAG_TYPE}."
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column ID (
+            type: plainText
+            heading {
+                heading: "&{ID}."
+                alignment: end
+            }
+            layout {
+                sequence: 10
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column MODULE_ID (
+            type: plainText
+            heading {
+                heading: "&{MODULE_ID}."
+                alignment: end
+            }
+            layout {
+                sequence: 20
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column PRIORITY (
+            type: plainText
+            heading {
+                heading: "&{PRIORITY}."
+                alignment: end
+            }
+            layout {
+                sequence: 40
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column PROTECTED (
+            type: plainText
+            heading {
+                heading: "&{PROTECTED_BY_PRIVILEGE}."
+                alignment: center
+            }
+            layout {
+                sequence: 130
+                columnAlignment: center
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: M
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column SCHEMA_ID (
+            type: plainText
+            heading {
+                heading: "&{SCHEMA_ID}."
+                alignment: end
+            }
+            layout {
+                sequence: 80
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column UPDATED_BY (
+            type: plainText
+            heading {
+                heading: "&{UPDATED_BY}."
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column UPDATED_ON (
+            type: plainText
+            heading {
+                heading: "&{UPDATED_ON}."
+            }
+            layout {
+                sequence: 120
+            }
+            appearance {
+                formatMask: SINCE
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column URI_TEMPLATE (
+            type: link
+            heading {
+                heading: "&{URI_TEMPLATE_1}."
+            }
+            layout {
+                sequence: 30
+            }
+            link {
+                target: {
+                    page: 130
+                    items: {
+                        P130_TEMPLATE_ID: #ID#
+                        P0_SELECTED_NODE: MT#ID#
+                    }
+                    clearCache: 130
+                }
+                linkText: #URI_TEMPLATE#
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMMENTS (
+                sequence: 5
+            )
+
+            displayColumn CREATED_ON (
+                sequence: 6
+            )
+
+            displayColumn ETAG_QUERY (
+                sequence: 4
+            )
+
+            displayColumn ETAG_TYPE (
+                sequence: 3
+            )
+
+            displayColumn PRIORITY (
+                sequence: 2
+            )
+
+            displayColumn PROTECTED (
+                sequence: 8
+            )
+
+            displayColumn UPDATED_ON (
+                sequence: 7
+            )
+
+            displayColumn URI_TEMPLATE (
+                sequence: 1
+            )
+
+        )
+
+    )
+
+    region legend (
+        name: Legend
+        title: "&{LEGEND}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_4}!RAW."
+        }
+        layout {
+            sequence: 10
+            parentRegion: @button-holder
+            slot: subRegions
+        }
+    )
+
+    region module-definition (
+        name: Module Definition
+        title: "&{MODULE_DEFINITION}."
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @/content-holder
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                t-Region--stacked
+                t-Region--scrollBody
+                t-Form--large
+            ]
+        }
+        advanced {
+            htmlDomId: ords_module_definition
+        }
+    )
+
+    pageItem P120_COMMENTS (
+        type: textarea
+        label {
+            label: "&{COMMENTS}."
+            alignment: left
+        }
+        settings {
+            charCounter: true
+        }
+        layout {
+            sequence: 100
+            region: @module-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 90
+            height: 5
+        }
+        validation {
+            maxLength: 4000
+        }
+    )
+
+    pageItem P120_DOC_URL (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @module-definition
+            slot: regionBody
+        }
+        source {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                declare
+                  l_path    varchar2(32767) := '';
+                  l_swagger varchar2(32767);
+                begin
+                
+                  l_swagger := APEX_UTIL.GET_PREFERENCE(
+                    p_preference => 'SWAGGER_UI_URL',
+                    p_user       => :APP_USER
+                );
+                --   wwv_flow_platform.get_preference( p_preference_name => 'SWAGGER_UI_URL' );
+                  
+                  if l_swagger is not null then 
+                    l_path := l_path ||l_swagger||'?url=';
+                  end if;
+                
+                  l_path := l_path || :G_APEX_PATH || :G_SCHEMA_ALIAS || '/open-api-catalog' || :P120_URI_PREFIX;
+                
+                  return l_path;
+                end;
+                ```
+        }
+    )
+
+    pageItem P120_IS_PUBLISHED (
+        type: switch
+        label {
+            label: "&{IS_PUBLISHED}."
+            alignment: left
+        }
+        layout {
+            sequence: 70
+            region: @module-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        help {
+            helpText: "&{MAKE_THIS_RESTFUL_SERVICE_AVAILABLE_FOR_USE}."
+        }
+    )
+
+    pageItem P120_MODULE_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @module-definition
+            slot: regionBody
+        }
+    )
+
+    pageItem P120_MODULE_NAME (
+        type: textField
+        label {
+            label: "&{MODULE_NAME}."
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @module-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required
+            templateOptions: #DEFAULT#
+            width: 90
+        }
+        validation {
+            valueRequired: true
+            maxLength: 255
+        }
+        help {
+            helpText: "&{HELP_TEXT_40}."
+        }
+    )
+
+    pageItem P120_ORIGINS_ALLOWED (
+        type: textField
+        label {
+            label: "&{ORIGINS_ALLOWED}."
+            alignment: left
+        }
+        layout {
+            sequence: 90
+            region: @module-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+            width: 90
+        }
+        validation {
+            maxLength: 4000
+        }
+        help {
+            helpText: "&{HELP_TEXT_43}!RAW."
+        }
+    )
+
+    pageItem P120_PAGINATION_SIZE (
+        type: numberField
+        label {
+            label: "&{PAGINATION_SIZE}."
+            alignment: left
+        }
+        settings {
+            minValue: 0
+            maxValue: 1000
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 80
+            region: @module-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            valueRequired: true
+        }
+        default {
+            type: static
+            staticValue: 25
+        }
+        help {
+            helpText: "&{HELP_TEXT_42}."
+        }
+    )
+
+    pageItem P120_STATUS (
+        type: hidden
+        layout {
+            sequence: 110
+            region: @module-definition
+            slot: regionBody
+        }
+    )
+
+    pageItem P120_URI (
+        type: displayOnly
+        label {
+            label: "&{FULL_URL}."
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 60
+            region: @module-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText:
+                ```html
+                <button class="a-Button a-Button--noLabel a-Button--withIcon a-Button--small" onclick="void(0);" aria-label="&APP_TEXT$REST_WS_COPY_TO_CLIPBOARD_ARIA." type="button"  title="&APP_TEXT$REST_WS_COPY_TO_CLIPBOARD." data-clipboard-source="#P120_URI" style="margin-left:5px;"><span class="a-Icon icon-copy" aria-hidden="true"></span></button>
+                
+                ```
+        }
+        source {
+            type: staticValue
+            staticValue: &G_APEX_PATH.&G_SCHEMA_ALIAS.<font color="#EE0000">&P120_URI_PREFIX.</font>
+            used: always
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P120_MODULE_ID
+        }
+    )
+
+    pageItem P120_URI_PREFIX (
+        type: textField
+        label {
+            label: "&{BASE_PATH}."
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @module-definition
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required
+            templateOptions: #DEFAULT#
+            width: 90
+        }
+        validation {
+            valueRequired: true
+            maxLength: 255
+        }
+        help {
+            helpText: "&{HELP_TEXT_41}!RAW."
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: "&{CANCEL}."
+        layout {
+            sequence: 10
+            region: @module-definition
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 110
+                items: {
+                    P0_SELECTED_NODE: MD-3
+                }
+                clearCache: 120
+                action: resetPagination
+            }
+        }
+    )
+
+    button create-module (
+        buttonName: CREATE_MODULE
+        label: "&{CREATE_MODULE}."
+        layout {
+            sequence: 50
+            region: @module-definition
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P120_MODULE_ID
+        }
+    )
+
+    button create-template (
+        buttonName: CREATE_TEMPLATE
+        label: "&{CREATE_TEMPLATE}."
+        layout {
+            sequence: 10
+            region: @button-holder
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--primary
+                t-Button--iconRight
+            ]
+            icon: fa-chevron-right
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 130
+                items: {
+                    P130_MODULE_ID: &P120_MODULE_ID.
+                }
+                clearCache: 130
+                action: resetPagination
+            }
+        }
+    )
+
+    button delete-module (
+        buttonName: DELETE_MODULE
+        label: "&{DELETE}."
+        layout {
+            sequence: 30
+            region: @module-definition
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P120_MODULE_ID
+        }
+    )
+
+    button gen-doc (
+        buttonName: GEN_DOC
+        label: "&{GENERATE_SWAGGER_DOC}."
+        layout {
+            sequence: 10
+            region: @module-definition
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P120_MODULE_ID
+        }
+    )
+
+    button update-module (
+        buttonName: UPDATE_MODULE
+        label: "&{APPLY_CHANGES}."
+        layout {
+            sequence: 40
+            region: @module-definition
+            slot: edit
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P120_MODULE_ID
+        }
+    )
+
+    dynamicAction process-delete (
+        name: Process Delete
+        execution {
+            sequence: 20
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @delete-module
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.confirm(apex.lang.getMessage('CONFIRM.DELETE_MODULE'),'DELETE_MODULE');
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction show-swagger (
+        name: Show SWAGGER
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @gen-doc
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    const trigger = this.triggeringElement;
+                    
+                    apex.server.process("OPEN_ENDPOINT_PAGE", {
+                        x01: $v("P120_DOC_URL")
+                    }).done(function (data) {
+                        apex.navigation.dialog(
+                            data.url,
+                            { modal: true, width: 900 },
+                            "t-Dialog-page--standard",
+                            apex.jQuery(trigger)
+                        );
+                    });
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    validation create-base-path-is-unique (
+        name: CREATE - Base Path is Unique
+        execution {
+            sequence: 40
+        }
+        validation {
+            type: noRowsReturned
+            sqlQuery:
+                ```sql
+                select 1 
+                  from apex_collections
+                 where collection_name = 'ORDS_MODULES'
+                   and c002 = :P120_URI_PREFIX
+                ```
+        }
+        error {
+            errorMessage: "&{MODULE.NAME_ALREADY_EXISTS label=#LABEL#}."
+            associatedItem: @P120_URI_PREFIX
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE_MODULE
+        }
+    )
+
+    validation create-name-is-unique (
+        name: CREATE - Name is Unique
+        execution {
+            sequence: 20
+        }
+        validation {
+            type: noRowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                  from apex_collections
+                 where collection_name = 'ORDS_MODULES'
+                   and c001 = :P120_module_name
+                ```
+        }
+        error {
+            errorMessage: "&{MODULE.NAME_ALREADY_EXISTS label=#LABEL#}."
+            associatedItem: @P120_MODULE_NAME
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE_MODULE
+        }
+    )
+
+    validation update-base-path-is-unique (
+        name: UPDATE - Base Path Is Unique
+        execution {
+            sequence: 50
+        }
+        validation {
+            type: noRowsReturned
+            sqlQuery:
+                ```sql
+                select 1 
+                  from wwv_flow_collections
+                 where collection_name = 'ORDS_MODULES'
+                   and c002 = :P120_URI_PREFIX
+                   and n001 != :P120_MODULE_ID
+                ```
+        }
+        error {
+            errorMessage: "&{MODULE.NAME_ALREADY_EXISTS label=#LABEL#}."
+            associatedItem: @P120_URI_PREFIX
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: UPDATE_MODULE
+        }
+    )
+
+    validation update-name-is-unique (
+        name: UPDATE - Name is Unique
+        execution {
+            sequence: 30
+        }
+        validation {
+            type: noRowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                  from apex_collections
+                 where collection_name = 'ORDS_MODULES'
+                   and c001 = :P120_MODULE_NAME
+                   and n001 != :P120_MODULE_ID
+                ```
+        }
+        error {
+            errorMessage: "&{MODULE.NAME_ALREADY_EXISTS label=#LABEL#}."
+            associatedItem: @P120_MODULE_NAME
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: UPDATE_MODULE
+        }
+    )
+
+    validation valid-characters-only (
+        name: "Valid Characters Only "
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: itemMatchesRegexp
+            item: P120_MODULE_NAME
+            regexp: "^([a-zA-Z0-9/_\\. \\-]*)$"
+            alwaysExecute: true
+        }
+        error {
+            errorMessage: "&{MODULE.NAME_ALLOWED_CHARACTERS label=#LABEL#}."
+            associatedItem: @P120_MODULE_NAME
+        }
+    )
+
+    process fetch-row-from-ords-module-colleciton (
+        name: Fetch row from ORDS_MODULE colleciton
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                DECLARE 
+                    l_id                number;
+                    l_name              varchar2(4000);
+                    l_uri_prefix        varchar2(4000);
+                    l_items_per_page    number;
+                    l_published_status  varchar2(4000);
+                    l_origins_allowed   varchar2(4000);
+                    l_comments          varchar2(4000);
+                    
+                BEGIN
+                   select 
+                       n001 id,
+                       c001 name, 
+                       c002 uri_prefix,
+                       n002 items_per_page,
+                       c003 published_status,
+                       c006 origins_allowed,
+                       c004 comments
+                  INTO 
+                       l_id,
+                       l_name,
+                       l_uri_prefix,
+                       l_items_per_page,
+                       l_published_status,
+                       l_origins_allowed,
+                       l_comments
+                  from apex_collections 
+                 where collection_name = 'ORDS_MODULES'
+                   and (n001 = :P120_MODULE_ID 
+                        OR
+                        c001 = :P120_MODULE_NAME);
+                   
+                   :P120_MODULE_ID       := l_id;
+                   :P120_MODULE_NAME     := l_name;
+                   if substr(l_uri_prefix,1,1) = '/' then 
+                       :P120_URI_PREFIX      := l_uri_prefix;
+                   else 
+                       :P120_URI_PREFIX    := '/'||l_uri_prefix;
+                   end if;
+                   :P120_STATUS          := l_published_status;
+                   :P120_IS_PUBLISHED    := case l_published_status 
+                                            when 'PUBLISHED' then 'Y'
+                                            else 'N'
+                                            end;
+                   :P120_PAGINATION_SIZE := l_items_per_page;
+                   :P120_ORIGINS_ALLOWED := l_origins_allowed;
+                   :P120_COMMENTS        := l_comments;
+                --
+                   :P0_SELECTED_NODE     := 'MM'||l_id;
+                   
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 18631277457975203
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P120_MODULE_ID
+        }
+    )
+
+    process open-endpoint-page (
+        name: OPEN_ENDPOINT_PAGE
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                    apex_util.set_session_state(
+                        p_name  => 'P500_ENDPOINT_URL',
+                        p_value => apex_application.g_x01
+                    );
+                
+                    apex_json.open_object;
+                    apex_json.write(
+                        'url',
+                        apex_page.get_url(
+                            p_page      => 500,
+                            p_plain_url => true
+                        )
+                    );    
+                    apex_json.close_object;
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: ajaxCallback
+        }
+        advanced {
+            executionMappingIdentifier: 20619396675519029
+        }
+    )
+
+    process process-module-changes (
+        name: Process Module Changes
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                BEGIN 
+                  rws_rest_ws.process_rest_ws_request(p_request=> :REQUEST, p_parse_as => :P0_CURRENT_SCHEMA);
+                  -- Force a value into module id (even though its wrong) to force loading the record on return to page
+                  :P120_MODULE_ID := -1;
+                END;
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 18632081888975211
+        }
+    )
+
+    process set-value-of-p120-status (
+        name: Set value of P120_STATUS
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                If :P120_IS_PUBLISHED = 'Y' then 
+                   :P120_STATUS := 'PUBLISHED';
+                else 
+                    :P120_STATUS := 'NOT_PUBLISHED';
+                end if;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 18631919015975210
+        }
+    )
+
+    branch (
+        name: Go To Page 120 on CREATE or UPDATE
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 120
+            }
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE_MODULE,UPDATE_MODULE
+        }
+    )
+
+    branch (
+        name: Go To Page 110 on DELETE
+        execution {
+            sequence: 20
+        }
+        behavior {
+            target: {
+                page: 110
+                items: {
+                    P0_SELECTED_NODE: MD-3
+                }
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: DELETE_MODULE
+        }
+    )
+
+)
+

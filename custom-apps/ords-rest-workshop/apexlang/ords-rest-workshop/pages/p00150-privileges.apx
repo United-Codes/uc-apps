@@ -1,0 +1,342 @@
+page 150 (
+    name: Privileges
+    alias: PRIVILEGES
+    title: "&{PRIVILEGES}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_19}!RAW."
+    }
+
+    region privileges (
+        name: Privileges
+        title: "&{PRIVILEGES}."
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with PRIVS as 
+                (select n001 id,
+                        c001 label,
+                        c002 name,
+                        c003 comments,
+                        c004 description,
+                        n005 schema_id, 
+                        c049 created_by,
+                        d001 created_on,
+                        c050 updated_by,
+                        d002 updated_on
+                from apex_collections 
+                where collection_name = 'ORDS_PRIVILEGES'), 
+                SCHEMAS as 
+                (select n001 schema_id, 
+                        c001 parsing_schema
+                   from apex_collections 
+                  where collection_name = 'ORDS_SCHEMAS')
+                select id,
+                       label,
+                       name,
+                       comments,
+                       description,
+                       case when s.parsing_schema = :P0_CURRENT_SCHEMA 
+                            then s.parsing_schema
+                            else 'ORDS'
+                       end as owner,
+                       created_by,
+                       created_on,
+                       updated_by,
+                       updated_on
+                  from privs p, 
+                       schemas s
+                 where p.schema_id = s.schema_id (+)
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @/content-holder
+            slot: subRegions
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--stacked
+                t-Region--scrollBody
+            ]
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        messages {
+            whenNoDataFound: "&{NO_DATA_FOUND_MESSAGE_1}."
+        }
+        heading {
+            fixedTo: none
+        }
+        advanced {
+            savedReportMappingIdentifier: 24011721213693838
+        }
+
+        column COMMENTS (
+            type: plainText
+            heading {
+                heading: "&{COMMENTS}."
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column CREATED_BY (
+            type: plainText
+            heading {
+                heading: "&{CREATED_BY}."
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column CREATED_ON (
+            type: plainText
+            heading {
+                heading: "&{CREATED_ON}."
+            }
+            layout {
+                sequence: 100
+            }
+            appearance {
+                formatMask: SINCE
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column DESCRIPTION (
+            type: plainText
+            heading {
+                heading: "&{DESCRIPTION}."
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column ID (
+            type: plainText
+            heading {
+                heading: "&{ID}."
+                alignment: end
+            }
+            layout {
+                sequence: 10
+                columnAlignment: end
+            }
+            source {
+                primaryKey: true
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column LABEL (
+            type: plainText
+            heading {
+                heading: "&{LABEL}."
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column NAME (
+            type: link
+            heading {
+                heading: "&{NAME}."
+            }
+            layout {
+                sequence: 20
+            }
+            link {
+                target: {
+                    page: 160
+                    items: {
+                        P160_PRIVILEGE_ID: #ID#
+                        P0_SELECTED_NODE: PP#ID#
+                    }
+                    clearCache: 160
+                    action: resetPagination
+                }
+                linkText: #NAME#
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column OWNER (
+            type: plainText
+            heading {
+                heading: "&{OWNER}."
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column UPDATED_BY (
+            type: plainText
+            heading {
+                heading: "&{UPDATED_BY}."
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column UPDATED_ON (
+            type: plainText
+            heading {
+                heading: "&{UPDATED_ON}."
+            }
+            layout {
+                sequence: 120
+            }
+            appearance {
+                formatMask: SINCE
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMMENTS (
+                sequence: 5
+            )
+
+            displayColumn CREATED_ON (
+                sequence: 6
+            )
+
+            displayColumn DESCRIPTION (
+                sequence: 3
+            )
+
+            displayColumn LABEL (
+                sequence: 2
+            )
+
+            displayColumn NAME (
+                sequence: 1
+            )
+
+            displayColumn OWNER (
+                sequence: 4
+            )
+
+            displayColumn UPDATED_ON (
+                sequence: 7
+            )
+
+        )
+
+    )
+
+    button create (
+        buttonName: CREATE
+        label: "&{CREATE_PRIVILEGE}."
+        layout {
+            sequence: 10
+            region: @privileges
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-chevron-right
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 160
+                clearCache: 160
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

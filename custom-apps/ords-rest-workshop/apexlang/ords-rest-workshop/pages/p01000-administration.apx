@@ -1,0 +1,619 @@
+page 1000 (
+    name: Administration
+    alias: ADMINISTRATION
+    title: "&{ADMINISTRATION}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_29}!RAW."
+    }
+
+    region products_1 (
+        name: Workspace Schemas
+        title: "&{WORKSPACE_SCHEMAS}."
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select s.schema as schema_name,
+                       case
+                           when exists (
+                               select 1
+                                 from user_tab_privs_made p
+                                where p.table_name = 'RWS_REST_WS'
+                                  and p.privilege  = 'EXECUTE'
+                                  and p.grantee    = upper(s.schema)
+                           )
+                           then 'YES'
+                           else 'NO'
+                       end as has_execute_privilege,
+                       case
+                           when exists (
+                               select 1
+                                 from all_objects o
+                                where o.owner = upper(s.schema)
+                                  and o.object_name = 'RWS_REST_WS'
+                                  and o.object_type = 'PACKAGE'
+                           )
+                           then 'YES'
+                           else 'NO'
+                       end as owns_rws_rest_ws,
+                       case
+                           when exists (
+                               select 1
+                                 from all_synonyms sy
+                                where sy.owner = 'PUBLIC'
+                                  and sy.synonym_name = 'RWS_REST_WS'
+                                  and sy.table_owner = upper(apex_application_admin.get_parsing_schema(:APP_ID))
+                                  and sy.table_name = 'RWS_REST_WS'
+                           )
+                           then 'YES'
+                           else 'NO'
+                       end as has_public_synonym,
+                       null as action
+                  from apex_workspace_schemas s
+                  join apex_applications a
+                    on a.workspace = s.workspace_name
+                 where a.application_id = :APP_ID
+                 order by s.schema;
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @/content-holder
+            slot: subRegions
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        heading {
+            fixedTo: none
+        }
+        advanced {
+            savedReportMappingIdentifier: 34210279621140127
+        }
+
+        column ACTION (
+            type: plainText
+            heading {
+                heading: "&{RWSRESTWS_EXECUTE_PRIVILEGES}."
+                alignment: center
+            }
+            layout {
+                sequence: 50
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    {case OWNS_RWS_REST_WS/}
+                    {when NO/}
+                        {case HAS_EXECUTE_PRIVILEGE/}
+                        {when YES/}
+                            <button type="button" class="t-Button t-Button--small js-revoke-rws-rest-ws" data-schema="#SCHEMA_NAME!ATTR#">Revoke Execute Privileges</button>
+                        {when NO/}
+                            <button type="button" class="t-Button t-Button--small js-grant-rws-rest-ws" data-schema="#SCHEMA_NAME!ATTR#">Grant Execute Privileges</button>
+                    {endcase/}
+                    {when YES/}
+                        <br>Owner - No Grants Needed.
+                    {endcase/}
+                    ```
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AH
+            }
+            serverSideCondition {
+                type: rowsReturned
+                sqlQuery:
+                    ```sql
+                    select 1
+                      from all_synonyms sy
+                     where :G_IS_OWNING_SCHEMA = 'TRUE'
+                       and sy.owner = 'PUBLIC'
+                       and sy.synonym_name = 'RWS_REST_WS'
+                       and sy.table_owner = upper(apex_application_admin.get_parsing_schema(:APP_ID))
+                       and sy.table_name = 'RWS_REST_WS'
+                    ```
+            }
+            security {
+                escapeSpecialChars: false
+            }
+            comments {
+                comments: Escaping is disabled to render the action buttons; the schema value in each grant/revoke button uses the !ATTR escape filter.
+            }
+        )
+
+        column HAS_EXECUTE_PRIVILEGE (
+            type: hidden
+            heading {
+                heading: "&{HAS_EXECUTE_PRIVILEGE}."
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AE
+            }
+        )
+
+        column HAS_PUBLIC_SYNONYM (
+            type: hidden
+            heading {
+                heading: "&{HAS_PUBLIC_SYNONYM}."
+            }
+            layout {
+                sequence: 45
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AI
+            }
+        )
+
+        column OWNS_RWS_REST_WS (
+            type: hidden
+            heading {
+                heading: "&{OWNS_RWS_REST_WS}."
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AG
+            }
+        )
+
+        column SCHEMA_NAME (
+            type: plainText
+            heading {
+                heading: "&{SCHEMA_NAME}."
+            }
+            layout {
+                sequence: 20
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+            source {
+                primaryKey: true
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AD
+            }
+            enableUsersTo {
+                hide: false
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport primary (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACTION (
+                sequence: 2
+            )
+
+            displayColumn SCHEMA_NAME (
+                sequence: 1
+            )
+
+        )
+
+    )
+
+    pageItem P1000_TARGET_SCHEMA (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 5
+            region: @products_1
+            slot: regionBody
+        }
+    )
+
+    button create-public-synonym (
+        buttonName: CREATE_PUBLIC_SYNONYM
+        label: "&{CREATE_PUBLIC_SYNONYM}."
+        layout {
+            sequence: 10
+            region: @products_1
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            cssClasses: js-create-rws-rest-ws-synonym
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                  from dual
+                 where :G_IS_OWNING_SCHEMA = 'TRUE'
+                   and not exists (
+                       select 1
+                         from all_synonyms sy
+                        where sy.owner = 'PUBLIC'
+                          and sy.synonym_name = 'RWS_REST_WS'
+                          and sy.table_owner = upper(apex_application_admin.get_parsing_schema(:APP_ID))
+                          and sy.table_name = 'RWS_REST_WS'
+                   )
+                ```
+        }
+    )
+
+    button drop-public-synonym (
+        buttonName: DROP_PUBLIC_SYNONYM
+        label: "&{DROP_PUBLIC_SYNONYM}."
+        layout {
+            sequence: 20
+            region: @products_1
+            slot: copy
+        }
+        appearance {
+            buttonTemplate: @/text
+            cssClasses: js-drop-rws-rest-ws-synonym
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                  from all_synonyms sy
+                 where :G_IS_OWNING_SCHEMA = 'TRUE'
+                   and sy.owner = 'PUBLIC'
+                   and sy.synonym_name = 'RWS_REST_WS'
+                   and sy.table_owner = upper(apex_application_admin.get_parsing_schema(:APP_ID))
+                   and sy.table_name = 'RWS_REST_WS'
+                ```
+        }
+    )
+
+    dynamicAction create-rws-rest-ws-public-synonym (
+        name: Create RWS REST WS Public Synonym
+        execution {
+            sequence: 10
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .js-create-rws-rest-ws-synonym
+        }
+
+        action create-rws-rest-ws-public-synonym (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    begin
+                        rws_rest_ws.create_public_synonym;
+                    end;
+                    ```
+                itemsToSubmit: P0_CURRENT_SCHEMA
+                showProcessing: true
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action refresh-after-create-public-synonym (
+            action: submitPage
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction drop-rws-rest-ws-public-synonym (
+        name: Drop RWS REST WS Public Synonym
+        execution {
+            sequence: 20
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .js-drop-rws-rest-ws-synonym
+        }
+
+        action drop-rws-rest-ws-public-synonym (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    begin
+                        rws_rest_ws.drop_public_synonym;
+                    end;
+                    ```
+                itemsToSubmit: P0_CURRENT_SCHEMA
+                showProcessing: true
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action refresh-after-drop-public-synonym (
+            action: submitPage
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction grant-rws-rest-ws-execute (
+        name: Grant RWS REST WS Execute
+        execution {
+            sequence: 10
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .js-grant-rws-rest-ws
+        }
+
+        action grant-rws-rest-ws-execute (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    declare
+                        l_owner_count           pls_integer;
+                        l_workspace_schema_count pls_integer;
+                        l_grant_count           pls_integer;
+                        l_synonym_count         pls_integer;
+                        l_package_owner         varchar2(128);
+                        l_target_schema         varchar2(128);
+                    begin
+                        l_target_schema := sys.dbms_assert.schema_name(upper(trim(:P1000_TARGET_SCHEMA)));
+                        l_package_owner := sys.dbms_assert.schema_name(upper(trim(:P0_CURRENT_SCHEMA)));
+                    
+                        select count(*)
+                          into l_owner_count
+                          from all_objects
+                         where owner = l_package_owner
+                           and object_name = 'RWS_REST_WS'
+                           and object_type = 'PACKAGE';
+                    
+                        if l_owner_count = 0
+                           or l_package_owner != sys_context('USERENV', 'CURRENT_USER')
+                           or l_target_schema = l_package_owner
+                        then
+                            raise_application_error(-20001, apex_lang.get_message(p_name => 'ADMIN.GRANT_OWNER_REQUIRED'));
+                        end if;
+                    
+                        select count(*)
+                          into l_synonym_count
+                          from all_synonyms
+                         where owner = 'PUBLIC'
+                           and synonym_name = 'RWS_REST_WS'
+                           and table_owner = l_package_owner
+                           and table_name = 'RWS_REST_WS';
+                    
+                        if l_synonym_count = 0
+                        then
+                            raise_application_error(-20004, apex_lang.get_message(p_name => 'ADMIN.CREATE_SYNONYM_BEFORE_GRANT'));
+                        end if;
+                    
+                        select count(*)
+                          into l_workspace_schema_count
+                          from apex_workspace_schemas
+                         where workspace_id = apex_custom_auth.get_security_group_id
+                           and upper(schema) = l_target_schema;
+                    
+                        if l_workspace_schema_count = 0
+                        then
+                            raise_application_error(-20002, apex_lang.get_message(p_name => 'ADMIN.TARGET_SCHEMA_NOT_ASSIGNED'));
+                        end if;
+                    
+                        select count(*)
+                          into l_grant_count
+                          from user_tab_privs_made
+                         where table_name = 'RWS_REST_WS'
+                           and privilege = 'EXECUTE'
+                           and grantee = l_target_schema;
+                    
+                        if l_grant_count > 0
+                        then
+                            raise_application_error(-20003, apex_lang.get_message(p_name => 'ADMIN.TARGET_SCHEMA_ALREADY_HAS_EXECUTE'));
+                        end if;
+                    
+                        execute immediate
+                            'grant execute on ' ||
+                            sys.dbms_assert.enquote_name(l_package_owner, capitalize => true) ||
+                            '.RWS_REST_WS to ' ||
+                            sys.dbms_assert.enquote_name(l_target_schema, capitalize => true);
+                    end;
+                    ```
+                itemsToSubmit: [
+                    P0_CURRENT_SCHEMA
+                    P1000_TARGET_SCHEMA
+                ]
+                showProcessing: true
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action set-grant-target-schema (
+            action: executeJsCode
+            settings {
+                jsCode: apex.item("P1000_TARGET_SCHEMA").setValue(this.triggeringElement.dataset.schema);
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action submit-after-grant (
+            action: submitPage
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction revoke-rws-rest-ws-execute (
+        name: Revoke RWS REST WS Execute
+        execution {
+            sequence: 20
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .js-revoke-rws-rest-ws
+        }
+
+        action revoke-rws-rest-ws-execute (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    declare
+                        l_owner_count           pls_integer;
+                        l_workspace_schema_count pls_integer;
+                        l_grant_count           pls_integer;
+                        l_package_owner         varchar2(128);
+                        l_target_schema         varchar2(128);
+                    begin
+                        l_target_schema := sys.dbms_assert.schema_name(upper(trim(:P1000_TARGET_SCHEMA)));
+                        l_package_owner := sys.dbms_assert.schema_name(upper(trim(:P0_CURRENT_SCHEMA)));
+                    
+                        select count(*)
+                          into l_owner_count
+                          from all_objects
+                         where owner = l_package_owner
+                           and object_name = 'RWS_REST_WS'
+                           and object_type = 'PACKAGE';
+                    
+                        if l_owner_count = 0
+                           or l_package_owner != sys_context('USERENV', 'CURRENT_USER')
+                           or l_target_schema = l_package_owner
+                        then
+                            raise_application_error(-20001, apex_lang.get_message(p_name => 'ADMIN.REVOKE_OWNER_REQUIRED'));
+                        end if;
+                    
+                        select count(*)
+                          into l_workspace_schema_count
+                          from apex_workspace_schemas
+                         where workspace_id = apex_custom_auth.get_security_group_id
+                           and upper(schema) = l_target_schema;
+                    
+                        if l_workspace_schema_count = 0
+                        then
+                            raise_application_error(-20002, apex_lang.get_message(p_name => 'ADMIN.TARGET_SCHEMA_NOT_ASSIGNED'));
+                        end if;
+                    
+                        select count(*)
+                          into l_grant_count
+                          from user_tab_privs_made
+                         where table_name = 'RWS_REST_WS'
+                           and privilege = 'EXECUTE'
+                           and grantee = l_target_schema;
+                    
+                        if l_grant_count = 0
+                        then
+                            raise_application_error(-20003, apex_lang.get_message(p_name => 'ADMIN.TARGET_SCHEMA_NO_DIRECT_EXECUTE'));
+                        end if;
+                    
+                        execute immediate
+                            'revoke execute on ' ||
+                            sys.dbms_assert.enquote_name(l_package_owner, capitalize => true) ||
+                            '.RWS_REST_WS from ' ||
+                            sys.dbms_assert.enquote_name(l_target_schema, capitalize => true);
+                    end;
+                    ```
+                itemsToSubmit: [
+                    P0_CURRENT_SCHEMA
+                    P1000_TARGET_SCHEMA
+                ]
+                showProcessing: true
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action set-revoke-target-schema (
+            action: executeJsCode
+            settings {
+                jsCode: apex.item("P1000_TARGET_SCHEMA").setValue(this.triggeringElement.dataset.schema);
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action submit-after-revoke (
+            action: submitPage
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

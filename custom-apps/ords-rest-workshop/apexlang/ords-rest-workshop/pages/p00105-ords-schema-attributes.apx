@@ -1,0 +1,895 @@
+page 105 (
+    name: ORDS Schema Attributes
+    alias: ORDS-SCHEMA-ATTRIBUTES
+    title: "&{ORDS_SCHEMA_ATTRIBUTES}."
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    help {
+        helpText: "&{HELP_TEXT_11}!RAW."
+    }
+
+    region actions (
+        name: ACTIONS
+        title: "&{ACTIONS}."
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region enable-schema (
+        name: Enable Schema
+        title: "&{ENABLE_SCHEMA}."
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P105_AUTH_NAME (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @enable-schema
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Required Role Name: oracle.dbtools.role.autorest.&P0_CURRENT_SCHEMA.
+        }
+    )
+
+    pageItem P105_AUTH_REQUIRED (
+        type: switch
+        label {
+            label: "&{AUTHORIZATION_REQUIRED_FOR_METADATA_ACCESS}."
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @enable-schema
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+        help {
+            helpText: "&{HELP_TEXT_34}."
+        }
+    )
+
+    pageItem P105_DEFAULT_SCHEMA_WARNING (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @enable-schema
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: staticValue
+            staticValue: You are editing the alias for the workspace's default schema. This changes the ORDS schema alias only. The workspace Path Prefix is managed separately by an APEX instance administrator.
+        }
+        serverSideCondition {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                if :P0_CURRENT_SCHEMA = APEX_UTIL.GET_DEFAULT_SCHEMA then 
+                   return true;
+                else
+                   return false;
+                end if;
+                ```
+        }
+    )
+
+    pageItem P105_ENABLE_REST_ACCESS (
+        type: switch
+        label {
+            label: "&{ENABLE_RESTFUL_ACCESS}."
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @enable-schema
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        help {
+            helpText: "&{HELP_TEXT_31}."
+        }
+    )
+
+    pageItem P105_INSTALL_SAMPLE_SERVICE (
+        type: switch
+        label {
+            label: "&{INSTALL_SAMPLE_SERVICE}."
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @enable-schema
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        serverSideCondition {
+            type: noRowsReturned
+            sqlQuery:
+                ```sql
+                select 'X'
+                  from APEX_COLLECTIONS
+                 where collection_name = 'ORDS_SCHEMAS'
+                   and c001 = :P0_CURRENT_SCHEMA
+                ```
+        }
+        help {
+            helpText: "&{HELP_TEXT_33}."
+        }
+    )
+
+    pageItem P105_SCHEMA_ALIAS (
+        type: textField
+        label {
+            label: "&{SCHEMA_ALIAS}."
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @enable-schema
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            maxLength: 266
+        }
+        default {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                DECLARE
+                    l_alias_default  VARCHAR2(255) := null;
+                    l_workspace_id   NUMBER;
+                BEGIN
+                    -- IF and only IF we are working with the default schema 
+                    IF UPPER(:P0_CURRENT_SCHEMA) = UPPER(APEX_UTIL.GET_DEFAULT_SCHEMA) THEN
+                        l_workspace_id := APEX_CUSTOM_AUTH.GET_SECURITY_GROUP_ID;
+                        -- get the current value of he path_prefix 
+                        SELECT LOWER(path_prefix)
+                          INTO l_alias_default
+                          FROM APEX_WORKSPACES
+                         WHERE workspace_id = l_workspace_id;
+                    END IF;
+                    -- If the value is still null then either this is not the default schema or the PATH_PREFIX is not set.
+                    -- Set the default to the lower case schema name.
+                    RETURN COALESCE(l_alias_default, LOWER(:P0_CURRENT_SCHEMA));
+                END;
+                ```
+        }
+        help {
+            helpText: "&{HELP_TEXT_32}!RAW."
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: "&{CANCEL}."
+        layout {
+            sequence: 10
+            region: @actions
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button enable-schema (
+        buttonName: ENABLE_SCHEMA
+        label: "&{SAVE_SCHEMA_ATTRIBUTES}."
+        layout {
+            sequence: 10
+            region: @actions
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction close (
+        name: Close
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-close (
+            action: closeDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction hide-show-auth-name (
+        name: "Hide/Show Auth Name "
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P105_AUTH_REQUIRED
+        }
+        clientSideCondition {
+            type: item=value
+            item: P105_AUTH_REQUIRED
+            value: Y
+        }
+
+        action native-hide (
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P105_AUTH_NAME
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action native-show (
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P105_AUTH_NAME
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction tolowercase (
+        name: toLowerCase
+        execution {
+            sequence: 30
+        }
+        when {
+            event: keyup
+            selectionType: items
+            items: P105_SCHEMA_ALIAS
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: $x('P105_SCHEMA_ALIAS').value = $v('P105_SCHEMA_ALIAS').toLowerCase();
+            }
+            affectedElements {
+                selectionType: items
+                items: P105_SCHEMA_ALIAS
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    validation check-for-ascii-alphanumeric (
+        name: Check for ASCII Alphanumeric
+        execution {
+            sequence: 20
+        }
+        validation {
+            type: itemIsAlphanumeric
+            item: P105_SCHEMA_ALIAS
+        }
+        error {
+            errorMessage: "&{SCHEMA.ALIAS_ALLOWED_CHARACTERS label=#LABEL#}."
+        }
+        serverSideCondition {
+            whenButtonPressed: @enable-schema
+        }
+    )
+
+    validation check-for-unique-path-prefix (
+        name: Check for Unique Path Prefix
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                BEGIN 
+                -- Only run this check if this is the default schema
+                if :P0_CURRENT_SCHEMA = APEX_UTIL.GET_DEFAULT_SCHEMA then 
+                    -- First check to see if there is an APEX PATH_PREFIX that already exists.
+                    for c1 in (select 1
+                                 from apex_workspaces
+                                where path_prefix = upper(:P105_SCHEMA_ALIAS)
+                                 and workspace_id <> APEX_CUSTOM_AUTH.GET_SECURITY_GROUP_ID) loop
+                       return APEX_LANG.GET_MESSAGE(p_name => 'SCHEMA.PATH_PREFIX_ALREADY_USED');
+                    end loop;
+                end if;
+                
+                return null;
+                
+                end;
+                ```
+        }
+        serverSideCondition {
+            whenButtonPressed: @enable-schema
+        }
+    )
+
+    process enable-schema (
+        name: Enable Schema
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin 
+                    rws_rest_ws.enable_schema (
+                        p_schema             => :P0_CURRENT_SCHEMA, 
+                        p_enable_access      => case when :P105_ENABLE_REST_ACCESS = 'Y' then true else false end, 
+                        p_schema_alias       => lower(:P105_SCHEMA_ALIAS), 
+                        p_auth_required      => case when :P105_AUTH_REQUIRED = 'Y' then true else false end,
+                        -- PATH_PREFIX is a workspace-level APEX setting and
+                        -- requires APEX_ADMINISTRATOR_ROLE. Keep this app
+                        -- operation scoped to the ORDS schema configuration.
+                        p_upd_ws_path_prefix => false );
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: "&{SCHEMA.ENABLED}."
+        }
+        error {
+            errorMessage: "&{SCHEMA.ENABLE_FAILED error_details=#SQLERRM#}."
+        }
+        advanced {
+            executionMappingIdentifier: 14820271605919623
+        }
+        serverSideCondition {
+            whenButtonPressed: @enable-schema
+        }
+    )
+
+    process fetch-rows-for-ords-schemas-collection (
+        name: Fetch Rows for ORDS_SCHEMAS collection
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                BEGIN 
+                    for c in (select c003 schema_alias, 
+                                     c004 status, 
+                                     c005 auto_rest_auth
+                                from apex_collections 
+                               where collection_name = 'ORDS_SCHEMAS'
+                                 and c001 = :P0_CURRENT_SCHEMA)
+                    LOOP
+                    if c.status = 'ENABLED' then 
+                        :P105_ENABLE_REST_ACCESS := 'Y';
+                    else 
+                        :P105_ENABLE_REST_ACCESS := 'N';
+                    end if;
+                    --
+                    :P105_SCHEMA_ALIAS := lower(nvl(c.schema_alias, :P0_CURRENT_SCHEMA));
+                    --
+                    if c.auto_rest_auth = 'ENABLED' then 
+                        :P105_AUTH_REQUIRED := 'Y';
+                    else
+                        :P105_AUTH_REQUIRED := 'N';
+                    end if;
+                    
+                    END LOOP;
+                END;
+                   
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeRegions
+        }
+        advanced {
+            executionMappingIdentifier: 14818907504919610
+        }
+    )
+
+    process install-sample-service (
+        name: Install Sample Service
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                DECLARE 
+                   l_exec_return        varchar2(32767);
+                   l_fnd                boolean := FALSE;
+                   l_owner              varchar2(255) := v('P0_CURRENT_SCHEMA');
+                   l_service_definition varchar2(32767) :=
+                q'!
+                BEGIN
+                  ORDS.DEFINE_MODULE(
+                      p_module_name    => 'oracle.example.hr',
+                      p_base_path      => '/hr/',
+                      p_items_per_page => 25,
+                      p_status         => 'PUBLISHED',
+                      p_comments       => NULL);
+                
+                  ORDS.DEFINE_TEMPLATE(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'empsec/:empname',
+                      p_priority       => 0,
+                      p_etag_type      => 'HASH',
+                      p_etag_query     => NULL,
+                      p_comments       => NULL);
+                
+                  ORDS.DEFINE_HANDLER(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'empsec/:empname',
+                      p_method         => 'GET',
+                      p_source_type    => 'json/collection',
+                      p_items_per_page => 25,
+                      p_mimes_allowed  => '',
+                      p_comments       => NULL,
+                      p_source         => 
+                'select empno, ename, deptno, job from emp 
+                	where ((select job from emp where ename = :empname) IN (''PRESIDENT'', ''MANAGER'')) 
+                    OR  
+                    (deptno = (select deptno from emp where ename = :empname)) 
+                order by deptno, ename
+                ');
+                
+                  ORDS.DEFINE_TEMPLATE(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'empsecformat/:empname',
+                      p_priority       => 0,
+                      p_etag_type      => 'HASH',
+                      p_etag_query     => NULL,
+                      p_comments       => NULL);
+                
+                  ORDS.DEFINE_HANDLER(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'empsecformat/:empname',
+                      p_method         => 'GET',
+                      p_source_type    => 'plsql/block',
+                      p_items_per_page => 25,
+                      p_mimes_allowed  => '',
+                      p_comments       => NULL,
+                      p_source         => 
+                'DECLARE
+                  prevdeptno     number;
+                  total_rows     number;
+                  deptloc        varchar2(20);
+                  deptname       varchar2(20);
+                  
+                  CURSOR         getemps is select * from emp 
+                                             start with ename = :empname
+                                           connect by prior empno = mgr
+                                             order siblings by deptno, ename;
+                BEGIN
+                  sys.htp.htmlopen;
+                  sys.htp.headopen;
+                  sys.htp.title(''Hierarchical Department Report for Employee ''||wwv_flow_escape.html(:empname));
+                  sys.htp.headclose;
+                  sys.htp.bodyopen;
+                 
+                  for l_employee in getemps 
+                  loop
+                      if l_employee.deptno != prevdeptno or prevdeptno is null then
+                          select dname, loc 
+                            into deptname, deptloc 
+                            from dept 
+                           where deptno = l_employee.deptno;
+                           
+                          if prevdeptno is not null then
+                              sys.htp.print(''</ul>'');
+                          end if;
+                
+                          sys.htp.print(''Department '' || wwv_flow_escape.html(deptname) || '' located in '' || wwv_flow_escape.html(deptloc) || ''<p/>'');
+                          sys.htp.print(''<ul>'');
+                      end if;
+                
+                      sys.htp.print(''<li>'' || wwv_flow_escape.html(l_employee.ename) || '', ''  || wwv_flow_escape.html(l_employee.empno) || '', '' || 
+                                        wwv_flow_escape.html(l_employee.job) || '', '' || wwv_flow_escape.html(l_employee.sal) || ''</li>'');
+                
+                      prevdeptno := l_employee.deptno;
+                      total_rows := getemps%ROWCOUNT;
+                      
+                  end loop;
+                
+                  if total_rows > 0 then
+                      sys.htp.print(''</ul>'');
+                  end if;
+                
+                  sys.htp.bodyclose;
+                  sys.htp.htmlclose;
+                END;');
+                
+                  ORDS.DEFINE_TEMPLATE(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'employees/',
+                      p_priority       => 0,
+                      p_etag_type      => 'HASH',
+                      p_etag_query     => NULL,
+                      p_comments       => NULL);
+                
+                  ORDS.DEFINE_HANDLER(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'employees/',
+                      p_method         => 'GET',
+                      p_source_type    => 'json/collection',
+                      p_items_per_page => 25,
+                      p_mimes_allowed  => '',
+                      p_comments       => NULL,
+                      p_source         => 
+                'select empno "$uri", rn, empno, ename, job, hiredate, mgr, sal, comm, deptno
+                  from (
+                       select emp.*
+                            , row_number() over (order by empno) rn
+                         from emp
+                       ) tmp');
+                
+                  ORDS.DEFINE_TEMPLATE(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'version/',
+                      p_priority       => 0,
+                      p_etag_type      => 'HASH',
+                      p_etag_query     => NULL,
+                      p_comments       => NULL);
+                
+                  ORDS.DEFINE_HANDLER(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'version/',
+                      p_method         => 'GET',
+                      p_source_type    => 'plsql/block',
+                      p_items_per_page => 25,
+                      p_mimes_allowed  => '',
+                      p_comments       => NULL,
+                      p_source         => 
+                'begin 
+                 sys.htp.p(''{"version": "23.1"}'');
+                end;');
+                
+                  ORDS.DEFINE_TEMPLATE(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'employees/:id',
+                      p_priority       => 0,
+                      p_etag_type      => 'HASH',
+                      p_etag_query     => NULL,
+                      p_comments       => NULL);
+                
+                  ORDS.DEFINE_HANDLER(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'employees/:id',
+                      p_method         => 'GET',
+                      p_source_type    => 'json/item',
+                      p_items_per_page => 25,
+                      p_mimes_allowed  => '',
+                      p_comments       => NULL,
+                      p_source         => 
+                'select * from emp
+                where empno = :id');
+                
+                  ORDS.DEFINE_HANDLER(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'employees/:id',
+                      p_method         => 'PUT',
+                      p_source_type    => 'plsql/block',
+                      p_items_per_page => 25,
+                      p_mimes_allowed  => '',
+                      p_comments       => NULL,
+                      p_source         => 
+                'begin
+                    update emp set ename = :ename, job = :job, hiredate = :hiredate, mgr = :mgr, sal = :sal, comm = :comm, deptno = :deptno
+                    where empno = :id;
+                    :status := 200;
+                    :location := :id;
+                exception
+                    when others then
+                        :status := 400;
+                        sys.htp.p( sys.htf.escape_sc(sqlerrm) );
+                end;');
+                
+                  ORDS.DEFINE_PARAMETER(
+                      p_module_name        => 'oracle.example.hr',
+                      p_pattern            => 'employees/:id',
+                      p_method             => 'PUT',
+                      p_name               => 'X-APEX-FORWARD',
+                      p_bind_variable_name => 'location',
+                      p_source_type        => 'HEADER',
+                      p_param_type         => 'STRING',
+                      p_access_method      => 'OUT',
+                      p_comments           => NULL);
+                
+                  ORDS.DEFINE_PARAMETER(
+                      p_module_name        => 'oracle.example.hr',
+                      p_pattern            => 'employees/:id',
+                      p_method             => 'PUT',
+                      p_name               => 'ID',
+                      p_bind_variable_name => 'id',
+                      p_source_type        => 'HEADER',
+                      p_param_type         => 'STRING',
+                      p_access_method      => 'IN',
+                      p_comments           => NULL);
+                
+                  ORDS.DEFINE_PARAMETER(
+                      p_module_name        => 'oracle.example.hr',
+                      p_pattern            => 'employees/:id',
+                      p_method             => 'PUT',
+                      p_name               => 'X-APEX-STATUS-CODE',
+                      p_bind_variable_name => 'status',
+                      p_source_type        => 'HEADER',
+                      p_param_type         => 'INT',
+                      p_access_method      => 'OUT',
+                      p_comments           => NULL);
+                
+                  ORDS.DEFINE_TEMPLATE(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'empinfo/',
+                      p_priority       => 0,
+                      p_etag_type      => 'HASH',
+                      p_etag_query     => NULL,
+                      p_comments       => NULL);
+                
+                  ORDS.DEFINE_HANDLER(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'empinfo/',
+                      p_method         => 'GET',
+                      p_source_type    => 'json/collection',
+                      p_items_per_page => 25,
+                      p_mimes_allowed  => '',
+                      p_comments       => NULL,
+                      p_source         => 
+                'select * from emp');
+                
+                  ORDS.DEFINE_TEMPLATE(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'emp_post_example/',
+                      p_priority       => 0,
+                      p_etag_type      => 'HASH',
+                      p_etag_query     => NULL,
+                      p_comments       => NULL);
+                
+                  ORDS.DEFINE_HANDLER(
+                      p_module_name    => 'oracle.example.hr',
+                      p_pattern        => 'emp_post_example/',
+                      p_method         => 'POST',
+                      p_source_type    => 'plsql/block',
+                      p_mimes_allowed  => '',
+                      p_comments       => NULL,
+                      p_source         => 
+                'DECLARE
+                 new_id integer;
+                 current_date date;
+                BEGIN
+                    select sysdate into current_date from dual;
+                    insert into emp 
+                     (empno, ename, job, mgr, hiredate, sal, comm, deptno)
+                    VALUES
+                     (null, :ename, :ejob, :mgr, current_date, :sal, :comm, :deptno)
+                    returning empno into new_id;
+                    :status_code := 201;
+                    :forward_location := ''../employees/''||new_id;
+                exception
+                  WHEN VALUE_ERROR
+                        THEN
+                            :errmsg := ''SALARY must be a number.'';
+                            :status_code := 400;
+                 when others then 
+                	:status_code := 400;
+                	:errmsg := sqlerrm;
+                end;');
+                
+                  ORDS.DEFINE_PARAMETER(
+                      p_module_name        => 'oracle.example.hr',
+                      p_pattern            => 'emp_post_example/',
+                      p_method             => 'POST',
+                      p_name               => 'ErrorMessage',
+                      p_bind_variable_name => 'errmsg',
+                      p_source_type        => 'RESPONSE',
+                      p_param_type         => 'STRING',
+                      p_access_method      => 'OUT',
+                      p_comments           => NULL);
+                
+                  ORDS.DEFINE_PARAMETER(
+                      p_module_name        => 'oracle.example.hr',
+                      p_pattern            => 'emp_post_example/',
+                      p_method             => 'POST',
+                      p_name               => 'EmpName',
+                      p_bind_variable_name => 'ename',
+                      p_source_type        => 'HEADER',
+                      p_param_type         => 'STRING',
+                      p_access_method      => 'IN',
+                      p_comments           => NULL);
+                
+                  ORDS.DEFINE_PARAMETER(
+                      p_module_name        => 'oracle.example.hr',
+                      p_pattern            => 'emp_post_example/',
+                      p_method             => 'POST',
+                      p_name               => 'EmpJob',
+                      p_bind_variable_name => 'ejob',
+                      p_source_type        => 'HEADER',
+                      p_param_type         => 'STRING',
+                      p_access_method      => 'IN',
+                      p_comments           => NULL);
+                
+                  ORDS.DEFINE_PARAMETER(
+                      p_module_name        => 'oracle.example.hr',
+                      p_pattern            => 'emp_post_example/',
+                      p_method             => 'POST',
+                      p_name               => 'EmpMgr',
+                      p_bind_variable_name => 'mgr',
+                      p_source_type        => 'HEADER',
+                      p_param_type         => 'INT',
+                      p_access_method      => 'IN',
+                      p_comments           => NULL);
+                
+                  ORDS.DEFINE_PARAMETER(
+                      p_module_name        => 'oracle.example.hr',
+                      p_pattern            => 'emp_post_example/',
+                      p_method             => 'POST',
+                      p_name               => 'EmpSal',
+                      p_bind_variable_name => 'sal',
+                      p_source_type        => 'HEADER',
+                      p_param_type         => 'INT',
+                      p_access_method      => 'IN',
+                      p_comments           => NULL);
+                
+                  ORDS.DEFINE_PARAMETER(
+                      p_module_name        => 'oracle.example.hr',
+                      p_pattern            => 'emp_post_example/',
+                      p_method             => 'POST',
+                      p_name               => 'EmpComm',
+                      p_bind_variable_name => 'comm',
+                      p_source_type        => 'HEADER',
+                      p_param_type         => 'INT',
+                      p_access_method      => 'IN',
+                      p_comments           => NULL);
+                
+                  ORDS.DEFINE_PARAMETER(
+                      p_module_name        => 'oracle.example.hr',
+                      p_pattern            => 'emp_post_example/',
+                      p_method             => 'POST',
+                      p_name               => 'EmpDept',
+                      p_bind_variable_name => 'deptno',
+                      p_source_type        => 'HEADER',
+                      p_param_type         => 'INT',
+                      p_access_method      => 'IN',
+                      p_comments           => NULL);
+                
+                COMMIT;
+                
+                END;
+                !';
+                
+                BEGIN
+                    -- Install EMP & DEPT Tables if none exist
+                    for c2 in (select null
+                                 from sys.all_tables
+                                where owner = l_owner
+                                  and table_name in ('EMP','DEPT') ) loop
+                        l_fnd := true;
+                        exit;
+                    end loop;
+                
+                    if l_fnd then
+                        -- Remove existing tables, to ensure examples work with clean seed data 
+                        rws_rest_ws.remove_demo_tables( p_schema => :P0_CURRENT_SCHEMA);
+                    end if;
+                    rws_rest_ws.install_demo_tables( p_schema => :P0_CURRENT_SCHEMA);
+                    --
+                    l_exec_return := apex_plugin_util.get_plsql_function_result (
+                    p_plsql_function => l_service_definition );
+                END;
+                
+                
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 14820375049919624
+        }
+        serverSideCondition {
+            type: item=value
+            item: P105_INSTALL_SAMPLE_SERVICE
+            value: Y
+        }
+    )
+
+    branch (
+        name: Page 100
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 100
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

@@ -1,0 +1,34 @@
+installScript rws_rest_ws.pkb (
+    execution {
+        sequence: 20
+    }
+    script {
+        type: packageBody
+        contentFile: rws-rest-ws-pkb.sql
+    }
+
+    databaseObject (
+        owner: REST_WORKSHOP
+        type: package
+        name: RWS_REST_WS
+    )
+
+)
+
+installScript rws_rest_ws.pks (
+    execution {
+        sequence: 10
+    }
+    script {
+        type: packageSpec
+        contentFile: rws-rest-ws-pks.sql
+    }
+
+    databaseObject (
+        owner: REST_WORKSHOP
+        type: package
+        name: RWS_REST_WS
+    )
+
+)
+

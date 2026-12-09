@@ -1,0 +1,75 @@
+page 2 (
+    name: Page Help
+    alias: PAGE-HELP
+    title: "&{PAGE_HELP_1}."
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
+        resizable: false
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    help {
+        helpText: "&{HELP_TEXT_8}!RAW."
+    }
+
+    region contextual-help (
+        name: Contextual Help
+        title: "&{CONTEXTUAL_HELP}."
+        type: dynamicContent
+        source {
+            plsqlFunctionBody:
+                ```plsql
+                if not regexp_like(:P2_SOURCE_PAGE_ID, '^[0-9]+$') then
+                    return APEX_LANG.GET_MESSAGE(p_name => 'HELP.PAGE_NOT_AVAILABLE');
+                end if;
+                
+                for l_page in (
+                    select help_text
+                      from apex_application_pages
+                     where application_id = :APP_ID
+                       and page_id = :P2_SOURCE_PAGE_ID
+                ) loop
+                    if l_page.help_text is null then
+                        return APEX_LANG.GET_MESSAGE(p_name => 'HELP.NO_HELP_FOR_PAGE');
+                    else
+                        return apex_application.do_substitutions(l_page.help_text);
+                    end if;
+                end loop;
+                
+                return APEX_LANG.GET_MESSAGE(p_name => 'HELP.PAGE_NOT_AVAILABLE');
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    pageItem P2_SOURCE_PAGE_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @contextual-help
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+)
+

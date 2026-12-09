@@ -1,0 +1,55 @@
+appItem ACTIVE_NODE (
+    security {
+        sessionStateProtection: unrestricted
+        escapeSpecialChars: false
+    }
+)
+
+appItem G_APEX_PATH (
+)
+
+appItem G_CURRENT_SCHEMA (
+    security {
+        sessionStateProtection: unrestricted
+    }
+)
+
+appItem G_IS_OWNING_SCHEMA (
+    comments {
+        comments: "Tells whether or not the currently selected schema OWNS the RWS_REST_WS package. "
+    }
+)
+
+appItem G_ORDS_PAGES (
+    security {
+        escapeSpecialChars: false
+    }
+)
+
+appItem G_RWS_EXECUTE_SCHEMAS (
+    security {
+        sessionStateProtection: unrestricted
+    }
+)
+
+appItem G_SCHEMA_ALIAS (
+    security {
+        escapeSpecialChars: false
+    }
+)
+
+appItem G_SCHEMA_HAS_EXECUTE (
+)
+
+appItem G_SCHEMA_IS_ORDS_ENABLED (
+)
+
+appItem MIN_ORDS_VERSION (
+    security {
+        escapeSpecialChars: false
+    }
+)
+
+appItem REPO_ORDS_VERSION (
+)
+

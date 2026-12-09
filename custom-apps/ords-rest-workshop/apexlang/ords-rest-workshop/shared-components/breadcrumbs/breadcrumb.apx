@@ -1,0 +1,243 @@
+breadcrumb breadcrumb (
+    name: Breadcrumb
+
+    entry administration (
+        name: "&{ADMINISTRATION}."
+        pageNumber: 1000
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1000
+            }
+        }
+    )
+
+    entry autorest-enable-object (
+        name: "&{AUTOREST_ENABLE_OBJECT}."
+        pageNumber: 194
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @enabled-objects
+        }
+        link {
+            target: {
+                page: 194
+            }
+        }
+    )
+
+    entry edit-enabled-object-definition (
+        name: "&{EDIT_ENABLED_OBJECT_DEFINITION}."
+        pageNumber: 195
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @enabled-objects
+        }
+        link {
+            target: {
+                page: 195
+            }
+        }
+    )
+
+    entry enabled-objects (
+        name: "&{ENABLED_OBJECTS}."
+        pageNumber: 190
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 190
+            }
+        }
+    )
+
+    entry export-ords-restful-services (
+        name: "&{EXPORT_ORDS_RESTFUL_SERVICES}."
+        pageNumber: 108
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @ords-restful-services
+        }
+        link {
+            target: {
+                page: 108
+            }
+        }
+    )
+
+    entry home (
+        name: "&{HOME}."
+        pageNumber: 1
+        execution {
+            sequence: 1
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+    )
+
+    entry import-ords-restful-services (
+        name: "&{IMPORT_ORDS_RESTFUL_SERVICES}."
+        pageNumber: 109
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @ords-restful-services
+        }
+        link {
+            target: {
+                page: 109
+            }
+        }
+    )
+
+    entry module-definition (
+        name: "&{MODULE_DEFINITION}."
+        pageNumber: 120
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @modules
+        }
+        link {
+            target: {
+                page: 120
+            }
+        }
+    )
+
+    entry modules (
+        name: "&{MODULES}."
+        pageNumber: 110
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @ords-restful-services
+        }
+        link {
+            target: {
+                page: 110
+            }
+        }
+    )
+
+    entry ords-restful-services (
+        name: "&{ORDS_RESTFUL_SERVICES}."
+        pageNumber: 100
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 100
+            }
+        }
+    )
+
+    entry privilege-definition (
+        name: "&{PRIVILEGE_DEFINITION}."
+        pageNumber: 160
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @privileges
+        }
+        link {
+            target: {
+                page: 160
+            }
+        }
+    )
+
+    entry privileges (
+        name: "&{PRIVILEGES}."
+        pageNumber: 150
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 150
+            }
+        }
+    )
+
+    entry resource-handler (
+        name: "&{RESOURCE_HANDLER}."
+        pageNumber: 140
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @resource-template
+        }
+        link {
+            target: {
+                page: 140
+            }
+        }
+    )
+
+    entry resource-template (
+        name: "&{RESOURCE_TEMPLATE}."
+        pageNumber: 130
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @module-definition
+        }
+        link {
+            target: {
+                page: 130
+            }
+        }
+    )
+
+    entry role-definition (
+        name: "&{ROLE_DEFINITION}."
+        pageNumber: 180
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @roles
+        }
+        link {
+            target: {
+                page: 180
+            }
+        }
+    )
+
+    entry roles (
+        name: "&{ROLES}."
+        pageNumber: 170
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 170
+            }
+        }
+    )
+
+)
+

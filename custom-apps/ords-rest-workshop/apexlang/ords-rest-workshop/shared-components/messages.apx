@@ -1,0 +1,3639 @@
+textMessage 1_DAY (
+    message {
+        text: 1 Day
+        language: en
+    }
+)
+
+textMessage 1_HOUR (
+    message {
+        text: 1 Hour
+        language: en
+    }
+)
+
+textMessage 1_MONTH (
+    message {
+        text: 1 Month
+        language: en
+    }
+)
+
+textMessage 1_WEEK (
+    message {
+        text: 1 Week
+        language: en
+    }
+)
+
+textMessage 1_YEAR (
+    message {
+        text: 1 Year
+        language: en
+    }
+)
+
+textMessage 30_MINUTES (
+    message {
+        text: 30 Minutes
+        language: en
+    }
+)
+
+textMessage 6_MONTHS (
+    message {
+        text: 6 Months
+        language: en
+    }
+)
+
+textMessage 999_YEARS (
+    message {
+        text: 999 Years
+        language: en
+    }
+)
+
+textMessage ACCESS_METHOD (
+    message {
+        text: Access Method
+        language: en
+    }
+)
+
+textMessage ACTIONS (
+    message {
+        text: ACTIONS
+        language: en
+    }
+)
+
+textMessage ACTIONS_1 (
+    message {
+        text: Actions
+        language: en
+    }
+)
+
+textMessage ADD_MODULE (
+    message {
+        text: Add Module
+        language: en
+    }
+)
+
+textMessage ADD_OBJECT (
+    message {
+        text: Add Object
+        language: en
+    }
+)
+
+textMessage ADD_PRIVILEGE (
+    message {
+        text: Add Privilege
+        language: en
+    }
+)
+
+textMessage ADD_ROLE (
+    message {
+        text: Add Role
+        language: en
+    }
+)
+
+textMessage ADMIN.CREATE_SYNONYM_BEFORE_GRANT (
+    message {
+        text: Create the RWS_REST_WS public synonym before granting EXECUTE.
+        language: en
+    }
+)
+
+textMessage ADMIN.GRANT_OWNER_REQUIRED (
+    message {
+        text: Only the package owner can grant access to another workspace schema.
+        language: en
+    }
+)
+
+textMessage ADMIN.REVOKE_OWNER_REQUIRED (
+    message {
+        text: Only the package owner can revoke access from another workspace schema.
+        language: en
+    }
+)
+
+textMessage ADMIN.TARGET_SCHEMA_ALREADY_HAS_EXECUTE (
+    message {
+        text: The target schema already has EXECUTE privilege.
+        language: en
+    }
+)
+
+textMessage ADMIN.TARGET_SCHEMA_NOT_ASSIGNED (
+    message {
+        text: The target schema is not assigned to this workspace.
+        language: en
+    }
+)
+
+textMessage ADMIN.TARGET_SCHEMA_NO_DIRECT_EXECUTE (
+    message {
+        text: The target schema does not have a direct EXECUTE grant.
+        language: en
+    }
+)
+
+textMessage ADMINISTRATION (
+    message {
+        text: Administration
+        language: en
+    }
+)
+
+textMessage ALIAS (
+    message {
+        text: Alias
+        language: en
+    }
+)
+
+textMessage ALIASED (
+    message {
+        text: Aliased
+        language: en
+    }
+)
+
+textMessage ALIASED_YN (
+    message {
+        text: Aliased Yn
+        language: en
+    }
+)
+
+textMessage APP.ORDS_VERSION_TOO_OLD (
+    message {
+        text: ORDS REST Workshop requires ORDS %minimum_version or later. Found ORDS %installed_version.
+        language: en
+    }
+)
+
+textMessage APP.SCHEMA_ALIAS_LOOKUP_FAILED (
+    message {
+        text: Unable to retrieve Schema Alias for currently selected schema.
+        language: en
+    }
+)
+
+textMessage APPLICATION_HELP (
+    message {
+        text: Application help
+        language: en
+    }
+)
+
+textMessage APPLICATION_OVERVIEW (
+    message {
+        text: Application Overview
+        language: en
+    }
+)
+
+textMessage APPLY_CHANGES (
+    message {
+        text: Apply Changes
+        language: en
+    }
+)
+
+textMessage ARABIC_ISO88596 (
+    message {
+        text: Arabic ISO-8859-6
+        language: en
+    }
+)
+
+textMessage ARABIC_WINDOWS_1256 (
+    message {
+        text: Arabic Windows 1256
+        language: en
+    }
+)
+
+textMessage ATTRIBUTES (
+    message {
+        text: Are you sure you want to revoke Pre-Authenticated Request?
+        language: en
+    }
+)
+
+textMessage AUTH.ADMIN_REQUIRED (
+    message {
+        text: Insufficient privileges, user is not an Administrator
+        language: en
+    }
+)
+
+textMessage AUTHORIZATION_REQUIRED (
+    message {
+        text: Authorization Required
+        language: en
+    }
+)
+
+textMessage AUTHORIZATION_REQUIRED_FOR_METADATA_ACCESS (
+    message {
+        text: Authorization Required for Metadata Access
+        language: en
+    }
+)
+
+textMessage AUTHORIZATION_ROLE (
+    message {
+        text: Authorization Role
+        language: en
+    }
+)
+
+textMessage AUTOREST.ALIAS_ALLOWED_CHARACTERS (
+    message {
+        text: Object Alias can only contain alphanumeric ASCII characters
+        language: en
+    }
+)
+
+textMessage AUTOREST.LABEL_REQUIRED (
+    message {
+        text: %label cannot be NULL
+        language: en
+    }
+)
+
+textMessage AUTOREST.LABEL_UNIQUE (
+    message {
+        text: %label must be unique
+        language: en
+    }
+)
+
+textMessage AUTOREST_DEFINITION_CREATED (
+    message {
+        text: AutoREST Definition Created
+        language: en
+    }
+)
+
+textMessage AUTOREST_DEFINITION_DELETED (
+    message {
+        text: AutoREST Definition Deleted.
+        language: en
+    }
+)
+
+textMessage AUTOREST_ENABLE_OBJECT (
+    message {
+        text: AutoREST Enable Object
+        language: en
+    }
+)
+
+textMessage AUTOREST_OBJECT_HELP (
+    message {
+        text: AutoREST Object Help
+        language: en
+    }
+)
+
+textMessage AUTO_REST_AUTH (
+    message {
+        text: Auto Rest Auth
+        language: en
+    }
+)
+
+textMessage BASE_PATH (
+    message {
+        text: Base Path
+        language: en
+    }
+)
+
+textMessage BIND_VARIABLE (
+    message {
+        text: Bind Variable
+        language: en
+    }
+)
+
+textMessage BREADCRUMB (
+    message {
+        text: Breadcrumb
+        language: en
+    }
+)
+
+textMessage BUTTONS (
+    message {
+        text: "{{BUTTONS}}"
+        language: en
+    }
+)
+
+textMessage BUTTON_BAR (
+    message {
+        text: Button Bar
+        language: en
+    }
+)
+
+textMessage CANCEL (
+    message {
+        text: Cancel
+        language: en
+    }
+)
+
+textMessage CHINESE_BIG5 (
+    message {
+        text: Chinese Big5
+        language: en
+    }
+)
+
+textMessage CHINESE_GBK (
+    message {
+        text: Chinese GBK
+        language: en
+    }
+)
+
+textMessage CLOSE (
+    message {
+        text: Close
+        language: en
+    }
+)
+
+textMessage COLLAPSE_SELECTED (
+    message {
+        text: Collapse Selected
+        language: en
+    }
+)
+
+textMessage COLLAPSE_TREE (
+    message {
+        text: Collapse Tree
+        language: en
+    }
+)
+
+textMessage COMMENTS (
+    message {
+        text: Comments
+        language: en
+    }
+)
+
+textMessage COMMENT_TEXT_FOR_THE_PARAMETER (
+    message {
+        text: Comment text for the parameter.
+        language: en
+    }
+)
+
+textMessage COMMMENTS (
+    message {
+        text: Commments
+        language: en
+    }
+)
+
+textMessage CONFIGURE (
+    message {
+        text: Configure
+        language: en
+    }
+)
+
+textMessage CONTEXTUAL_HELP (
+    message {
+        text: Contextual Help
+        language: en
+    }
+)
+
+textMessage CREATE (
+    message {
+        text: Create
+        language: en
+    }
+)
+
+textMessage CREATED_BY (
+    message {
+        text: Created By
+        language: en
+    }
+)
+
+textMessage CREATED_ON (
+    message {
+        text: Created On
+        language: en
+    }
+)
+
+textMessage CREATE_AUTOREST_OBJECT (
+    message {
+        text: Create AutoREST Object
+        language: en
+    }
+)
+
+textMessage CREATE_HANDLER (
+    message {
+        text: Create Handler
+        language: en
+    }
+)
+
+textMessage CREATE_MODULE (
+    message {
+        text: Create Module
+        language: en
+    }
+)
+
+textMessage CREATE_PAR (
+    message {
+        text: Create PAR
+        language: en
+    }
+)
+
+textMessage CREATE_PREAUTHENTICATED_REQUEST (
+    message {
+        text: Create Pre-Authenticated Request
+        language: en
+    }
+)
+
+textMessage CREATE_PRIVILEGE (
+    message {
+        text: Create Privilege
+        language: en
+    }
+)
+
+textMessage CREATE_PUBLIC_SYNONYM (
+    message {
+        text: Create Public Synonym
+        language: en
+    }
+)
+
+textMessage CREATE_ROLE (
+    message {
+        text: Create Role
+        language: en
+    }
+)
+
+textMessage CREATE_TEMPLATE (
+    message {
+        text: Create Template
+        language: en
+    }
+)
+
+textMessage CYRILIC_ISO88595 (
+    message {
+        text: Cyrilic ISO-8859-5
+        language: en
+    }
+)
+
+textMessage CYRILIC_KOI8R (
+    message {
+        text: Cyrilic KOI8-R
+        language: en
+    }
+)
+
+textMessage CYRILIC_KOI8U (
+    message {
+        text: Cyrilic KOI8-U
+        language: en
+    }
+)
+
+textMessage CYRILIC_WINDOWS_1251 (
+    message {
+        text: Cyrilic Windows 1251
+        language: en
+    }
+)
+
+textMessage DAHSBOARD (
+    message {
+        text: "{{DAHSBOARD}}"
+        language: en
+    }
+)
+
+textMessage DATA_TYPE (
+    message {
+        text: Data Type
+        language: en
+    }
+)
+
+textMessage DELETE (
+    message {
+        text: Delete
+        language: en
+    }
+)
+
+textMessage DELETE_PRIVILEGE (
+    message {
+        text: Delete Privilege
+        language: en
+    }
+)
+
+textMessage DEREGISTER_SCHEMA (
+    message {
+        text: De-Register Schema
+        language: en
+    }
+)
+
+textMessage DEREGISTER_SCHEMA_FROM_ORDS (
+    message {
+        text: De-Register Schema from ORDS
+        language: en
+    }
+)
+
+textMessage DESCRIBES_THE_RESTFUL_SERVICE_PRIVILEGE (
+    message {
+        text: Describes the RESTful service Privilege.
+        language: en
+    }
+)
+
+textMessage DESCRIPTION (
+    message {
+        text: Description
+        language: en
+    }
+)
+
+textMessage DROP_PUBLIC_SYNONYM (
+    message {
+        text: Drop Public Synonym
+        language: en
+    }
+)
+
+textMessage EASTERN_EUROPEAN_ISO88592 (
+    message {
+        text: Eastern European ISO-8859-2
+        language: en
+    }
+)
+
+textMessage EASTERN_EUROPEAN_WINDOWS_1250 (
+    message {
+        text: Eastern European Windows 1250
+        language: en
+    }
+)
+
+textMessage EDIT_ENABLED_OBJECT_DEFINITION (
+    message {
+        text: Edit Enabled Object Definition
+        language: en
+    }
+)
+
+textMessage ENABLED_OBJECTS (
+    message {
+        text: Enabled Objects
+        language: en
+    }
+)
+
+textMessage ENABLE_RESTFUL_ACCESS (
+    message {
+        text: Enable RESTful Access
+        language: en
+    }
+)
+
+textMessage ENABLE_SCHEMA (
+    message {
+        text: Enable Schema
+        language: en
+    }
+)
+
+textMessage ETAG_QUERY (
+    message {
+        text: ETag Query
+        language: en
+    }
+)
+
+textMessage ETAG_QUERY_1 (
+    message {
+        text: Etag Query
+        language: en
+    }
+)
+
+textMessage ETAG_TYPE (
+    message {
+        text: Etag Type
+        language: en
+    }
+)
+
+textMessage EXAMPLES (
+    message {
+        text:
+            ```
+            <h3>Lazy Rendering</h3>
+            <p>You may want to increase the lazy rendering visibility check delay on page load as your page might not be ready e.g. tabs, grids, .etc rendered</p>
+            <code>
+            function(options) {
+               options.visibilityCheckDelay = 1000; // milliseconds
+               return options;
+            }
+            </code>
+            ```
+        language: en
+    }
+)
+
+textMessage EXPAND_SELECTED (
+    message {
+        text: Expand Selected
+        language: en
+    }
+)
+
+textMessage EXPAND_TREE (
+    message {
+        text: Expand Tree
+        language: en
+    }
+)
+
+textMessage EXPIRATION (
+    message {
+        text: Expiration
+        language: en
+    }
+)
+
+textMessage EXPIRES_IN (
+    message {
+        text: Expires In
+        language: en
+    }
+)
+
+textMessage EXPORT (
+    message {
+        text: Export
+        language: en
+    }
+)
+
+textMessage EXPORT_ORDS_RESTFUL_SERVICES (
+    message {
+        text: Export ORDS RESTful Services
+        language: en
+    }
+)
+
+textMessage EXPORT_RESTFUL_SERVICE_DEFINITIONS (
+    message {
+        text: Export RESTful Service Definitions
+        language: en
+    }
+)
+
+textMessage FILE_CHARACTER_SET (
+    message {
+        text: File Character Set
+        language: en
+    }
+)
+
+textMessage FOO.BAR (
+    message {
+        text: FOO Bar Enabled
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage FORMAT (
+    message {
+        text: Format
+        language: en
+    }
+)
+
+textMessage FUIL_URL (
+    message {
+        text: Fuil URL
+        language: en
+    }
+)
+
+textMessage FULL_URI (
+    message {
+        text: Full URI
+        language: en
+    }
+)
+
+textMessage FULL_URL (
+    message {
+        text: Full URL
+        language: en
+    }
+)
+
+textMessage FUNCTION (
+    message {
+        text: Function
+        language: en
+    }
+)
+
+textMessage GENERATE_SWAGGER_DOC (
+    message {
+        text: Generate Swagger Doc
+        language: en
+    }
+)
+
+textMessage GLOBAL_PAGE (
+    message {
+        text: Global Page
+        language: en
+    }
+)
+
+textMessage GRANT_EXECUTE_PRIVILEGES (
+    message {
+        text: Grant Execute Privileges
+        language: en
+    }
+)
+
+textMessage GREEK_ISO88597 (
+    message {
+        text: Greek ISO-8859-7
+        language: en
+    }
+)
+
+textMessage GREEK_WINDOWS_1253 (
+    message {
+        text: Greek Windows 1253
+        language: en
+    }
+)
+
+textMessage GUID (
+    message {
+        text: Guid
+        language: en
+    }
+)
+
+textMessage HANDLER.PARAMETER_DASH_PERIOD (
+    message {
+        text: %column_header may only contain alphabetic, numeric, dash, underscore and period characters.
+        language: en
+    }
+)
+
+textMessage HANDLER.PARAMETER_UNDERSCORE_ONLY (
+    message {
+        text: %column_header may only have alphabetic, numeric and underscore characters.
+        language: en
+    }
+)
+
+textMessage HANDLER_ID (
+    message {
+        text: Handler Id
+        language: en
+    }
+)
+
+textMessage HAS_EXECUTE_PRIVILEGE (
+    message {
+        text: Has Execute Privilege
+        language: en
+    }
+)
+
+textMessage HAS_PUBLIC_SYNONYM (
+    message {
+        text: Has Public Synonym
+        language: en
+    }
+)
+
+textMessage HEBREW_ISO88598I (
+    message {
+        text: Hebrew ISO-8859-8-i
+        language: en
+    }
+)
+
+textMessage HEBREW_WINDOWS_1255 (
+    message {
+        text: Hebrew Windows 1255
+        language: en
+    }
+)
+
+textMessage HELP (
+    message {
+        text: Help
+        language: en
+    }
+)
+
+textMessage HELP_TEXT (
+    message {
+        text: <p>You can use this attribute to define a function that will allow you to change/override the plugin settings. This gives you added flexibility of controlling the settings from a single Javascript function defined in a "Static Application File"</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_1 (
+    message {
+        text: Indicates if the parameter is an input value, output value, or both. Valid values: IN, OUT, INOUT.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_10 (
+    message {
+        text: <p>This confirmation resets the sample ORDS service in the currently selected schema. It drops and recreates the <code>oracle.example.hr</code> module and related database objects.</p><p>Any changes to those sample definitions or objects will be lost. Continue only if you intend to replace the current sample service.</p><p><strong>Warning</strong></p><p>Describes the sample module and database objects that will be replaced by the reset.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_11 (
+    message {
+        text: <p>Use this page to enable ORDS access for a schema and configure its schema alias, URL path prefix, and authentication requirement.</p><p>Review the values carefully before saving. The settings determine how requests are routed to the selected schema.</p><p><strong>Enable Schema</strong></p><p>Collects the selected schema’s ORDS alias, URL prefix, metadata access, and sample service settings.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_12 (
+    message {
+        text: <p>This page removes the selected schema registration and its ORDS REST service definitions.</p><p>This action cannot be undone. Confirm the schema is the one you intend to de-register before continuing.</p><p><strong>Warning</strong></p><p>Warns that de-registering the selected schema removes its ORDS REST service definitions.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_13 (
+    message {
+        text: <p>Export ORDS REST service definitions from the selected schema to a SQL script. Choose the requested export options and submit to download the script.</p><p>The script can be reviewed and imported on this or another compatible ORDS instance.</p><p><strong>Export RESTful Service Definitions</strong></p><p>Collects export options, including module selection and file character set, before generating the SQL script.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_14 (
+    message {
+        text: <p>Import ORDS REST service definitions from a SQL script generated by SQL Developer or REST Workshop.</p><p>Select the script file, review the target schema, and submit to execute its definitions. Only import scripts from a trusted source.</p><p><strong>Import RESTful Service Definitions</strong></p><p>Accepts the SQL script, file character set, and target schema for importing ORDS definitions.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_15 (
+    message {
+        text: <p>Browse the ORDS modules available in the selected schema. Open a module to manage its resource templates, or create a module to define a new REST API base path.</p><p><strong>Modules</strong></p><p>Lists the ORDS modules in the selected schema and provides links to view or edit a module.</p><p><strong>Legend</strong></p><p>Explains the status indicators used in the Modules report.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_16 (
+    message {
+        text: <p>Create or edit an ORDS module. Set its name, base path, and publication settings, then save the changes.</p><p>Use the template actions to add resource templates and their handlers. The base path is part of every endpoint URL in the module.</p><p><strong>Module Definition</strong></p><p>Collects the module name, URI prefix, publication state, allowed origins, pagination settings, and comments.</p><p><strong>Resource Templates</strong></p><p>Lists the resource templates for the current module and provides actions to create or open a template.</p><p><strong>Legend</strong></p><p>Explains the status indicators used for resource templates and handlers.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_17 (
+    message {
+        text: <p>Create or edit a resource template within an ORDS module. The URI pattern identifies the resource path relative to the module base path.</p><p>After saving the template, add one or more handlers for the HTTP methods and operations it supports.</p><p><strong>Resource Template</strong></p><p>Collects the URI pattern and template settings, including priority, ETag behavior, and comments.</p><p><strong>Resource Handlers</strong></p><p>Lists the handlers defined for the current resource template and provides actions to create or open a handler.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_18 (
+    message {
+        text: "<p>Create or edit a handler for a resource template. Choose its HTTP method and source type, then enter the handler source and any required parameters.</p><p>Use the parameter and source help controls for details about bind variables and supported source formats. Validate the configuration before saving.</p><p><strong>Resource Handler</strong></p><p>Collects the handler’s HTTP method, source type, module and template context, and comments.</p><p><strong>Source</strong></p><p>Provides the editor for the SQL or PL/SQL source executed by the handler.</p><p><strong>Parameters</strong></p><p>Lets you add and edit the handler’s named parameters and their bind-variable mappings.</p><p><strong>Pre-Authenticated Requests</strong></p><p>Lists pre-authenticated requests associated with this handler.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_19 (
+    message {
+        text: <p>Review the ORDS privileges defined in the selected schema. Open a privilege to inspect or edit its protected module and resource patterns, or create a privilege to control access to REST endpoints.</p><p><strong>Privileges</strong></p><p>Lists the ORDS privileges in the selected schema and provides actions to open or create a privilege.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_2 (
+    message {
+        text: The name of the parameter, as it will be referred to in the SQL. If NULL is specified, then the parameter is unbound.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_20 (
+    message {
+        text: <p>Create or edit an ORDS privilege and its protected resource patterns. Patterns determine which modules and resource templates require the privilege.</p><p>Review the pattern guidance on this page and save only after confirming the intended coverage.</p><p><strong>Privilege Definition</strong></p><p>Collects the privilege name, label, description, comments, and associated roles and modules.</p><p><strong>Protected Modules</strong></p><p>Selects the modules covered by this privilege.</p><p><strong>Protected Resources</strong></p><p>Lists and edits the resource patterns protected by this privilege.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_21 (
+    message {
+        text: <p>Review the ORDS roles defined in the selected schema. Open a role to inspect or edit its definition, or create a role for use by ORDS privileges and clients.</p><p><strong>Roles</strong></p><p>Lists the ORDS roles in the selected schema and provides actions to open or create a role.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_22 (
+    message {
+        text: <p>Create or edit an ORDS role. Enter the role definition and save it for use by privileges and authorized clients.</p><p>Changing a role name may affect references that depend on that role.</p><p><strong>Role Definition</strong></p><p>Displays the role owner and collects the role name for creation or editing.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_23 (
+    message {
+        text: <p>Review database objects that have AutoREST enabled in the selected schema. Use the page actions to enable AutoREST for an object or edit an existing configuration.</p><p>AutoREST exposes database objects through generated REST endpoints. Confirm the object and access settings before applying changes.</p><p><strong>Enabled Objects</strong></p><p>Lists AutoREST-enabled database objects and provides links to edit their settings.</p><p><strong>Legend</strong></p><p>Explains the indicators showing whether an object has a distinct REST alias.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_24 (
+    message {
+        text: <p>Configure AutoREST for a database object in the selected schema. Choose the object and set its REST alias and authentication options, then apply the configuration.</p><p>Review the resulting endpoint and access requirements before making the object available to clients.</p><p><strong>AutoREST Enable Object</strong></p><p>Collects the object type, eligible database object, REST alias, and authorization settings for enabling AutoREST.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_25 (
+    message {
+        text: <p>Edit the AutoREST alias and access settings for an enabled database object, or remove its AutoREST configuration.</p><p>Applying changes affects how clients reach the object. Review the schema, object, and authentication values before saving.</p><p><strong>Edit Enabled Object Definition</strong></p><p>Displays the enabled object and collects its REST alias and authorization settings for update or removal.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_26 (
+    message {
+        text: "<p>Create a pre-authenticated request (PAR) for an ORDS endpoint. Set the request expiration and other available options, then create the PAR.</p><p>Treat the generated URL as a credential: anyone who has it can use the access it grants until it expires or is revoked.</p><p><strong>Create Pre-Authenticated Request</strong></p><p>Collects the endpoint, HTTP method, and expiration settings used to create a pre-authenticated request.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_27 (
+    message {
+        text: "<p>Review the details of the selected pre-authenticated request, including its alias, endpoint, and expiration.</p><p>Keep the request URL private and revoke the request when it is no longer needed.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_28 (
+    message {
+        text: <p>View the OpenAPI documentation for the endpoint supplied by the calling page. Use the documentation to inspect available operations and their request and response formats.</p><p>If interactive requests are enabled, use them only when you are authorized to call the endpoint.</p><p><strong>Open API Documentation</strong></p><p>Displays the OpenAPI documentation for the endpoint passed from the calling page.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_29 (
+    message {
+        text: <p>Review schemas attached to this workspace and whether each has the REST Workshop package and its required EXECUTE privilege.</p><p>For another schema to use RWS_REST_WS, a public synonym must point to the package in the owning schema, and that schema must have EXECUTE privilege on the package. The package owner can create or drop the synonym from this region's header. The package owner does not need a separate EXECUTE grant.</p><p><strong>Workspace Schemas</strong></p><p>Lists workspace schemas with EXECUTE privilege on RWS_REST_WS and shows whether each owns the package and already has the grant. Grants are available only while the public synonym points to the package in the owning schema.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_3 (
+    message {
+        text: The name of the parameter, as it is named in the URI Template or HTTP Header. Used to map names that are not valid SQL parameter names.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_30 (
+    message {
+        text: <p>Sign in with your APEX workspace account to access the ORDS REST Workshop. If you cannot sign in, contact your workspace administrator.</p><p><strong>ORDS REST Workshop</strong></p><p>Contains the username, password, remember-username option, and sign-in action.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_31 (
+    message {
+        text: Enables or disables access to any and all REST services defined in the schema. Disabling access does not affect the module definition, merely restricts access.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_32 (
+    message {
+        text:
+            ```
+            Defines the <em>case sensitive</em> alias for the current schema which will be used in the formation of the URL referencing any RESTful service within the schema.<br/>
+            <br/>
+            <strong>Oracle recommends that the schema alias should be different from the schema name to help protect against potential Cross-Site Scripting or SQL Injection attacks.</strong><br/>
+            <br/>
+            Example: <br/><br/>
+            <pre>
+            http://example.com/ords/<strong>mySchema</strong>/hr/employees/{ID}
+            |_________________|____|________|_|_________|____|
+                       |        |     |     |     |      |
+                       |        |     |     |     |       - Bind Variable
+                       |        |     |     |     | 
+                       |        |     |     |      - URI Template
+                       |        |     |     |
+                       |        |     |      - Module Base Path
+                       |        |     |
+                       |        |      - <strong>Schema Alias</strong>
+                       |        |      
+                       |         - ORDS Alias
+                       |               
+                        - Server URL               
+             </pre>
+            
+            Note: When editing the alias for the workspace's default schema, the Path Prefix at the workspace level will be set to the same value.
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_33 (
+    message {
+        text: "Controls whether the sample oracle.example.hr RESTful service will be installed. "
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_34 (
+    message {
+        text: Controls whether Oracle REST Data Services should require user authorization before allowing access to the ORDS metadata catalog of this schema.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_35 (
+    message {
+        text: The file will be encoded in the specified character set.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_36 (
+    message {
+        text: Identifies the number of RESTful Services that are defined in the current schema.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_37 (
+    message {
+        text: Exports the definition for Enable Schema. Enable Schema controls whether Oracle REST Data Services access is enabled for the specified schema or object.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_38 (
+    message {
+        text: Exports the privilege definitions associated with the module (includes protected module, roles, and resource patterns).
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_39 (
+    message {
+        text: The export file will be encoded in the specified character set.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_4 (
+    message {
+        text:
+            ```
+            <p>The native data type of the parameter. Valid values: STRING, INT, DOUBLE, BOOLEAN, LONG, TIMESTAMP.</p>
+            
+            <p><strong>Note</strong>: Data types are <strong><I>not</I></strong> Oracle datatypes. STRING represents strings of any length. INT, DOUBLE, LONG represent numeric values of varying precision. BOOLEAN represents a logical True or False.</p>
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_40 (
+    message {
+        text: Name of the RESTful service module. This name must be unique within the owning schema.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_41 (
+    message {
+        text:
+            ```
+            The <em>case sensitive</em> base path that is used to access this RESTful service. This base path for the module is appended to the server path for the workspace. The base path must be unique within the schema. <br/>
+            <br/>
+            Example: <br/><br/>
+            <pre>
+            http://example.com/ords/mySchema<strong>/hr/</strong>employees/:id
+            |_________________|____|________|_|_________|____|
+                       |        |     |      |     |      |
+                       |        |     |      |     |       - Bind Variable
+                       |        |     |      |     | 
+                       |        |     |      |      - URI Template
+                       |        |     |      |
+                       |        |     |       - <strong>Module Base Path</strong>
+                       |        |     |
+                       |        |      - Schema Alias
+                       |        |      
+                       |         - ORDS Alias
+                       |               
+                        - Server URL               
+             </pre>
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_42 (
+    message {
+        text: Number of records to return in to one call of the service. Valid values 0-1,000
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_43 (
+    message {
+        text:
+            ```
+            A comma-separated list of URL prefixes which are allowed to access this module. If the list is empty, there will be no restrictions applied.
+            <br/><br/>
+            An origin is defined by the protocol, host name, and port of a website. For example <strong>https://example.com</strong> is one origin and <strong>https://another.example.com</strong> is a different origin because the host name differs. 
+            <br/><br/>
+            Similarly, <strong>http://example.com</strong> is a different origin to <strong>https://example.com</strong> because the protocol differs. 
+            <br/><br/>
+            Finally, <strong>http://example.com</strong> is a different origin to <strong>http://example.com:8080</strong> because the port differs.
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_44 (
+    message {
+        text:
+            ```
+            The <em>case sensitive</em> URI Template that is used to access the specific resource. The URI Template for the resource is appended to the server path and module base path. <br/>
+            <br/>
+            The URI Template may also include a bind variable appended after a forward slash. This allows a value to be passed to the service as part of the URI. The bind variable syntax prefixes the variable name with a colon (:)<BR/>
+            <br/>
+            Example: <br/><br/>
+            <pre>
+            http://example.com/ords/mySchema/hr/<strong>employees/:id</strong>
+            |_________________|____|________|_|_________|____|
+                       |        |     |      |     |      |
+                       |        |     |      |     |       - <strong>Bind Variable</strong>
+                       |        |     |      |     | 
+                       |        |     |      |      - <strong>URI Template</strong>
+                       |        |     |      |
+                       |        |     |       - Module Base Path
+                       |        |     |
+                       |        |      - Schema Alias
+                       |        |      
+                       |         - ORDS Alias
+                       |               
+                        - Server URL               
+             </pre>
+            <br/>
+            <strong>Note:</strong> The parameters <strong>PAGE</strong>, <strong>LIMIT</strong> and <strong>OFFSET</strong> are restricted as they are used by ORDS for pagination.
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_45 (
+    message {
+        text: "Priority this template will be given in the case of resource collisions. 0 is the lowest and 9 is the highest. "
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_46 (
+    message {
+        text:
+            ```
+            Type of Entity Tag to use to uniquely identify the resource version.
+            <br/>
+            <ul>
+            <li><strong>Secure Hash</strong> - Generates the version id using a secure hash.</li>
+            <li><strong>Query</strong> - Utilizes a user specified query to uniquely identify the resource version.</li>
+            <li><strong>None</strong> - Does not use an entity tag.</li>
+            </ul>
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_47 (
+    message {
+        text:
+            ```
+            <p>Identifies the HTTP method to be used for the Resource Handler.  The four options are:</p>
+            <ul>
+            <li><strong>GET</strong> - Retrieves a representation of a resource</li>
+            <li><strong>POST</strong> - Creates a new resource or adds a resource to a collection</li>
+            <li><strong>PUT</strong> - Updates an existing resource</li>
+            <li><strong>DELETE</strong> - Deletes an existing resource</li>
+            </ul>
+            <p>Only one handler per HTTP method is permitted.</p>
+            
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_48 (
+    message {
+        text:
+            ```
+            <p>Defines the source implementation for the selected HTTP method.
+            Options include:</p>
+            <ul>
+            <li><strong>Collection Query</strong> - Executes a SQL query and transforms the result set into an ORDS Standard JSON representation. Available when the HTTP method is GET. Result Format: JSON</li>
+            <li><strong>Collection Query Item</strong> - Executes a SQL query returning one row of data into a ORDS Standard JSON representation. Available when the HTTP method is GET. Result Format: JSON</li>
+            <li><strong>PL/SQL</strong> - Executes an anonymous PL/SQL block and transforms any OUT or IN/OUT parameters into a JSON representation. The htp.p function may also be used to emit custom JSON. Result Format: JSON</li>
+            <li><strong>Media Resource</strong> - Executes a SQL Query conforming to a specific format and turns the resultset into a binary representation with an accompanying HTTP Content-Type header identifying the internet media type of the representation.  The format of the SQL query should be:<br/><br/><i>SELECT 'content_type', column FROM . . .</i><br/><br/>
+            where <i>'content_type'</i> is a string passed to the browser to be used to identify the incoming data, for example <i>'image/jpeg'</i>, and <i>column</i> is the name of the column containing the source of the data being sent back. The Media Resource Source type is typically used for media objects, such as images, where the data will be directly handled by the recipient making the call.</p>
+            </ul>
+            <br/>
+            <p>
+            <strong>NOTE:</strong> The following are considered desupported as they represent options specific to APEX Based REST Services.</p>
+            <ul>
+            <li><strong>Query</strong> - Executes a SQL query and transforms the result set into either an ORDS legacy JavaScript Object Notation (JSON) or CSV representation, depending on the format selected. Available when the HTTP method is GET. Result Format: JSON or CSV</li>
+            <li><strong>Query One Row</strong> - Executes a SQL query returning one row of data into an ORDS legacy JSON representation. Available when the HTTP method is GET. Result Format: JSON</li>
+            <li><strong>Feed</strong> - Executes a SQL query and transforms the results into a JSON Feed representation. Each item in the feed contains a summary of a resource and a hyperlink to a full representation of the resource. The first column in each row in the result set must be a unique identifier for the row and is used to form a hyperlink of the form: <em>path/to/feed/{id}</em>, with the value of the first column being used as the value for <em>{id}</em>. The other columns in the row are assumed to summarize the resource and are included in the feed. A separate resource template for the full representation of the resource should also be defined. Result Format: JSON</li>
+            </ul>
+            
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_49 (
+    message {
+        text:
+            ```
+            <p>Select what format to utilize for the result set .</p>
+            <p>Available options include:
+            <ul>
+                <li><strong>JSON</strong> - Output is transformed into JavaScript Object Notation document format</li>
+                <li><strong>CSV</strong> - Output is transformed into Comma Separated Values representation</li>
+            </ul>
+            
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_5 (
+    message {
+        text: Identifies whether the parameter originates from the URI Template or the HTTP Header. Valid values: HEADER, RESPONSE, URI.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_50 (
+    message {
+        text:
+            ```
+            Comma-separated list of MIME types that the handler will accept. Applies to PUT and POST only.<br/>
+            <br/>
+            Example:<br/>
+            <br/>
+            application/json,text/csv <br/>
+            ...
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_51 (
+    message {
+        text:
+            ```
+            <p>Enter the size of the pagination window.</p>
+            <p>The pagination for a resource handler HTTP operation GET method, equates to the number of rows to return on each page of a JSON format result set based on a database query. When this value is not specified the value  then defers to the resource module's setting.</p>
+            <p>Note - Links will be provided to obtain the next and previous sets of records. These links utilize the <code>:row_offset</code> and <code>:row_count</code> variables in the source to implement the pagination specified.</p>
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_52 (
+    message {
+        text: Identifies which Roles are assigned to this Privilege.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_53 (
+    message {
+        text: Select the type of database object you wish to AutoREST enable.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_54 (
+    message {
+        text: Indicates whether external users trying to access the AutoREST enabled object are required to be assigned the related role. The role name is displayed if Authorization Required is set to <strong>Yes</strong>.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_55 (
+    message {
+        text: The ORDS Authorization role required to access the RESTfully enabled object.
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_6 (
+    message {
+        text:
+            ```
+            Patterns must adhere to the following rules: 
+            <ul>
+                <li>Must start with a forward slash (/)</li>
+                <li>Must only contain alpha-numeric characters, forward slashes and wildcard (*)</li>
+                <li>Must not contain two consecutive forward slashes</li>
+                <li>May end with an alpha-numeric character, forward slash or a wildcard (*)</li>
+                <li>When ending with a wildcard (*) the immediately preceding character must be a forward slash</li>
+            </ul>
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_7 (
+    message {
+        text: <p>The ORDS REST Workshop helps you manage Oracle REST Data Services (ORDS) definitions for schemas attached to this APEX workspace.</p><h2>General usage</h2><ul><li>Choose the workspace schema you intend to manage, then review its ORDS status on the ORDS RESTful Services page.</li><li>Register or configure schemas before creating modules, templates, handlers, privileges, or roles.</li><li>Use the Enabled Objects page to manage AutoREST access for database objects.</li><li>Use Import and Export to move REST service definitions as SQL scripts.</li><li>Use the Page Help entry in the navigation bar for instructions about the page you are currently viewing.</li></ul><p>Changes affect the selected schema. Review confirmation messages before removing or resetting REST definitions.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_8 (
+    message {
+        text: <p>This dialog displays the Page Help text for the page from which it was opened. The help content is maintained on that page and read from APEX application metadata.</p>
+        language: en
+    }
+)
+
+textMessage HELP_TEXT_9 (
+    message {
+        text: <p>Use this dashboard to review and manage ORDS for the selected workspace schema.</p><ul><li>Check schema registration, module status, enabled objects, privileges, and roles.</li><li>Use the actions to configure or enable a schema, manage objects and roles, and import or export REST definitions.</li><li>Resetting the sample service or dropping REST services removes definitions from the selected schema. Review the confirmation before proceeding.</li></ul><p><strong>Schema Not Registered with ORDS</strong></p><p>Explains that the selected schema is not registered with ORDS and directs you to enable it.</p><p><strong>Missing Execute Privileges</strong></p><p>Explains the RWS_REST_WS EXECUTE grant required by the selected schema and where an administrator can grant it.</p><p><strong>Schema Access</strong></p><p>Shows whether ORDS access is enabled for the selected schema.</p><p><strong>Metadata Access</strong></p><p>Shows whether authorization is required to access ORDS metadata for the selected schema.</p><p><strong>Schema Aliased</strong></p><p>Shows the ORDS schema alias used in the schema URL path.</p><p><strong>Modules</strong></p><p>Shows the total number of ORDS modules in the selected schema.</p><p><strong>Privileges</strong></p><p>Shows the number of ORDS privileges defined in the selected schema.</p><p><strong>Roles</strong></p><p>Shows the number of ORDS roles defined in the selected schema.</p><p><strong>Enabled Objects</strong></p><p>Shows the number of database objects with AutoREST enabled in the selected schema.</p><p><strong>Module Status</strong></p><p>Summarizes module publication status and links to the Modules page to inspect modules.</p><p><strong>Module Security</strong></p><p>Summarizes module protection status and links to the Modules page to inspect matching modules.</p><p><strong>Object Aliases</strong></p><p>Summarizes AutoREST objects whose REST alias differs from the database object name.</p>
+        language: en
+    }
+)
+
+textMessage HOME (
+    message {
+        text: Home
+        language: en
+    }
+)
+
+textMessage HTTP_ENTITY_TAG_TYPE (
+    message {
+        text: HTTP Entity Tag Type
+        language: en
+    }
+)
+
+textMessage HTTP_METHOD (
+    message {
+        text: HTTP Method
+        language: en
+    }
+)
+
+textMessage ID (
+    message {
+        text: Id
+        language: en
+    }
+)
+
+textMessage IDENTIFIES_THE_RESTFUL_SERVICE_PRIVILEGE_NAME (
+    message {
+        text: Identifies the RESTful Service Privilege name.
+        language: en
+    }
+)
+
+textMessage IDENTIFIES_THE_RESTFUL_SERVICE_PRIVILEGE_TITLE (
+    message {
+        text: Identifies the RESTful service Privilege Title.
+        language: en
+    }
+)
+
+textMessage IMPORT (
+    message {
+        text: Import
+        language: en
+    }
+)
+
+textMessage IMPORT.NOT_REST_WORKSHOP_SCRIPT (
+    message {
+        text: This is an APEX application export script, not a REST Workshop script.
+        language: en
+    }
+)
+
+textMessage IMPORT_FILE (
+    message {
+        text: Import File
+        language: en
+    }
+)
+
+textMessage IMPORT_ORDS_RESTFUL_SERVICES (
+    message {
+        text: Import ORDS RESTful Services
+        language: en
+    }
+)
+
+textMessage IMPORT_RESTFUL_SERVICE_DEFINITIONS (
+    message {
+        text: Import RESTful Service Definitions
+        language: en
+    }
+)
+
+textMessage INCLUDE_ENABLE_SCHEMA (
+    message {
+        text: Include Enable Schema
+        language: en
+    }
+)
+
+textMessage INCLUDE_PRIVILEGES (
+    message {
+        text: Include Privileges
+        language: en
+    }
+)
+
+textMessage INLINE_HELP_TEXT (
+    message {
+        text: "<span aria-hidden=\"true\" class=\"fa fa-warning u-warning-text\"></span> Pre-Authenticated Request Tokens will only be shown once. If they are lost, they can be revoked and then a new one created. "
+        language: en
+    }
+)
+
+textMessage INSTALL_SAMPLE_SERVICE (
+    message {
+        text: Install Sample Service
+        language: en
+    }
+)
+
+textMessage IS_PUBLISHED (
+    message {
+        text: Is Published
+        language: en
+    }
+)
+
+textMessage ITEMS_PER_PAGE (
+    message {
+        text: Items Per Page
+        language: en
+    }
+)
+
+textMessage JAPANESE_EUC (
+    message {
+        text: Japanese EUC
+        language: en
+    }
+)
+
+textMessage JAPANESE_SHIFT_JIS (
+    message {
+        text: Japanese Shift JIS
+        language: en
+    }
+)
+
+textMessage JAVASCRIPT_FOR_SPINNER_ON_TREE_CLICK (
+    message {
+        text: JavaScript for Spinner on Tree Click
+        language: en
+    }
+)
+
+textMessage KOREAN_EUC (
+    message {
+        text: Korean EUC
+        language: en
+    }
+)
+
+textMessage LABEL (
+    message {
+        text: Label
+        language: en
+    }
+)
+
+textMessage LEGEND (
+    message {
+        text: Legend
+        language: en
+    }
+)
+
+textMessage MAKE_THIS_RESTFUL_SERVICE_AVAILABLE_FOR_USE (
+    message {
+        text: Make this RESTful service available for use.
+        language: en
+    }
+)
+
+textMessage MATERIALIZED_VIEW (
+    message {
+        text: Materialized View
+        language: en
+    }
+)
+
+textMessage MAX_ROW_COUNT_MESSAGE (
+    message {
+        text: The maximum row count for this report is %MAX_ROW_COUNT rows.  Please apply a filter to reduce the number of records in your query.
+        language: en
+    }
+)
+
+textMessage METADATA_ACCESS (
+    message {
+        text: Metadata Access
+        language: en
+    }
+)
+
+textMessage METHOD (
+    message {
+        text: Method
+        language: en
+    }
+)
+
+textMessage MIMES_ALLOWED (
+    message {
+        text: Mimes Allowed
+        language: en
+    }
+)
+
+textMessage MIME_TYPES_ALLOWED (
+    message {
+        text: Mime Types Allowed
+        language: en
+    }
+)
+
+textMessage MISSING_EXECUTE_PRIVILEGES (
+    message {
+        text: Missing Execute Privileges
+        language: en
+    }
+)
+
+textMessage MODULE.NAME_ALLOWED_CHARACTERS (
+    message {
+        text: %label must contain only alphabetic, numeric, dash, underscore, period and space characters.
+        language: en
+    }
+)
+
+textMessage MODULE.NAME_ALREADY_EXISTS (
+    message {
+        text: %label already exists. %label must be unique within the schema.
+        language: en
+    }
+)
+
+textMessage MODULES (
+    message {
+        text: Modules
+        language: en
+    }
+)
+
+textMessage MODULE_BASE_PATH (
+    message {
+        text: Module Base Path
+        language: en
+    }
+)
+
+textMessage MODULE_DEFINITION (
+    message {
+        text: Module Definition
+        language: en
+    }
+)
+
+textMessage MODULE_ID (
+    message {
+        text: Module Id
+        language: en
+    }
+)
+
+textMessage MODULE_NAME (
+    message {
+        text: Module Name
+        language: en
+    }
+)
+
+textMessage MODULE_SECURITY (
+    message {
+        text: Module Security
+        language: en
+    }
+)
+
+textMessage MODULE_STATUS (
+    message {
+        text: Module Status
+        language: en
+    }
+)
+
+textMessage NAME (
+    message {
+        text: Name
+        language: en
+    }
+)
+
+textMessage NBSPYES (
+    message {
+        text: &nbsp;Yes
+        language: en
+    }
+)
+
+textMessage NEW (
+    message {
+        text: New
+        language: en
+    }
+)
+
+textMessage NO (
+    message {
+        text: No
+        language: en
+    }
+)
+
+textMessage NONBSP (
+    message {
+        text: No&nbsp;
+        language: en
+    }
+)
+
+textMessage NORTHERN_EUROPEAN_ISO88594 (
+    message {
+        text: Northern European ISO-8859-4
+        language: en
+    }
+)
+
+textMessage NORTHERN_EUROPEAN_WINDOWS_1257 (
+    message {
+        text: Northern European Windows 1257
+        language: en
+    }
+)
+
+textMessage NO_API_DOCUMENTATION_TO_DISPLAY (
+    message {
+        text: No API documentation to display.
+        language: en
+    }
+)
+
+textMessage NO_AUTOREST_ENABLED_OBJECTS_FOUND (
+    message {
+        text: No AutoREST enabled objects found.
+        language: en
+    }
+)
+
+textMessage NO_DATA_FOUND_MESSAGE (
+    message {
+        text: No RESTful Modules are currently defined for the selected schema.
+        language: en
+    }
+)
+
+textMessage NO_DATA_FOUND_MESSAGE_1 (
+    message {
+        text: No Privileges are currently defined for the selected schema.
+        language: en
+    }
+)
+
+textMessage NO_DEFINED (
+    message {
+        text: No  Defined
+        language: en
+    }
+)
+
+textMessage NO_ENABLED_OBJECTS_DEFINED (
+    message {
+        text: No Enabled Objects Defined
+        language: en
+    }
+)
+
+textMessage NO_MODULES_DEFINED (
+    message {
+        text: No Modules Defined
+        language: en
+    }
+)
+
+textMessage NO_PARAMETERS_DEFINED (
+    message {
+        text: No parameters defined
+        language: en
+    }
+)
+
+textMessage NO_PARS_DEFINED (
+    message {
+        text: No PARS defined
+        language: en
+    }
+)
+
+textMessage NO_RESOURCES_DEFINED (
+    message {
+        text: No Resources Defined
+        language: en
+    }
+)
+
+textMessage NUMBER_OF_RESTFUL_SERVICES_AVAILABLE_FOR_EXPORT (
+    message {
+        text: Number of RESTful services available for export
+        language: en
+    }
+)
+
+textMessage OBJECT (
+    message {
+        text: Object
+        language: en
+    }
+)
+
+textMessage OBJECT_ALIAS (
+    message {
+        text: Object Alias
+        language: en
+    }
+)
+
+textMessage OBJECT_ALIASES (
+    message {
+        text: Object Aliases
+        language: en
+    }
+)
+
+textMessage OBJECT_HELP (
+    message {
+        text: Object Help
+        language: en
+    }
+)
+
+textMessage OBJECT_ID (
+    message {
+        text: Object Id
+        language: en
+    }
+)
+
+textMessage OBJECT_TYPE (
+    message {
+        text: Object Type
+        language: en
+    }
+)
+
+textMessage OJBECT_ALIAS (
+    message {
+        text: Ojbect Alias
+        language: en
+    }
+)
+
+textMessage OPENAPI_DOCS (
+    message {
+        text: OpenAPI Docs
+        language: en
+    }
+)
+
+textMessage OPEN_API_DOCUMENTATION (
+    message {
+        text: "Open API Documentation "
+        language: en
+    }
+)
+
+textMessage OPS_ALLOWED (
+    message {
+        text: Ops Allowed
+        language: en
+    }
+)
+
+textMessage ORDS_RESTFUL_SERVICES (
+    message {
+        text: ORDS RESTful Services
+        language: en
+    }
+)
+
+textMessage ORDS_RESTFUL_SERVICE_DEFINITIONS (
+    message {
+        text: "ORDS RESTful Service Definitions "
+        language: en
+    }
+)
+
+textMessage ORDS_REST_WORKSHOP (
+    message {
+        text: ORDS REST Workshop
+        language: en
+    }
+)
+
+textMessage ORDS_REST_WORKSHOP_HELP (
+    message {
+        text: ORDS REST Workshop Help
+        language: en
+    }
+)
+
+textMessage ORDS_REST_WORKSHOP_LOG_IN (
+    message {
+        text: ORDS REST Workshop - Log In
+        language: en
+    }
+)
+
+textMessage ORDS_SCHEMA_ATTRIBUTES (
+    message {
+        text: ORDS Schema Attributes
+        language: en
+    }
+)
+
+textMessage ORDS_VERSION (
+    message {
+        text: ORDS Version
+        language: en
+    }
+)
+
+textMessage ORIGINS_ALLOWED (
+    message {
+        text: Origins Allowed
+        language: en
+    }
+)
+
+textMessage OTHER (
+    message {
+        text: Other
+        language: en
+    }
+)
+
+textMessage OWNER (
+    message {
+        text: Owner
+        language: en
+    }
+)
+
+textMessage OWNER_NO_GRANTS_NEEDED (
+    message {
+        text: Owner - No Grants Needed.
+        language: en
+    }
+)
+
+textMessage OWNS_RWS_REST_WS (
+    message {
+        text: Owns Rws Rest Ws
+        language: en
+    }
+)
+
+textMessage PACKAGE (
+    message {
+        text: Package
+        language: en
+    }
+)
+
+textMessage PAGE_HELP (
+    message {
+        text: Page help
+        language: en
+    }
+)
+
+textMessage PAGE_HELP_1 (
+    message {
+        text: Page Help
+        language: en
+    }
+)
+
+textMessage PAGINATION_SIZE (
+    message {
+        text: Pagination Size
+        language: en
+    }
+)
+
+textMessage PARAMETERS (
+    message {
+        text: Parameters
+        language: en
+    }
+)
+
+textMessage PARAMETER_HELP (
+    message {
+        text: Parameter Help
+        language: en
+    }
+)
+
+textMessage PAREMETERS_HELP (
+    message {
+        text: Paremeters Help
+        language: en
+    }
+)
+
+textMessage PARSING_OBJECT (
+    message {
+        text: Parsing Object
+        language: en
+    }
+)
+
+textMessage PARSING_SCHEMA (
+    message {
+        text: Parsing Schema
+        language: en
+    }
+)
+
+textMessage PARTIALLY_SECURED (
+    message {
+        text: Partially Secured
+        language: en
+    }
+)
+
+textMessage PAR_DETAILS (
+    message {
+        text: "{{PAR DETAILS}}"
+        language: en
+    }
+)
+
+textMessage PASSWORD (
+    message {
+        text: Password
+        language: en
+    }
+)
+
+textMessage PATTERN (
+    message {
+        text: Pattern
+        language: en
+    }
+)
+
+textMessage PATTERN_HELP (
+    message {
+        text: Pattern Help
+        language: en
+    }
+)
+
+textMessage PLUG_HEADER (
+    message {
+        text:
+            ```
+            <div class="u-textCenter">
+            Export ORDS based RESTful Service metadata to SQL script file format. You can import the SQL script on this instance or another compatible ORDS instance.
+            </div>
+            <br/>
+            ```
+        language: en
+    }
+)
+
+textMessage PLUG_HEADER_1 (
+    message {
+        text:
+            ```
+            <div class="u-textCenter">
+                Import ORDS based RESTful Service definitions from a SQL script generated by SQL Developer or ORDS REST Workshop.
+            </div>
+            <br/>
+            ```
+        language: en
+    }
+)
+
+textMessage PLUG_SOURCE (
+    message {
+        text:
+            ```
+            <p>The ORDS REST Workshop provides a graphical interface for managing ORDS REST services in schemas attached to this workspace.</p>
+            <h2>Getting started</h2>
+            <ol>
+                <li>Open <strong>ORDS RESTful Services</strong> and select the schema to work with.</li>
+                <li>Register the schema with ORDS or review its current status and configuration.</li>
+                <li>Create and manage modules, resource templates, handlers, privileges, and roles.</li>
+                <li>Use <strong>Enabled Objects</strong> to configure AutoREST access for tables and views.</li>
+            </ol>
+            <h2>Other tasks</h2>
+            <p>Import or export REST service definitions as SQL scripts, create pre-authenticated requests when needed, and open the OpenAPI documentation for an endpoint.</p>
+            <p>Use the <strong>Page Help</strong> navigation entry for guidance about the page you are currently using. Operations apply to the selected schema; read each confirmation before proceeding with a removal or reset.</p>
+            ```
+        language: en
+    }
+)
+
+textMessage PLUG_SOURCE_1 (
+    message {
+        text: <p>This action will de-register and remove all ORDS REST Service definitions for the selected schema. This action cannot be undone.</p> <p>Are you sure you wish to de-register this schema?</p>
+        language: en
+    }
+)
+
+textMessage PLUG_SOURCE_10 (
+    message {
+        text:
+            ```
+            <script>
+                window.addEventListener("load", function () {
+            
+                    let $wP;
+            
+                    apex.jQuery("#ords-restful-service_tree")
+                        .on("treeviewactivatenode", function () {
+                            $wP = apex.widget.waitPopup();
+                        });
+            
+                    window.addEventListener("beforeunload", function () {
+                        setTimeout(function () {
+                            if ($wP) {
+                                $wP.remove();
+                                $wP = null;
+                            }
+                        }, 500);
+                    });
+            
+                });
+            </script>
+            ```
+        language: en
+    }
+)
+
+textMessage PLUG_SOURCE_2 (
+    message {
+        text:
+            ```
+            <p>This action will drop and recreate the <b>oracle.example.hr</b> module and related database objects in the currently selected schema. Any changes or additions that have been made will be lost and cannot be undone.</p>
+            
+            <p>Are you sure you wish to reset the sample service?</p>
+            ```
+        language: en
+    }
+)
+
+textMessage PLUG_SOURCE_3 (
+    message {
+        text:
+            ```
+            </br><div style="line-height:25px">
+            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Legend:</strong>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-check" aria-hidden="true" style="background-color:var(--ut-palette-success);color:var(--ut-palette-success-contrast);border-radius:26px;width:26px;height:26px;padding:5px;"></span> Module fully protected by a privilege 
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-warning" aria-hidden="true" style="background-color:var(--ut-palette-warning);color:var(--ut-palette-warning-contrast);border-radius:26px;width:26px;height:26px;padding:4px;"></span> Module partially protected by a privilege 
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-times" aria-hidden="true" style="background-color:var(--ut-palette-danger);color:var(--ut-palette-danger-contrast);border-radius:26px;width:26px;height:26px;padding:5px;"></span> Module not protected by any privilege 
+            </div>
+            
+            ```
+        language: en
+    }
+)
+
+textMessage PLUG_SOURCE_4 (
+    message {
+        text:
+            ```
+            </br><div style="line-height:26px">
+            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Legend:</strong>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-check" aria-hidden="true" style="background-color:var(--ut-palette-success);color:var(--ut-palette-success-contrast);border-radius:26px;width:26px;height:26px;padding:5px"></span> Template fully protected by a privilege 
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-times" aria-hidden="true" style="background-color:var(--ut-palette-danger);color:var(--ut-palette-danger-contrast);border-radius:26px;width:26px;height:26px;padding:5px"></span> Template not protected by any privilege 
+            </div>
+            
+            ```
+        language: en
+    }
+)
+
+textMessage PLUG_SOURCE_5 (
+    message {
+        text:
+            ```
+            Module Handler paremeters are used to pass values to and from the service handler. The attributes of a paremeter are as follows: <br/>
+            <br/>
+            <ul>
+            <li><strong>Name</strong> - The name of the parameter, as it is named in the URI Template or HTTP Header. Used to map names that are not valid SQL parameter names.</li>
+            <li><strong>Bind Variable</strong> -  The name of the parameter, as it will be referred to in the SQL. If NULL is specified, then the parameter is unbound.</li>
+            <li><strong>Source Type</strong> -  Identifies whetherthe parameter originates from the URI Template or the HTTP Header. Valid values: <em>HEADER</em>, <em>RESPONSE</em>, <em>URI</em>.</li>
+            <li><strong>Access Method</strong> -  Indicates if the parameter is an input value, output value, or both. Valid values: <em>IN</em>, <em>OUT</em>, <em>INOUT</em>.</li>
+            <li><strong>Data Type</strong> -  The native data type of the parameter. Valid values: <em>STRING</em>, <em>INT</em>, <em>DOUBLE</em>, <em>BOOLEAN</em>, <em>LONG</em>, <em>TIMESTAMP</em>.</li> 
+            <ul>
+            <li><strong>Note:</strong> Data types are not Oracle datatypes. <em>STRING</em> represents strings of any length. <em>INT</em>, <em>DOUBLE</em>, <em>LONG</em> represent numeric values of varying precision. <em>BOOLEAN</em> represents a logical True or False. </li>
+            </ul>
+            <li><strong>Comments</strong> -  Comment text.</li>
+            
+            </ul>
+            ```
+        language: en
+    }
+)
+
+textMessage PLUG_SOURCE_6 (
+    message {
+        text:
+            ```
+            This schema must have execute privileges on the RWS_REST_WS package. These privileges are currently missing. 
+            <br><br>
+            To grant this privilege: 
+            <OL> 
+                <li>Navigate to the ADMIN page 
+                <li>Switch to the schema that owns the RWS_REST_WS package 
+                <li>Use the report to grant execute to the appropriate schema(s) 
+            </OL>
+            ```
+        language: en
+    }
+)
+
+textMessage PLUG_SOURCE_7 (
+    message {
+        text:
+            ```
+            Patterns must adhere to the following rules: 
+            <ul>
+                <li>Must start with a forward slash (/)</li>
+                <li>Must only contain alpha-numeric characters, forward slashes and wildcard (*)</li>
+                <li>Must not contain two consecutive forward slashes</li>
+                <li>May end with an alpha-numeric character, forward slash or a wildcard (*)</li>
+                <li>When ending with a wildcard (*) the immediately preceding character must be a forward slash</li>
+            </ul>
+            ```
+        language: en
+    }
+)
+
+textMessage PLUG_SOURCE_8 (
+    message {
+        text:
+            ```
+            This page lists database objects (such as tables, views, packages, etc.) that have been Automatically REST Enabled via either SQL Workshop, SQL Developer or the <strong>ORDS.ENABLE_OBJECT</strong> API.<br/> 
+            <br/>
+            The color coded Aliased column and the legend below the report provides an "at-a-glance" view of whether the object's Name and Alias are different. For security purposes it is always a good idea to provide an alias that is different from the object name. </br>
+            </br>
+            For more information on AutoREST, see the REST Data Services Installation, Configuration, and Development Guide's section on Automatic Enabling of Schema Objects for REST Access.
+            ```
+        language: en
+    }
+)
+
+textMessage PLUG_SOURCE_9 (
+    message {
+        text:
+            ```
+            </br><div style="line-height:25px">
+            &nbsp;&nbsp;&nbsp;&nbsp;<strong>Legend:</strong>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-check" aria-hidden="true" style="background-color:var(--ut-palette-success);color:var(--ut-palette-success-contrast);border-radius:26px;width:26px;height:26px;padding:5px;"></span> Object name and alias are different 
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-times" aria-hidden="true" style="background-color:var(--ut-palette-danger);color:var(--ut-palette-danger-contrast);border-radius:26px;width:26px;height:26px;padding:5px;"></span> Object name and alias are the same 
+            </div>
+            
+            ```
+        language: en
+    }
+)
+
+textMessage POST_ELEMENT_TEXT (
+    message {
+        text: <button class="a-Button a-Button--noLabel a-Button--withIcon a-Button--small" onclick="void(0);" aria-label="Copy To Clipboard." type="button"  title="Copy To Clipboard." data-clipboard-source="#P201_ALIAS" style="margin-left:5px;"><span class="a-Icon icon-copy" aria-hidden="true"></span></button>
+        language: en
+    }
+)
+
+textMessage POST_ELEMENT_TEXT_1 (
+    message {
+        text: <button class="a-Button a-Button--noLabel a-Button--withIcon a-Button--small" onclick="void(0);" aria-label="Copy To Clipboard." type="button"  title="Copy To Clipboard." data-clipboard-source="#P201_TOKEN" style="margin-left:5px;"><span class="a-Icon icon-copy" aria-hidden="true"></span></button>
+        language: en
+    }
+)
+
+textMessage POST_ELEMENT_TEXT_2 (
+    message {
+        text: <button class="a-Button a-Button--noLabel a-Button--withIcon a-Button--small" onclick="void(0);" aria-label="Copy To Clipboard." type="button"  title="Copy To Clipboard." data-clipboard-source="#P201_URI" style="margin-left:5px;"><span class="a-Icon icon-copy" aria-hidden="true"></span></button>
+        language: en
+    }
+)
+
+textMessage PREAUTH.MAX_VALUE (
+    message {
+        text: Value must be 31,504,464,000 (999 Years) or less.
+        language: en
+    }
+)
+
+textMessage PREAUTHENTICATED_REQUESTS (
+    message {
+        text: Pre-Authenticated Requests
+        language: en
+    }
+)
+
+textMessage PRE_AUTHENTICATED_REQUEST (
+    message {
+        text: Pre Authenticated Request
+        language: en
+    }
+)
+
+textMessage PRE_HOOK (
+    message {
+        text: Pre Hook
+        language: en
+    }
+)
+
+textMessage PRIORITY (
+    message {
+        text: Priority
+        language: en
+    }
+)
+
+textMessage PRIVILEGE.NAME_ALLOWED_CHARACTERS (
+    message {
+        text: %column_header may only contain alpha-numeric characters, forward slashes and wildcard (*) characters.
+        language: en
+    }
+)
+
+textMessage PRIVILEGES (
+    message {
+        text: Privileges
+        language: en
+    }
+)
+
+textMessage PRIVILEGE_DEFINITION (
+    message {
+        text: Privilege Definition
+        language: en
+    }
+)
+
+textMessage PROCEDURE (
+    message {
+        text: Procedure
+        language: en
+    }
+)
+
+textMessage PROTECTED_BY_PRIVILEGE (
+    message {
+        text: Protected by Privilege
+        language: en
+    }
+)
+
+textMessage PROTECTED_FILTER (
+    message {
+        text: Protected Filter
+        language: en
+    }
+)
+
+textMessage PROTECTED_MODULES (
+    message {
+        text: Protected Modules
+        language: en
+    }
+)
+
+textMessage PROTECTED_RESOURCES (
+    message {
+        text: Protected Resources
+        language: en
+    }
+)
+
+textMessage PUBLISHED (
+    message {
+        text: Published
+        language: en
+    }
+)
+
+textMessage PUBLISHED_STATUS (
+    message {
+        text: Published Status
+        language: en
+    }
+)
+
+textMessage REGISTER_SCHEMA_WITH_ORDS (
+    message {
+        text: Register Schema with ORDS
+        language: en
+    }
+)
+
+textMessage REMEMBER_USERNAME (
+    message {
+        text: Remember username
+        language: en
+    }
+)
+
+textMessage RESET_SAMPLE_SERVICE (
+    message {
+        text: Reset Sample Service
+        language: en
+    }
+)
+
+textMessage RESOURCE_HANDLER (
+    message {
+        text: Resource Handler
+        language: en
+    }
+)
+
+textMessage RESOURCE_HANDLERS (
+    message {
+        text: Resource Handlers
+        language: en
+    }
+)
+
+textMessage RESOURCE_TEMPLATE (
+    message {
+        text: Resource Template
+        language: en
+    }
+)
+
+textMessage RESOURCE_TEMPLATES (
+    message {
+        text: Resource Templates
+        language: en
+    }
+)
+
+textMessage RESTFUL_SERVICE (
+    message {
+        text: RESTful Service
+        language: en
+    }
+)
+
+textMessage RESTFUL_SERVICE_MODULE (
+    message {
+        text: RESTful Service Module
+        language: en
+    }
+)
+
+textMessage REST_WS.CREATE_PUBLIC_SYNONYM_PRIVILEGE_REQUIRED (
+    message {
+        text: The package owner needs the CREATE PUBLIC SYNONYM system privilege to create the RWS_REST_WS public synonym.
+        language: en
+    }
+)
+
+textMessage REST_WS.CURR_VERSION_NULL (
+    message {
+        text: The ORDS version is required.
+        language: en
+    }
+)
+
+textMessage REST_WS.DEMO_OBJECT_NAMES_EXIST (
+    message {
+        text: Cannot install demo tables because one or more demo object names already exist.
+        language: en
+    }
+)
+
+textMessage REST_WS.DROP_PUBLIC_SYNONYM_PRIVILEGE_REQUIRED (
+    message {
+        text: The package owner needs the DROP PUBLIC SYNONYM system privilege to remove the RWS_REST_WS public synonym.
+        language: en
+    }
+)
+
+textMessage REST_WS.DUPLICATE_SCHEMA_ALIAS (
+    message {
+        text: That schema alias is already in use.
+        language: en
+    }
+)
+
+textMessage REST_WS.GLOB_MUST_BE_LAST (
+    message {
+        text: A glob pattern must be the final route segment.
+        language: en
+    }
+)
+
+textMessage REST_WS.HANDLER_CREATED (
+    message {
+        text: Handler created.
+        language: en
+    }
+)
+
+textMessage REST_WS.HANDLER_DELETED (
+    message {
+        text: Handler deleted.
+        language: en
+    }
+)
+
+textMessage REST_WS.HANDLER_ID (
+    message {
+        text: A handler ID is required.
+        language: en
+    }
+)
+
+textMessage REST_WS.HANDLER_UPDATED (
+    message {
+        text: Handler updated.
+        language: en
+    }
+)
+
+textMessage REST_WS.INVALID_CHARS_IN_LITERAL (
+    message {
+        text: The URI literal contains invalid characters.
+        language: en
+    }
+)
+
+textMessage REST_WS.MODULE_CREATED (
+    message {
+        text: Module created.
+        language: en
+    }
+)
+
+textMessage REST_WS.MODULE_DELETED (
+    message {
+        text: Module deleted.
+        language: en
+    }
+)
+
+textMessage REST_WS.MODULE_ID (
+    message {
+        text: A module ID is required.
+        language: en
+    }
+)
+
+textMessage REST_WS.MODULE_UPDATED (
+    message {
+        text: Module updated.
+        language: en
+    }
+)
+
+textMessage REST_WS.NOT_URI_OR_ROUTE (
+    message {
+        text: Enter a valid URI template or route pattern.
+        language: en
+    }
+)
+
+textMessage REST_WS.NO_MORE_THAN_ONE_FORWARD_SLASH (
+    message {
+        text: Repeated forward slashes are not allowed.
+        language: en
+    }
+)
+
+textMessage REST_WS.NO_QUERY_STRING_IN_ROUTE_PATTERN (
+    message {
+        text: A route pattern cannot contain a query string.
+        language: en
+    }
+)
+
+textMessage REST_WS.OPTIONAL_CHAR_MUST_BE_LAST (
+    message {
+        text: An optional route character must be the final character.
+        language: en
+    }
+)
+
+textMessage REST_WS.PACKAGE_OWNER_REQUIRED (
+    message {
+        text: This procedure must be run as the RWS_REST_WS package owner.
+        language: en
+    }
+)
+
+textMessage REST_WS.PRIVILEGE_CREATED (
+    message {
+        text: Privilege created.
+        language: en
+    }
+)
+
+textMessage REST_WS.PRIVILEGE_DELETED (
+    message {
+        text: Privilege deleted.
+        language: en
+    }
+)
+
+textMessage REST_WS.PRIVILEGE_UPDATED (
+    message {
+        text: Privilege updated.
+        language: en
+    }
+)
+
+textMessage REST_WS.PUBLIC_SYNONYM_CONFLICT (
+    message {
+        text: The public synonym RWS_REST_WS already points to another object.
+        language: en
+    }
+)
+
+textMessage REST_WS.ROLE_CREATED (
+    message {
+        text: Role created.
+        language: en
+    }
+)
+
+textMessage REST_WS.ROLE_DELETED (
+    message {
+        text: Role deleted.
+        language: en
+    }
+)
+
+textMessage REST_WS.ROLE_UPDATED (
+    message {
+        text: Role updated.
+        language: en
+    }
+)
+
+textMessage REST_WS.SCHEMA_MUST_BE_PARSING_SCHEMA (
+    message {
+        text: Requested schema must be the current APEX application parsing schema.
+        language: en
+    }
+)
+
+textMessage REST_WS.SEQ_ID (
+    message {
+        text: A collection sequence ID is required.
+        language: en
+    }
+)
+
+textMessage REST_WS.TEMPLATE_CREATED (
+    message {
+        text: Template created.
+        language: en
+    }
+)
+
+textMessage REST_WS.TEMPLATE_DELETED (
+    message {
+        text: Template deleted.
+        language: en
+    }
+)
+
+textMessage REST_WS.TEMPLATE_ID (
+    message {
+        text: A template ID is required.
+        language: en
+    }
+)
+
+textMessage REST_WS.TEMPLATE_MAY_NOT_BE_NULL (
+    message {
+        text: A URI template is required.
+        language: en
+    }
+)
+
+textMessage REST_WS.TEMPLATE_UPDATED (
+    message {
+        text: Template updated.
+        language: en
+    }
+)
+
+textMessage REST_WS.VARIABLE_SYNTAX_ERROR (
+    message {
+        text: The URI template contains invalid variable syntax.
+        language: en
+    }
+)
+
+textMessage REVOKE (
+    message {
+        text: Revoke
+        language: en
+    }
+)
+
+textMessage REVOKE_EXECUTE_PRIVILEGES (
+    message {
+        text: Revoke Execute Privileges
+        language: en
+    }
+)
+
+textMessage REVOKE_PREAUTHENTICATED_REQUEST (
+    message {
+        text: Revoke Pre-Authenticated Request
+        language: en
+    }
+)
+
+textMessage ROLES (
+    message {
+        text: Roles
+        language: en
+    }
+)
+
+textMessage ROLE_DEFINITION (
+    message {
+        text: Role Definition
+        language: en
+    }
+)
+
+textMessage ROLE_NAME (
+    message {
+        text: Role Name
+        language: en
+    }
+)
+
+textMessage RWSRESTWS_EXECUTE_PRIVILEGES (
+    message {
+        text: RWS_REST_WS Execute Privileges
+        language: en
+    }
+)
+
+textMessage SAMPLE.SERVICE_INSTALLED (
+    message {
+        text: Sample RESTful service successfully installed
+        language: en
+    }
+)
+
+textMessage SAMPLE.SERVICE_INSTALL_FAILED (
+    message {
+        text: Unable to install sample RESTful service.
+        language: en
+    }
+)
+
+textMessage SAMPLE.SERVICE_RESET (
+    message {
+        text: Sample RESTful Service successfully reset.
+        language: en
+    }
+)
+
+textMessage SAMPLE.SERVICE_RESET_FAILED (
+    message {
+        text: Unable to reset sample RESTful service.<br/>%error_details
+        language: en
+    }
+)
+
+textMessage SAVE_SCHEMA_ATTRIBUTES (
+    message {
+        text: Save Schema Attributes
+        language: en
+    }
+)
+
+textMessage SCHEMA (
+    message {
+        text: Schema
+        language: en
+    }
+)
+
+textMessage SCHEMA.ALIAS_ALLOWED_CHARACTERS (
+    message {
+        text: %label must contain only alphabetic and numeric characters.
+        language: en
+    }
+)
+
+textMessage SCHEMA.ENABLED (
+    message {
+        text: Schema enabled for use with ORDS RESTful Services
+        language: en
+    }
+)
+
+textMessage SCHEMA.ENABLE_FAILED (
+    message {
+        text: Unable to enable schema for ORDS RESTful services.<br/>%error_details
+        language: en
+    }
+)
+
+textMessage SCHEMA_ACCESS (
+    message {
+        text: Schema Access
+        language: en
+    }
+)
+
+textMessage SCHEMA_ACCESS_LABEL (
+    message {
+        text: Schema Access Label
+        language: en
+    }
+)
+
+textMessage SCHEMA_ALIAS (
+    message {
+        text: Schema Alias
+        language: en
+    }
+)
+
+textMessage SCHEMA_ALIASED (
+    message {
+        text: Schema Aliased
+        language: en
+    }
+)
+
+textMessage SCHEMA_ID (
+    message {
+        text: Schema Id
+        language: en
+    }
+)
+
+textMessage SCHEMA_NAME (
+    message {
+        text: Schema Name
+        language: en
+    }
+)
+
+textMessage SCHEMA_NOT_REGISTERED_WITH_ORDS (
+    message {
+        text: Schema Not Registered with ORDS
+        language: en
+    }
+)
+
+textMessage SECURED (
+    message {
+        text: Secured
+        language: en
+    }
+)
+
+textMessage SELECT_A_SERVICE (
+    message {
+        text: Select a Service
+        language: en
+    }
+)
+
+textMessage SELECT_THE_OBJECT_YOU_WISH_TO_AUTOREST_ENABLE (
+    message {
+        text: Select the object you wish to AutoREST enable.
+        language: en
+    }
+)
+
+textMessage SEND_0_1_THIS_REQUEST_MAY_CHANGE_DATA (
+    message {
+        text: Send %0 %1? This request may change data.
+        language: en
+    }
+)
+
+textMessage SHOW_PATTERN_HELP (
+    message {
+        text: Show Pattern Help
+        language: en
+    }
+)
+
+textMessage SIGN_IN (
+    message {
+        text: Sign In
+        language: en
+    }
+)
+
+textMessage SIGN_OUT (
+    message {
+        text: Sign Out
+        language: en
+    }
+)
+
+textMessage SOURCE (
+    message {
+        text: Source
+        language: en
+    }
+)
+
+textMessage SOURCE_HELP (
+    message {
+        text: Source Help
+        language: en
+    }
+)
+
+textMessage SOURCE_TYPE (
+    message {
+        text: Source Type
+        language: en
+    }
+)
+
+textMessage SOUTHERN_EUROPEAN_ISO88593 (
+    message {
+        text: Southern European ISO-8859-3
+        language: en
+    }
+)
+
+textMessage SPLITTER (
+    message {
+        text: Splitter
+        language: en
+    }
+)
+
+textMessage SPLITTER_RIGHT_SIDE (
+    message {
+        text: SPLITTER RIGHT SIDE
+        language: en
+    }
+)
+
+textMessage STATUS (
+    message {
+        text: Status
+        language: en
+    }
+)
+
+textMessage SWAGGER_UI_FAILED (
+    message {
+        text: Swagger UI Failed
+        language: en
+    }
+)
+
+textMessage SWAGGER_UI_LOADED (
+    message {
+        text: Swagger UI Loaded
+        language: en
+    }
+)
+
+textMessage TABLE (
+    message {
+        text: Table
+        language: en
+    }
+)
+
+textMessage TABS (
+    message {
+        text: "{{TABS}}"
+        language: en
+    }
+)
+
+textMessage TEMPLATE_ID (
+    message {
+        text: Template Id
+        language: en
+    }
+)
+
+textMessage THAI_TIS620 (
+    message {
+        text: Thai TIS-620
+        language: en
+    }
+)
+
+textMessage THE_TYPE_OF_DATABASE_OBJECT_YOU_WISH_TO_MODIFY (
+    message {
+        text: The type of database object you wish to modify.
+        language: en
+    }
+)
+
+textMessage THIS_SCHEMA_IS_NOT_REGISTERED_WITH_ORDS (
+    message {
+        text: "This Schema is not registered with ORDS "
+        language: en
+    }
+)
+
+textMessage TITLE (
+    message {
+        text: Title
+        language: en
+    }
+)
+
+textMessage TOKEN (
+    message {
+        text: Token
+        language: en
+    }
+)
+
+textMessage TOKEN_EXPIRATION (
+    message {
+        text: Token Expiration
+        language: en
+    }
+)
+
+textMessage TOKEN_EXPIRATION_IS_ENTERED_IN_SECONDS (
+    message {
+        text: Token expiration is entered in seconds.
+        language: en
+    }
+)
+
+textMessage TURKISH_ISO88599 (
+    message {
+        text: Turkish ISO-8859-9
+        language: en
+    }
+)
+
+textMessage TURKISH_WINDOWS_1254 (
+    message {
+        text: Turkish Windows 1254
+        language: en
+    }
+)
+
+textMessage TYPE (
+    message {
+        text: Type
+        language: en
+    }
+)
+
+textMessage TYPE_PATH (
+    message {
+        text: Type Path
+        language: en
+    }
+)
+
+textMessage UC_SPLITTER_AFTER_RENDER (
+    message {
+        text: UC - Splitter - After Render
+        language: en
+    }
+)
+
+textMessage UC_SPLITTER_AFTER_RESIZE (
+    message {
+        text: UC - Splitter - After Resize
+        language: en
+    }
+)
+
+textMessage UC_SPLITTER_BEFORE_RENDER (
+    message {
+        text: UC - Splitter - Before Render
+        language: en
+    }
+)
+
+textMessage UNALIASED (
+    message {
+        text: Unaliased
+        language: en
+    }
+)
+
+textMessage UNICODE_UTF16_BIG_ENDIAN (
+    message {
+        text: Unicode UTF-16 Big Endian
+        language: en
+    }
+)
+
+textMessage UNICODE_UTF16_LITTLE_ENDIAN (
+    message {
+        text: Unicode UTF-16 Little Endian
+        language: en
+    }
+)
+
+textMessage UNICODE_UTF8 (
+    message {
+        text: Unicode UTF-8
+        language: en
+    }
+)
+
+textMessage UNPUBLISHED (
+    message {
+        text: Unpublished
+        language: en
+    }
+)
+
+textMessage UNSECURED (
+    message {
+        text: Unsecured
+        language: en
+    }
+)
+
+textMessage UPDATED_BY (
+    message {
+        text: Updated By
+        language: en
+    }
+)
+
+textMessage UPDATED_ON (
+    message {
+        text: Updated On
+        language: en
+    }
+)
+
+textMessage URI_PREFIX (
+    message {
+        text: URI Prefix
+        language: en
+    }
+)
+
+textMessage URI_TEMPLATE (
+    message {
+        text: URI Template
+        language: en
+    }
+)
+
+textMessage URI_TEMPLATE_1 (
+    message {
+        text: Uri Template
+        language: en
+    }
+)
+
+textMessage URL (
+    message {
+        text: URL
+        language: en
+    }
+)
+
+textMessage USASCII (
+    message {
+        text: US-ASCII
+        language: en
+    }
+)
+
+textMessage USERNAME (
+    message {
+        text: Username
+        language: en
+    }
+)
+
+textMessage VIETNAMESE_WINDOWS_1258 (
+    message {
+        text: Vietnamese Windows 1258
+        language: en
+    }
+)
+
+textMessage VIEW (
+    message {
+        text: View
+        language: en
+    }
+)
+
+textMessage VIEW_ENABLED_OBJECTS (
+    message {
+        text: View Enabled Objects
+        language: en
+    }
+)
+
+textMessage VIEW_MODULES (
+    message {
+        text: View Modules
+        language: en
+    }
+)
+
+textMessage VIEW_PRIVILEGES (
+    message {
+        text: View Privileges
+        language: en
+    }
+)
+
+textMessage VIEW_ROLES (
+    message {
+        text: View Roles
+        language: en
+    }
+)
+
+textMessage WARNING (
+    message {
+        text: Warning
+        language: en
+    }
+)
+
+textMessage WESTERN_EUROPEAN_ISO88591 (
+    message {
+        text: Western European ISO-8859-1
+        language: en
+    }
+)
+
+textMessage WESTERN_EUROPEAN_WINDOWS_1252 (
+    message {
+        text: Western European Windows 1252
+        language: en
+    }
+)
+
+textMessage WORKSPACE_SCHEMAS (
+    message {
+        text: Workspace Schemas
+        language: en
+    }
+)
+
+textMessage YES (
+    message {
+        text: Yes
+        language: en
+    }
+)
+
+textMessage DASH.TOTAL_ENABLED_OBJECTS (
+    message {
+        text: Total Enabled Objects
+        language: en
+    }
+)
+
+textMessage DASH.TOTAL_MODULES (
+    message {
+        text: Total Modules
+        language: en
+    }
+)
+
+textMessage DASH.TOTAL_PRIVILEGES (
+    message {
+        text: Total Privileges
+        language: en
+    }
+)
+
+textMessage DASH.TOTAL_ROLES (
+    message {
+        text: Total Roles
+        language: en
+    }
+)
+
+textMessage DASH.ACCESS_STATUS (
+    message {
+        text: Access Status
+        language: en
+    }
+)
+
+textMessage DASH.ENABLED (
+    message {
+        text: Enabled
+        language: en
+    }
+)
+
+textMessage DASH.DISABLED (
+    message {
+        text: Disabled
+        language: en
+    }
+)
+
+textMessage EXPORT.ALL_SERVICES (
+    message {
+        text: All Services
+        language: en
+    }
+)
+
+textMessage HANDLER.PARAM_SOURCE.HTTP_HEADER (
+    message {
+        text: HTTP HEADER
+        language: en
+    }
+)
+
+textMessage HANDLER.PARAM_SOURCE.URI (
+    message {
+        text: URI
+        language: en
+    }
+)
+
+textMessage HANDLER.PARAM_SOURCE.RESPONSE (
+    message {
+        text: RESPONSE
+        language: en
+    }
+)
+
+textMessage PREAUTH.DELETE_ALIAS (
+    message {
+        text: Delete %alias
+        language: en
+    }
+)
+
+textMessage SOURCE_TYPE.COLLECTION_QUERY (
+    message {
+        text: Collection Query
+        language: en
+    }
+)
+
+textMessage SOURCE_TYPE.COLLECTION_QUERY_ITEM (
+    message {
+        text: Collection Query Item
+        language: en
+    }
+)
+
+textMessage SOURCE_TYPE.PLSQL (
+    message {
+        text: PL/SQL
+        language: en
+    }
+)
+
+textMessage SOURCE_TYPE.MEDIA_RESOURCE (
+    message {
+        text: Media Resource
+        language: en
+    }
+)
+
+textMessage SOURCE_TYPE.QUERY (
+    message {
+        text: Query
+        language: en
+    }
+)
+
+textMessage SOURCE_TYPE.QUERY_ONE_ROW (
+    message {
+        text: Query One Row
+        language: en
+    }
+)
+
+textMessage SOURCE_TYPE.FEED (
+    message {
+        text: Feed
+        language: en
+    }
+)
+
+textMessage SOURCE_TYPE.DESUPPORTED (
+    message {
+        text: Desupported
+        language: en
+    }
+)
+
+textMessage HELP.PAGE_NOT_AVAILABLE (
+    message {
+        text: Page help is not available for the selected page.
+        language: en
+    }
+)
+
+textMessage HELP.NO_HELP_FOR_PAGE (
+    message {
+        text: No help is available for this page.
+        language: en
+    }
+)
+
+textMessage SCHEMA.PATH_PREFIX_ALREADY_USED (
+    message {
+        text: An APEX Path Prefix with this value is already defined for another workspace.
+        language: en
+    }
+)
+
+textMessage PRIVILEGE.PATTERN.REPEATED_SLASH (
+    message {
+        text: PATTERN may not have two consecutive forward slashes.
+        language: en
+    }
+)
+
+textMessage PRIVILEGE.PATTERN.STARTS_WITH_SLASH (
+    message {
+        text: PATTERN must start with a forward slash.
+        language: en
+    }
+)
+
+textMessage PRIVILEGE.PATTERN.WILDCARD_LAST (
+    message {
+        text: Wildcard character in PATTERN must only appear as the last character of the string.
+        language: en
+    }
+)
+
+textMessage PRIVILEGE.PATTERN.WILDCARD_AFTER_SLASH (
+    message {
+        text: Wildcard character at the end of PATTERN must be preceded by a forward slash.
+        language: en
+    }
+)
+
+textMessage CONFIRM.DELETE_MODULE (
+    message {
+        text: Are you sure you wish to delete this Module and all children?
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage CONFIRM.DELETE_TEMPLATE (
+    message {
+        text: Are you sure you wish to delete this Template and all children?
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage CONFIRM.DELETE_HANDLER (
+    message {
+        text: Are you sure you wish to delete this Handler and all children?
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage CONFIRM.DELETE_PRIVILEGE (
+    message {
+        text: Are you sure you would like to delete this Privilege. This can not be undone.
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage CONFIRM.DELETE_ROLE (
+    message {
+        text: Are you sure you want to delete this Role?
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.YEAR (
+    message {
+        text: Year
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.YEARS (
+    message {
+        text: Years
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.MONTH (
+    message {
+        text: Month
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.MONTHS (
+    message {
+        text: Months
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.DAY (
+    message {
+        text: Day
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.DAYS (
+    message {
+        text: Days
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.HOUR (
+    message {
+        text: Hour
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.HOURS (
+    message {
+        text: Hours
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.MINUTE (
+    message {
+        text: Minute
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.MINUTES (
+    message {
+        text: Minutes
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.SECOND (
+    message {
+        text: Second
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.SECONDS (
+    message {
+        text: Seconds
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage DURATION.ZERO (
+    message {
+        text: 0 Seconds
+        language: en
+        usedInJavaScript: true
+    }
+)
+
+textMessage _SELECT_ (
+    message {
+        text: - Select -
+        language: en
+    }
+)
+

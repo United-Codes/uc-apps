@@ -1,0 +1,35 @@
+list modules-list (
+    name: Modules List
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+             select APEX_LANG.GET_MESSAGE(p_name => 'DASH.TOTAL_MODULES') as label
+                  , count(*) as attribute1
+               from  wwv_flow_collections 
+             where collection_name = 'ORDS_MODULES'
+            
+            --  select level,
+            --        [label_value]           as label,
+            --        [target_value]          as target,
+            --        [is_current]            as is_current_list_entry,
+            --        [icon_value]            as icon,
+            --        [icon_attributes_value] as icon_attributes,
+            --        [icon_alt_value]        as icon_alt_attribute,
+            --        [attribute1]            as attribute1,
+            --        [attribute2]            as attribute2,
+            --        [attribute3]            as attribute3,
+            --        [attribute4]            as attribute4,
+            --        [attribute5]            as attribute5,
+            --        [attribute6]            as attribute6,
+            --        [attribute7]            as attribute7,
+            --        [attribute8]            as attribute8,
+            --        [attribute9]            as attribute9,
+            --        [attribute10]           as attribute10,
+            --        [link_attributes_value] as link_attributes
+            
+            
+            ```
+    }
+)
+
