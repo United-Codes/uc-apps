@@ -18,7 +18,7 @@ Use the workshop to:
 - Create and manage pre-authenticated requests.
 - Install or remove the sample EMP and DEPT data and sample HR REST service.
 
-The APEX application is in [`custom-apps/ords-rest-workshop/`](custom-apps/ords-rest-workshop).
+The APEX application is in `custom-apps/ords-rest-workshop/`
 Its database API is the `RWS_REST_WS` package and is contained in the supporting objects.
 
 
@@ -26,3 +26,29 @@ Its database API is the `RWS_REST_WS` package and is contained in the supporting
 
 Download either the APEXLang or SQL zip file from the appropriate directory. 
 All supporting objects are contained within the APEX application. 
+
+# Post Installation Usage Notes: 
+
+There are basically two ways to deploy and use this application 
+
+_**1. Install once per Workspace where you have ORDS REST Services to manage.**_
+
+This is the "easy way" but if there are new versions of the app, you'll
+have to upgrade every workspace separately.
+
+_**2. Install in a single workspace, assign all schemas where REST services occur to that workspace.**_
+
+In my opinion this is a better way as there is only one place per 
+APEX Instance to go to manage your REST services. 
+
+Note however that you'll have to use the `Administration` node in the tree to do the following:
+
+ - **Create Public Synonym** - Create a public synonym for the RWS_REST_WS package so that other schemas can see it
+ - **Grant Execute Privileges** - Grants execute on the package to a given schema.
+
+Both of these actions are available in the `Administration` interface. 
+
+Note that even if other schemas are assigned to the workspace, they 
+will not show up in the select list until the two above actions are complete. 
+
+
