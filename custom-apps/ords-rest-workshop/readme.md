@@ -18,9 +18,8 @@ Use the workshop to:
 - Create and manage pre-authenticated requests.
 - Install or remove the sample EMP and DEPT data and sample HR REST service.
 
-The APEX application is in [`apex/ords-rest-workshop/`](apex/ords-rest-workshop/).
-Its database API is the `RWS_REST_WS` package in
-[`database/packages/`](database/packages/).
+The APEX application is in [`custom-apps/ords-rest-workshop/`](custom-apps/ords-rest-workshop).
+Its database API is the `RWS_REST_WS` package and is contained in the supporting objects.
 
 
 # Installation 
